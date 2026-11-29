@@ -1,0 +1,13 @@
+# The mother site moved to /zh and /en. Old addresses were Chinese pages.
+/projects    /zh/projects    301
+/projects/   /zh/projects    301
+/help        /zh/help        301
+/help/       /zh/help        301
+/community   /zh/community   301
+/community/  /zh/community   301
+/about       /zh/about       301
+/about/      /zh/about       301
+/agents      /zh/agents      301
+/agents/     /zh/agents      301
+/zh/         /zh             301
+/en/         /en             301

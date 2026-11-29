@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://beastry.app/sitemap-index.xml
+Sitemap: https://beastry.app/octoshot/sitemap-index.xml

@@ -5,6 +5,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
+import { htmlLang, isLang, langStorageKey, localize, ogLocale, unlocalize, type Lang } from '../i18n';
 
 interface Props {
   title?: string;
@@ -14,29 +15,45 @@ interface Props {
 }
 
 const { title, titleEn, description, descriptionEn = description } = Astro.props;
-const fullTitle = title ? `${title} — Beastry` : 'Beastry — 开源软件社区';
-const fullTitleEn = titleEn ? `${titleEn} — Beastry` : 'Beastry — Open-source community';
-const canonical = new URL(Astro.url.pathname, Astro.site);
+/** Pages under /zh and /en have one language. The root 404 has none and shows both. */
+const lang: Lang | undefined = isLang(Astro.params.lang) ? Astro.params.lang : undefined;
+const english = lang === 'en';
+
+const fullTitle = english
+  ? titleEn
+    ? `${titleEn} — Beastry`
+    : 'Beastry — Open-source community'
+  : title
+    ? `${title} — Beastry`
+    : 'Beastry — 开源软件社区';
+const metaDescription = english ? descriptionEn : description;
+
+const rest = unlocalize(Astro.url.pathname);
+/** The root 404 has no address of its own, so it gets no canonical link. */
+const canonical = lang ? new URL(localize(lang, rest), Astro.site) : undefined;
+const alternates = lang
+  ? [
+      { hreflang: htmlLang.zh, href: new URL(localize('zh', rest), Astro.site) },
+      { hreflang: htmlLang.en, href: new URL(localize('en', rest), Astro.site) },
+      ...(rest === '/' ? [{ hreflang: 'x-default', href: new URL('/', Astro.site) }] : []),
+    ]
+  : [];
+const ogImage = new URL('/brand/og-1200x630.png', Astro.site);
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'Beastry',
   url: site.url,
+  logo: new URL('/brand/app-icon-1024.png', Astro.site).href,
   email: 'hello@beastry.app',
-  description: '开源软件社区。Open-source software community.',
+  description: english ? 'Open-source software community.' : '开源软件社区。',
   sameAs: [site.github, site.x.href],
 };
 ---
 
 <!doctype html>
-<html
-  lang="zh-Hans"
-  data-lang="zh"
-  data-title-zh={fullTitle}
-  data-title-en={fullTitleEn}
-  data-desc-zh={description}
-  data-desc-en={descriptionEn}
->
+<html lang={lang ? htmlLang[lang] : 'zh-Hans'} data-lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -46,53 +63,53 @@ const jsonLd = {
         if (theme === 'light' || theme === 'dark') {
           document.documentElement.dataset.theme = theme;
         }
-        let lang = localStorage.getItem('beastry-lang');
-        if (lang === 'both') {
-          lang = 'zh';
-          localStorage.setItem('beastry-lang', 'zh');
-        }
-        if (lang !== 'en') lang = 'zh';
-        const root = document.documentElement;
-        root.dataset.lang = lang;
-        root.lang = lang === 'en' ? 'en' : 'zh-Hans';
       } catch (error) {
-        document.documentElement.dataset.lang = 'zh';
-        document.documentElement.lang = 'zh-Hans';
+        /* private mode */
       }
     </script>
+    {
+      !lang && (
+        <script is:inline define:vars={{ langStorageKey }}>
+          /* The root 404 has no language in its URL. Show the visitor's language. */
+          let pref = null;
+          try {
+            pref = localStorage.getItem(langStorageKey);
+          } catch (error) {
+            /* private mode */
+          }
+          if (pref !== 'zh' && pref !== 'en') {
+            pref = (navigator.languages || [navigator.language]).some((l) => /^zh\b/i.test(l || '')) ? 'zh' : 'en';
+          }
+          document.documentElement.dataset.lang = pref;
+          document.documentElement.lang = pref === 'en' ? 'en' : 'zh-Hans';
+        </script>
+      )
+    }
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    <meta name="description" content={metaDescription} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/brand/mark.jpg" type="image/jpeg" sizes="any" />
-    <meta name="theme-color" content="#fff6ee" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <meta name="theme-color" content="#fff6ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#2a2421" media="(prefers-color-scheme: dark)" />
+    <meta property="og:site_name" content="Beastry" />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={metaDescription} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content="zh_CN" />
-    <meta name="twitter:card" content="summary" />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={english ? 'Beastry — open-source software community' : 'Beastry — 开源软件社区'} />
+    <meta property="og:locale" content={ogLocale[lang ?? 'zh']} />
+    {lang && <meta property="og:locale:alternate" content={ogLocale[english ? 'zh' : 'en']} />}
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@beastryapp" />
     <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={ogImage} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    <script is:inline>
-      const root = document.documentElement;
-      const english = root.dataset.lang === 'en';
-      const titleText = english ? root.dataset.titleEn : root.dataset.titleZh;
-      const descText = english ? root.dataset.descEn : root.dataset.descZh;
-      if (titleText) document.title = titleText;
-      const writeMeta = (selector, value) => {
-        if (!value) return;
-        document.querySelectorAll(selector).forEach((node) => node.setAttribute('content', value));
-      };
-      writeMeta('meta[name="description"]', descText);
-      writeMeta('meta[property="og:description"]', descText);
-      writeMeta('meta[name="twitter:description"]', descText);
-      writeMeta('meta[property="og:title"]', titleText);
-      writeMeta('meta[name="twitter:title"]', titleText);
-      writeMeta('meta[property="og:locale"]', english ? 'en_US' : 'zh_CN');
-    </script>
   </head>
   <body>
     <a class="skip" href="#main"><span lang="zh-Hans">跳到正文</span><span lang="en">Skip to content</span></a>
@@ -103,8 +120,9 @@ const jsonLd = {
     <Footer />
     <script>
       type Pattern = 'stow' | 'mijiabar' | 'octoshot';
+      type Release = { url: string; tag: string; published: string };
 
-      function matchedRelease(release: any, pattern: Pattern): { url: string; tag: string; published: string } | null {
+      function matchedRelease(release: any, pattern: Pattern): Release | null {
         const tag = release?.tag_name;
         if (typeof tag !== 'string' || !/^v\d+\.\d+\.\d+$/.test(tag)) return null;
         const assets = Array.isArray(release.assets) ? release.assets : [];
@@ -139,6 +157,40 @@ const jsonLd = {
         return asset ? { url: asset.browser_download_url, tag, published: String(release.published_at || '') } : null;
       }
 
+      /* GitHub allows about 60 signed-out reads an hour per network. Keep a short cache. */
+      const CACHE_MS = 30 * 60 * 1000;
+
+      function cached(repo: string): unknown | undefined {
+        try {
+          const raw = sessionStorage.getItem(`release:${repo}`);
+          if (!raw) return undefined;
+          const entry = JSON.parse(raw);
+          return Date.now() - entry.at < CACHE_MS ? entry.body : undefined;
+        } catch {
+          return undefined;
+        }
+      }
+
+      function remember(repo: string, body: unknown) {
+        try {
+          sessionStorage.setItem(`release:${repo}`, JSON.stringify({ at: Date.now(), body }));
+        } catch {
+          /* storage full or disabled */
+        }
+      }
+
+      async function latest(repo: string): Promise<unknown> {
+        const hit = cached(repo);
+        if (hit !== undefined) return hit;
+        const response = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
+          headers: { Accept: 'application/vnd.github+json' },
+        });
+        if (!response.ok) return null;
+        const body = await response.json();
+        remember(repo, body);
+        return body;
+      }
+
       const groups = new Map<string, HTMLElement[]>();
       document.querySelectorAll<HTMLElement>('[data-release]').forEach((node) => {
         const repo = node.dataset.repo;
@@ -152,10 +204,7 @@ const jsonLd = {
 
       groups.forEach((nodes, key) => {
         const [repo, pattern] = key.split('|') as [string, Pattern];
-        fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
-          headers: { Accept: 'application/vnd.github+json' },
-        })
-          .then((response) => (response.ok ? response.json() : null))
+        latest(repo)
           .then((release) => {
             const next = matchedRelease(release, pattern);
             if (!next) return;

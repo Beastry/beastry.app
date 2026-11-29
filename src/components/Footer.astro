@@ -1,44 +1,65 @@
 ---
 import { site } from '../data/site';
+import { isLang, pick, type Lang } from '../i18n';
+
 const year = new Date().getFullYear();
+const lang: Lang | undefined = isLang(Astro.params.lang) ? Astro.params.lang : undefined;
+
+const siteLinks = [
+  { path: '/projects', zh: '作品', en: 'Works' },
+  { path: '/help', zh: '帮助', en: 'Help' },
+  { path: '/community', zh: '参与', en: 'Take part' },
+  { path: '/about', zh: '关于', en: 'About' },
+  { path: '/agents', zh: 'Agent 说明', en: 'For agents' },
+];
 ---
 
 <footer class="site-footer" id="contact">
   <div class="wrap footer-inner">
-    <div>
+    <div class="footer-brand">
       <p class="footer-name">Beastry</p>
       <p class="muted"><span lang="zh-Hans">开源软件社区</span> <span lang="en">Open-source software community</span></p>
     </div>
-    <ul class="footer-links">
-      <li>
-        <a href="/projects"><span lang="zh-Hans">作品</span><span lang="en">Works</span></a>
-      </li>
-      <li>
-        <a href="/help"><span lang="zh-Hans">帮助</span><span lang="en">Help</span></a>
-      </li>
-      <li>
-        <a href="/community"><span lang="zh-Hans">参与</span><span lang="en">Take part</span></a>
-      </li>
-      <li>
-        <a href="/about"><span lang="zh-Hans">关于</span><span lang="en">About</span></a>
-      </li>
-      <li>
-        <a href="/agents"><span lang="zh-Hans">Agent 说明</span><span lang="en">For agents</span></a>
-      </li>
-      {
-        site.emails.map((email) => (
-          <li>
-            <a href={`mailto:${email.address}`}>{email.address}</a>
-          </li>
-        ))
-      }
-      <li>
-        <a href={site.x.href} rel="noreferrer">X {site.x.handle}</a>
-      </li>
-      <li>
-        <a href={site.github} rel="noreferrer">GitHub</a>
-      </li>
-    </ul>
+    <nav class="footer-col" aria-label={pick(lang ?? 'zh', '站内', 'Site')}>
+      <p class="footer-head"><span lang="zh-Hans">站内</span><span lang="en">Site</span></p>
+      <ul class="footer-links">
+        {
+          siteLinks.map((link) => (
+            <li>
+              <a href={`/zh${link.path}`} lang="zh-Hans">
+                {link.zh}
+              </a>
+              <a href={`/en${link.path}`} lang="en">
+                {link.en}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="footer-col">
+      <p class="footer-head"><span lang="zh-Hans">联系</span><span lang="en">Contact</span></p>
+      <ul class="footer-links">
+        {
+          site.emails.map((email) => (
+            <li>
+              <a href={`mailto:${email.address}`}>{email.address}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-head"><span lang="zh-Hans">社区</span><span lang="en">Community</span></p>
+      <ul class="footer-links">
+        <li>
+          <a href={site.github} rel="noreferrer">GitHub</a>
+        </li>
+        <li>
+          <a href={site.x.href} rel="noreferrer">X {site.x.handle}</a>
+        </li>
+      </ul>
+    </div>
     <p class="legal">
       <span lang="zh-Hans">
         © {year} Beastry. 本站第一方内容以
@@ -46,9 +67,7 @@ const year = new Date().getFullYear();
         授权（仅第 3 版）。产品镜像页仍按其上游许可证提供。
       </span>
       <span lang="en">
-        © {year} Beastry. First-party material on this site is
-        <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noreferrer">GPL-3.0-only</a>
-        (version 3 only). Imported product pages keep their upstream licenses.
+        © {year} Beastry. First-party material on this site is <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noreferrer">GPL-3.0-only</a> (version 3 only). Imported product pages keep their upstream licenses.
       </span>
     </p>
   </div>

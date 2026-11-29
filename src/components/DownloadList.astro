@@ -1,5 +1,5 @@
 ---
-import { sourcesChecked, type Product } from '../data/site';
+import type { Product } from '../data/site';
 
 interface Props {
   products: Product[];
@@ -18,10 +18,10 @@ const listed = products.filter((product) => product.download);
       </h3>
       <p class="status-lede">
         <span lang="zh-Hans">
-          链接先指向 {sourcesChecked} 核对过的文件。连得上 GitHub 时，会改到最新 release 里已经上传的对应文件；对不上就仍是这一份。
+          安装包都放在 GitHub Release 上。出了新版，下面的链接会自动换成最新一版。
         </span>
         <span lang="en">
-          Each link starts at the file checked on {sourcesChecked}. If GitHub can be reached, it moves to the matching file already uploaded on the latest release. If that check fails, this file stays.
+          Installers live on GitHub Releases. When a new version ships, the links below switch to it automatically.
         </span>
       </p>
       <ul class="download-grid">

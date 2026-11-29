@@ -1,21 +1,36 @@
 ---
-import { products, type Product } from '../data/site';
+import { productHref, products, type Product } from '../data/site';
+import { langOf, localize, pick } from '../i18n';
 
+const lang = langOf(Astro.params);
 const featured = products.filter((product) => product.status === 'beta' && product.download);
 
-const art: Record<string, { src: string; altZh: string; altEn: string }> = {
+/** Drawn mascots. Originals in /media/*.png; pages use the copies from scripts/optimize-images.mjs. */
+const art: Record<string, { original: string; src: string; srcset: string; width: number; height: number; altZh: string; altEn: string }> = {
   stow: {
-    src: '/media/stow-squirrel.png',
+    original: '/media/stow-squirrel.png',
+    src: '/media/stow-squirrel-220.webp',
+    srcset: '/media/stow-squirrel-220.webp 1x, /media/stow-squirrel-440.webp 2x',
+    width: 220,
+    height: 217,
     altZh: '松鼠插画，用在本站的 Stow 作品卡上',
     altEn: 'Squirrel drawing used on this site’s Stow card',
   },
   mijiabar: {
-    src: '/media/mijiabar-swallow.png',
+    original: '/media/mijiabar-swallow.png',
+    src: '/media/mijiabar-swallow-190.webp',
+    srcset: '/media/mijiabar-swallow-190.webp 1x, /media/mijiabar-swallow-380.webp 2x',
+    width: 190,
+    height: 218,
     altZh: '燕子插画，用在本站的 MijiaBar 作品卡上',
     altEn: 'Swallow drawing used on this site’s MijiaBar card',
   },
   octoshot: {
-    src: '/media/octoshot-yijiang.png',
+    original: '/media/octoshot-yijiang.png',
+    src: '/media/octoshot-yijiang-220.webp',
+    srcset: '/media/octoshot-yijiang-220.webp 1x, /media/octoshot-yijiang-440.webp 2x',
+    width: 220,
+    height: 220,
     altZh: '一酱，Octoshot 已有的章鱼吉祥物',
     altEn: '一酱, Octoshot’s existing octopus mascot',
   },
@@ -32,37 +47,23 @@ function label(product: Product): string {
 }
 ---
 
-<section
-  class="stage"
-  id="downloads"
-  data-stage
-  aria-roledescription="carousel"
-  data-label-zh="可以带走的作品"
-  data-label-en="Works you can take with you"
-  aria-label="可以带走的作品"
->
+<section class="stage" id="downloads" data-stage aria-roledescription="carousel" aria-labelledby="stage-title">
   <div class="wrap">
     <div class="stage-head">
-      <p class="kicker">
-        <span lang="zh-Hans">可以带走的作品</span>
-        <span lang="en">Works you can take with you</span>
-      </p>
-      <p class="stage-pos" data-stage-pos>
+      <h2 class="stage-title" id="stage-title">
+        <span lang="zh-Hans">现在就能下载</span>
+        <span lang="en">Ready to download</span>
+      </h2>
+      <p class="stage-pos" data-stage-pos aria-hidden="true">
         1 / {featured.length}
       </p>
     </div>
-        <p class="stage-lede">
-          <span lang="zh-Hans">三款正在公测，现在可以下载。左右滑动即可切换。</span>
-          <span lang="en">Three public betas, ready to download. Swipe sideways to switch.</span>
-        </p>
+    <p class="stage-lede">
+      <span lang="zh-Hans">三款 macOS 应用正在公测，免费、开源。</span>
+      <span lang="en">Three Mac apps in public beta. Free and open source.</span>
+    </p>
 
-    <div
-      class="stage-tabs"
-      role="tablist"
-      data-label-zh="选择作品"
-      data-label-en="Choose a work"
-      aria-label="选择作品"
-    >
+    <div class="stage-tabs" role="tablist" aria-label={pick(lang, '选择作品', 'Choose a work')}>
       {
         featured.map((product, index) => (
           <button
@@ -82,23 +83,14 @@ function label(product: Product): string {
     </div>
 
     <div class="stage-frame">
-      <button
-        type="button"
-        class="stage-arrow"
-        data-stage-prev
-        data-label-zh="上一款"
-        data-label-en="Previous work"
-        aria-label="上一款"
-      >
+      <button type="button" class="stage-arrow" data-stage-prev aria-label={pick(lang, '上一款', 'Previous work')}>
         <span aria-hidden="true">‹</span>
       </button>
       <div
         class="stage-viewport"
         data-stage-viewport
         tabindex="0"
-        data-label-zh="左右方向键切换作品"
-        data-label-en="Arrow keys switch works"
-        aria-label="左右方向键切换作品"
+        aria-label={pick(lang, '作品轮播，可用左右方向键切换', 'Works carousel. Left and right arrow keys switch.')}
       >
         <div class="stage-track" data-stage-track>
           {
@@ -106,9 +98,11 @@ function label(product: Product): string {
               const file = product.download!;
               const drawn = art[product.slug];
               const tone = look[product.slug];
+              const shot = product.shot!;
+              const first = index === 0;
               return (
-                <article
-                  class:list={['stage-slide', { 'is-active': index === 0 }]}
+                <div
+                  class:list={['stage-slide', { 'is-active': first }]}
                   id={`slide-${product.slug}`}
                   data-stage-slide
                   data-slug={product.slug}
@@ -122,16 +116,15 @@ function label(product: Product): string {
                     <img
                       class="stage-icon"
                       draggable="false"
-                      src={product.logo!.src}
+                      src={product.logo!.webSrc ?? product.logo!.src}
                       width="48"
                       height="48"
-                      alt={product.logo!.altZh}
-                      data-alt-zh={product.logo!.altZh}
-                      data-alt-en={product.logo!.altEn}
+                      alt={pick(lang, product.logo!.altZh, product.logo!.altEn)}
+                      decoding="async"
                     />
                     <div class="stage-copy">
                       <h3>
-                        <a href={product.href}>{label(product)}</a>
+                        <a href={productHref(product, lang)}>{label(product)}</a>
                       </h3>
                       <p>
                         <span lang="zh-Hans">{product.summaryZh}</span>
@@ -153,59 +146,70 @@ function label(product: Product): string {
                       data-pinned={file.href}
                       href={file.href}
                     >
-                      <span lang="zh-Hans">下载 macOS</span>
-                      <span lang="en">Download for Mac</span>
-                      <span aria-hidden="true"> ›</span>
+                      <span class="stage-download-label">
+                        <span lang="zh-Hans">下载 Mac 版</span>
+                        <span lang="en">Download for Mac</span>
+                      </span>
+                      <span
+                        class="stage-version"
+                        data-release
+                        data-release-version
+                        data-repo={file.repo}
+                        data-pattern={file.pattern}
+                      >
+                        {file.version}
+                      </span>
                     </a>
                   </div>
                   <div class="stage-scene">
-                      <img
+                    <img
                       class="stage-shot"
                       draggable="false"
-                      src={product.shot!.src}
-                      width={product.shot!.width}
-                      height={product.shot!.height}
-                      alt={product.shot!.altZh}
-                      data-alt-zh={product.shot!.altZh}
-                      data-alt-en={product.shot!.altEn}
+                      src={shot.src}
+                      srcset={shot.srcset}
+                      sizes={shot.srcset ? '(max-width: 800px) 90vw, 640px' : undefined}
+                      width={shot.width}
+                      height={shot.height}
+                      alt={pick(lang, shot.altZh, shot.altEn)}
+                      loading={first ? 'eager' : 'lazy'}
+                      fetchpriority={first ? 'high' : undefined}
+                      decoding="async"
                     />
                     {drawn && (
                       <img
                         class="stage-mascot"
                         draggable="false"
                         src={drawn.src}
-                        alt={drawn.altZh}
-                        data-alt-zh={drawn.altZh}
-                        data-alt-en={drawn.altEn}
+                        srcset={drawn.srcset}
+                        width={drawn.width}
+                        height={drawn.height}
+                        alt={pick(lang, drawn.altZh, drawn.altEn)}
+                        loading="lazy"
+                        decoding="async"
                       />
                     )}
                   </div>
-                </article>
+                </div>
               );
             })
           }
         </div>
       </div>
-      <button
-        type="button"
-        class="stage-arrow"
-        data-stage-next
-        data-label-zh="下一款"
-        data-label-en="Next work"
-        aria-label="下一款"
-      >
+      <button type="button" class="stage-arrow" data-stage-next aria-label={pick(lang, '下一款', 'Next work')}>
         <span aria-hidden="true">›</span>
       </button>
     </div>
 
-    <p class="stage-hint">
-      <span lang="zh-Hans">左右箭头或方向键切换。手机可横滑。不自动播放，不锁定页面滚动。</span>
-      <span lang="en">Use the arrows or the arrow keys. Swipe on a phone. Nothing plays by itself, and the page still scrolls.</span>
-    </p>
     <p class="stage-more">
-      <a href="/projects"><span lang="zh-Hans">其余项目</span><span lang="en">Other projects</span></a>
-      <span lang="zh-Hans">仍在作品页，包括开发中和搁置的。</span>
-      <span lang="en">stay on the projects page, including ones in development or on hold.</span>
+      <a href={localize(lang, '/projects')}>
+        <span lang="zh-Hans">查看全部作品</span>
+        <span lang="en">See all works</span>
+        <span aria-hidden="true"> ›</span>
+      </a>
+      <span class="muted">
+        <span lang="zh-Hans">包括开发中和搁置的项目</span>
+        <span lang="en">including ones in development or on hold</span>
+      </span>
     </p>
     <p class="visually-hidden" data-stage-live aria-live="polite" aria-atomic="true"></p>
   </div>

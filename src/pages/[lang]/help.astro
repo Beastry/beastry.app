@@ -1,6 +1,13 @@
 ---
-import Base from '../layouts/Base.astro';
-import { products, site, statusMeta } from '../data/site';
+import Base from '../../layouts/Base.astro';
+import { productHref, products, site, statusMeta } from '../../data/site';
+import { langOf, langPaths } from '../../i18n';
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const lang = langOf(Astro.params);
 
 const description = 'Beastry 的帮助：每个产品的 Bug 和建议进它自己的 GitHub 仓库。没有账号，也没有论坛。';
 const descriptionEn =
@@ -54,7 +61,7 @@ const descriptionEn =
                     <span lang="en">Existing issues</span>
                   </a>
                   {' · '}
-                  <a href={product.href} rel={product.href.startsWith('http') ? 'noreferrer' : undefined}>
+                  <a href={productHref(product, lang)} rel={product.href.startsWith('http') ? 'noreferrer' : undefined}>
                     <span lang="zh-Hans">{product.href.startsWith('http') ? '仓库' : '介绍页'}</span>
                     <span lang="en">{product.href.startsWith('http') ? 'Repository' : 'Product page'}</span>
                   </a>

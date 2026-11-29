@@ -201,7 +201,7 @@ a:hover {
 .nav a,
 .theme-btn,
 .nav-toggle,
-.lang-switch button {
+.lang-switch a {
   border: 0;
   background: transparent;
   color: var(--ink);
@@ -221,19 +221,22 @@ a:hover {
   background: var(--bg-elev);
 }
 
-.lang-switch button,
+.lang-switch a,
 .nav-toggle {
   white-space: nowrap;
 }
 
-.lang-switch button {
+.lang-switch a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-width: 44px;
   min-height: 44px;
   padding: 0.28rem 0.7rem;
   font-size: 0.82rem;
 }
 
-.lang-switch button[aria-pressed='true'] {
+.lang-switch a[aria-current='true'] {
   background: var(--accent-soft);
 }
 
@@ -274,7 +277,7 @@ a:hover {
 .nav a:hover,
 .theme-btn:hover,
 .nav-toggle:hover,
-.lang-switch button:hover {
+.lang-switch a:hover {
   background: var(--accent-soft);
   color: var(--ink);
 }
@@ -806,7 +809,57 @@ a:hover {
 
 .footer-inner {
   display: grid;
-  gap: 1rem;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+  align-items: start;
+}
+
+.footer-inner .legal {
+  grid-column: 1 / -1;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+.footer-head {
+  margin: 0 0 0.2rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.footer-col .footer-links {
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+}
+
+.footer-col .footer-links a {
+  min-height: 36px;
+  padding: 0.1rem 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.footer-col .footer-links a:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .footer-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
 }
 
 .footer-name {
@@ -876,16 +929,39 @@ a:hover {
     padding-top: 2.4rem;
   }
 
+  /* Two steady rows: brand + language + theme, then the nav. */
   .header-inner {
-    gap: 0.35rem;
-    padding: 0.55rem 0;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    column-gap: 0.35rem;
+    row-gap: 0.1rem;
+    padding: 0.45rem 0 0.2rem;
+  }
+
+  .header-tools {
+    display: contents;
+  }
+
+  .nav-desktop {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: -0.6rem;
+  }
+
+  .nav-desktop a {
+    white-space: nowrap;
+    padding-inline: 0.6rem;
   }
 
   .wordmark {
     font-size: 1.2rem;
   }
 
-  .lang-switch button,
+  .lang-switch a,
   .nav-toggle {
     padding: 0.28rem 0.42rem;
     font-size: 0.78rem;
@@ -897,11 +973,12 @@ a:hover {
   }
 }
 
-html[data-lang='zh'] [lang='en'] {
+/* Only the root 404 still carries both languages. /zh and /en pages ship one. */
+html[data-lang='zh'] [lang='en']:not([data-keep-lang]) {
   display: none !important;
 }
 
-html[data-lang='en'] [lang='zh-Hans'] {
+html[data-lang='en'] [lang='zh-Hans']:not([data-keep-lang]) {
   display: none !important;
 }
 
@@ -924,8 +1001,11 @@ html[data-lang='en'] [lang='zh-Hans'] {
 }
 
 .shot img {
-  width: min(100%, 42rem);
+  width: auto;
+  max-width: min(100%, 42rem);
   height: auto;
+  /* Portrait screenshots (MijiaBar) should not take over the page. */
+  max-height: 30rem;
   border-radius: 1rem;
   border: 1px solid var(--line);
   background: var(--bg-elev);
@@ -1177,8 +1257,13 @@ html[data-lang='en'] .welcome-card h1 {
   align-items: baseline;
 }
 
-.stage-head .kicker {
-  margin-bottom: 0;
+.stage-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
 .stage-pos {
@@ -1251,6 +1336,12 @@ html.stage-js .stage-arrow {
   touch-action: pan-y;
   border-radius: 1.5rem;
   outline: none;
+}
+
+/* Fade the peek of the next card instead of cutting it off. */
+html.stage-js .stage-viewport {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 6rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 6rem), transparent);
 }
 
 .stage-viewport:focus-visible {
@@ -1336,6 +1427,7 @@ html.stage-js .stage-slide:not(.is-active) button {
   -webkit-user-drag: none;
   display: inline-flex;
   align-items: center;
+  gap: 0.5rem;
   min-height: 44px;
   padding: 0.35rem 0.9rem;
   border-radius: 999px;
@@ -1344,6 +1436,19 @@ html.stage-js .stage-slide:not(.is-active) button {
   text-decoration: none;
   white-space: nowrap;
   border: 1px solid rgba(42, 36, 33, 0.08);
+}
+
+.stage-download:hover {
+  box-shadow: 0 6px 18px rgba(42, 36, 33, 0.12);
+}
+
+.stage-version {
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(42, 36, 33, 0.07);
+  color: inherit;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .stage-slide[data-slug='octoshot'] .stage-download {
@@ -1387,11 +1492,26 @@ html.stage-js .stage-slide:not(.is-active) button {
   width: min(190px, 34%);
 }
 
-.stage-hint,
 .stage-more {
-  margin: 0.75rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  margin: 0.9rem 0 0;
+  font-size: 0.95rem;
+}
+
+.stage-more a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.stage-more a:hover {
+  text-decoration: underline;
+}
+
+.stage-more .muted {
   color: var(--muted);
-  font-size: 0.92rem;
 }
 
 .invite {
@@ -1470,8 +1590,55 @@ html.stage-js .stage-slide:not(.is-active) button {
 }
 
 @media (max-width: 720px) {
+  /* Phones: swipe or use the tabs; arrows would cover the card. */
   .stage-frame {
-    gap: 0.3rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  html.stage-js .stage-arrow {
+    display: none;
+  }
+
+  html.stage-js .stage-slide {
+    flex-basis: calc(100% - 1.75rem);
+  }
+
+  html.stage-js .stage-viewport {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+  }
+
+  .stage-slide {
+    min-height: 0;
+    padding: 1rem 1rem 0;
+  }
+
+  .stage-download {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .stage-scene {
+    min-height: 0;
+    margin-top: 1rem;
+    padding-bottom: 3.25rem;
+  }
+
+  /* One box height for every card, so a portrait screenshot does not stretch the others. */
+  .stage-shot {
+    display: block;
+    width: 100%;
+    height: 12.5rem;
+    max-height: none;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .stage-mascot,
+  .stage-slide[data-slug='mijiabar'] .stage-mascot {
+    width: min(120px, 32%);
+    right: -0.25rem;
   }
 
   .stage-head {

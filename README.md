@@ -22,7 +22,14 @@
 
 公测产品使用各自官网的标志。母品牌 JPG（书与粉兔、蓝猫、黄熊）只代表 Beastry，不充当产品吉祥物。没有核实到正式标志的项目不另画替代。MijiaBar 是非官方项目，与小米公司无关。AgentKey 尚未经过安全审计。剪贴板 / PDF 等构思只在 ideas 库，不进产品网格。
 
-主站导航还有 `/help` 和 `/community`。帮助把 Bug 和建议分到对应 GitHub；社区只链到已有的想法模板和路线图，没有账号或论坛。
+主站导航还有 `/zh/help`、`/zh/community`（英文版在 `/en/…`）。帮助把 Bug 和建议分到对应 GitHub；社区只链到已有的想法模板和路线图，没有账号或论坛。
+
+### 中英文两个站
+
+- 中文在 `/zh/…`，英文在 `/en/…`。根路径 `/` 按访客上次的选择或浏览器语言跳到其中一个，没有偏好时去英文。
+- 页面仍在 `src/pages/[lang]/` 里中英并排书写（`<span lang="zh-Hans">…</span><span lang="en">…</span>`）。构建时 [`src/middleware.ts`](src/middleware.ts) 删掉不属于当前语言的元素，所以每个发布页只带一种语言。加了 `data-keep-lang` 的元素两边都保留。
+- 链接用 [`src/i18n.ts`](src/i18n.ts) 的 `localize(lang, '/projects')` 生成。旧地址（`/projects`、`/help` 等）在 [`public/_redirects`](public/_redirects) 里 301 到中文页。
+- 首页和作品页的图片用的是 [`scripts/optimize-images.mjs`](scripts/optimize-images.mjs) 生成的 WebP 小图；改了原图后运行 `node scripts/optimize-images.mjs` 重新生成。
 
 ## Contact
 
@@ -45,6 +52,7 @@ npm run dev
 ```bash
 npm run build    # 输出到 dist/
 npm run preview  # 本地预览构建结果
+npm test         # 源码与 i18n 单元测试
 ```
 
 ## 部署到 Cloudflare Pages

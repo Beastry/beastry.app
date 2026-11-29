@@ -58,26 +58,35 @@ test('mother-site navigation is Chinese or English, with real destinations', () 
   for (const href of ['/projects', '/#downloads', '/community', '/about']) {
     assert.match(data, new RegExp(`href: '${href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}'`));
   }
-  assert.match(read('src/components/Header.astro'), /href="\/"/);
+  assert.match(header, /class="wordmark" href=\{lang \? localize\(lang, '\/'\)/);
   assert.match(read('src/components/Footer.astro'), /id="contact"/);
-  assert.match(read('src/pages/help.astro'), /bugUrl/);
+  assert.match(read('src/pages/[lang]/help.astro'), /bugUrl/);
   assert.doesNotMatch(data, /href: '\/agents'/);
   assert.doesNotMatch(header, /href="\/agents"/);
   assert.match(header, /data-lang-set="zh"/);
   assert.match(header, /data-lang-set="en"/);
   assert.doesNotMatch(header, /data-lang-set="both"/);
   assert.doesNotMatch(header, /中英/);
-  assert.match(layout, /data-lang="zh"/);
-  assert.match(layout, /lang === 'both'/);
-  assert.match(layout, /localStorage\.setItem\('beastry-lang', 'zh'\)/);
+  // Two separate sites: the switch links to the same page in the other language.
+  assert.match(header, /data-keep-lang/);
+  assert.match(header, /hreflang=/);
+  assert.match(header, /localStorage\.setItem\(/);
+  assert.match(layout, /rel="alternate"/);
+  assert.match(layout, /hreflang: 'x-default'/);
+  assert.match(layout, /rel="canonical"/);
+  assert.match(layout, /og:image/);
+  assert.match(layout, /summary_large_image/);
+  const root = read('src/pages/index.astro');
+  assert.match(root, /navigator\.languages/);
+  assert.match(root, /langStorageKey|beastry-lang/);
   assert.doesNotMatch(layout, /dataset\.lang = 'both'|dataset\.lang = "both"/);
   assert.doesNotMatch(css, /data-lang='both'|data-lang="both"/);
   assert.doesNotMatch(header, /href=""/);
   assert.doesNotMatch(header, /href="#"/);
-  assert.match(read('src/pages/help.astro'), /bugUrl/);
-  assert.match(read('src/pages/help.astro'), /suggestUrl/);
-  assert.match(read('src/pages/community.astro'), /ideaIssue/);
-  assert.match(read('src/pages/community.astro'), /href="\/agents"/);
+  assert.match(read('src/pages/[lang]/help.astro'), /bugUrl/);
+  assert.match(read('src/pages/[lang]/help.astro'), /suggestUrl/);
+  assert.match(read('src/pages/[lang]/community.astro'), /ideaIssue/);
+  assert.match(read('src/pages/[lang]/community.astro'), /href=\{localize\(lang, '\/agents'\)\}/);
 });
 
 test('pinned downloads and logo files are the sourced ones', () => {
@@ -88,20 +97,20 @@ test('pinned downloads and logo files are the sourced ones', () => {
   assert.match(data, /\/stow\/favicon\.svg/);
   assert.match(data, /\/mijiabar\/assets\/icon\.png/);
   assert.match(data, /\/octoshot\/brand\/logo\.svg/);
-  assert.match(read('src/pages/index.astro'), /\/brand\/mark\.jpg/);
-  assert.doesNotMatch(read('src/pages/index.astro'), /mascots-row\.jpg/);
-  assert.doesNotMatch(read('src/pages/about.astro'), /mascots-row\.jpg/);
+  assert.match(read('src/pages/[lang]/index.astro'), /\/brand\/mark-440\.webp/);
+  assert.doesNotMatch(read('src/pages/[lang]/index.astro'), /mascots-row\.jpg/);
+  assert.doesNotMatch(read('src/pages/[lang]/about.astro'), /mascots-row\.jpg/);
   assert.match(read('docs/asset-sources.md'), /list-light\.webp/);
   assert.equal(read('public/media/mijiabar-list-light.webp').slice(0, 4), 'RIFF');
 });
 
 test('pages do not invent download counts or a forum', () => {
   const blob = [
-    'src/pages/index.astro',
-    'src/pages/projects.astro',
-    'src/pages/help.astro',
-    'src/pages/community.astro',
-    'src/pages/agents.astro',
+    'src/pages/[lang]/index.astro',
+    'src/pages/[lang]/projects.astro',
+    'src/pages/[lang]/help.astro',
+    'src/pages/[lang]/community.astro',
+    'src/pages/[lang]/agents.astro',
     'src/data/site.ts',
   ]
     .map(read)
@@ -112,7 +121,7 @@ test('pages do not invent download counts or a forum', () => {
 });
 
 test('agent page and llms.txt link the files that exist', () => {
-  const page = read('src/pages/agents.astro');
+  const page = read('src/pages/[lang]/agents.astro');
   const index = read('public/llms.txt');
   const combined = `${page}\n${index}`;
   for (const url of [
@@ -120,8 +129,8 @@ test('agent page and llms.txt link the files that exist', () => {
     'https://github.com/Beastry/MijiaBar/blob/main/AGENTS.md',
     'https://github.com/Beastry/Splatty/blob/main/CONTRIBUTING.md',
     'https://github.com/Beastry/ideas/issues/new?template=idea.yml',
-    'https://beastry.app/agents',
-    'https://beastry.app/projects',
+    'https://beastry.app/en/agents',
+    'https://beastry.app/en/projects',
   ]) {
     assert.ok(combined.includes(url), url);
   }

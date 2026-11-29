@@ -1,35 +1,67 @@
 ---
 import { navLinks } from '../data/site';
+import { isLang, langStorageKey, localize, pick, unlocalize, type Lang } from '../i18n';
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const lang: Lang | undefined = isLang(Astro.params.lang) ? Astro.params.lang : undefined;
+const rest = unlocalize(Astro.url.pathname);
+const here = lang ? localize(lang, rest) : Astro.url.pathname;
 
 function current(href: string): 'page' | undefined {
-  return href === path ? 'page' : undefined;
+  return href === here ? 'page' : undefined;
 }
+
+/** Same page in the other language. The root 404 links to each home page. */
+const switchTo = (to: Lang) => (lang ? localize(to, rest) : localize(to, '/'));
+const label = (zh: string, en: string) => pick(lang ?? 'zh', zh, en);
 ---
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="wordmark" href="/" data-label-zh="Beastry 首页" data-label-en="Beastry home" aria-label="Beastry 首页">
-      <img class="brand-mark" src="/brand/mark.jpg" width="64" height="64" alt="" />
+    <a class="wordmark" href={lang ? localize(lang, '/') : '/'} aria-label={label('Beastry 首页', 'Beastry home')}>
+      <img
+        class="brand-mark"
+        src="/brand/mark-64.webp"
+        width="64"
+        height="64"
+        alt=""
+        decoding="async"
+      />
       <span>beastry</span>
     </a>
     <div class="header-tools">
-      <nav class="nav nav-desktop" data-label-zh="主导航" data-label-en="Main" aria-label="主导航">
+      <nav class="nav nav-desktop" aria-label={label('主导航', 'Main')}>
         {
           navLinks.map((link) => (
-            <a href={link.href} aria-current={current(link.href)}>
-              <span lang="zh-Hans">{link.zh}</span>
-              <span lang="en">{link.en}</span>
-            </a>
+            <>
+              <a href={localize('zh', link.href)} lang="zh-Hans" aria-current={current(localize('zh', link.href))}>
+                {link.zh}
+              </a>
+              <a href={localize('en', link.href)} lang="en" aria-current={current(localize('en', link.href))}>
+                {link.en}
+              </a>
+            </>
           ))
         }
       </nav>
-      <div class="lang-switch" role="group" data-label-zh="语言" data-label-en="Language" aria-label="语言">
-        <button type="button" data-lang-set="zh" aria-pressed="true">中文</button>
-        <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      <div class="lang-switch" role="group" aria-label={label('语言', 'Language')}>
+        <a
+          href={switchTo('zh')}
+          hreflang="zh-Hans"
+          lang="zh-Hans"
+          data-keep-lang
+          data-lang-set="zh"
+          aria-current={lang === 'zh' ? 'true' : undefined}>中文</a
+        >
+        <a
+          href={switchTo('en')}
+          hreflang="en"
+          lang="en"
+          data-keep-lang
+          data-lang-set="en"
+          aria-current={lang === 'en' ? 'true' : undefined}>EN</a
+        >
       </div>
-      <button type="button" class="theme-btn" id="theme-toggle" aria-label="切换深色或浅色">
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label={label('切换深色或浅色', 'Switch dark or light')}>
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
           <path
             d="M15.5 3.5a8.2 8.2 0 1 0 5 12.2A7.2 7.2 0 0 1 15.5 3.5z"
@@ -53,13 +85,17 @@ function current(href: string): 'page' | undefined {
           <span lang="zh-Hans">菜单</span>
           <span lang="en">Menu</span>
         </summary>
-        <nav class="nav nav-panel" data-label-zh="主导航" data-label-en="Main" aria-label="主导航">
+        <nav class="nav nav-panel" aria-label={label('主导航', 'Main')}>
           {
             navLinks.map((link) => (
-              <a href={link.href} aria-current={current(link.href)}>
-                <span lang="zh-Hans">{link.zh}</span>
-                <span lang="en">{link.en}</span>
-              </a>
+              <>
+                <a href={localize('zh', link.href)} lang="zh-Hans" aria-current={current(localize('zh', link.href))}>
+                  {link.zh}
+                </a>
+                <a href={localize('en', link.href)} lang="en" aria-current={current(localize('en', link.href))}>
+                  {link.en}
+                </a>
+              </>
             ))
           }
         </nav>
@@ -68,10 +104,23 @@ function current(href: string): 'page' | undefined {
   </div>
 </header>
 
+<script is:inline define:vars={{ langStorageKey }}>
+  document.querySelectorAll('[data-lang-set]').forEach((link) => {
+    link.addEventListener('click', () => {
+      try {
+        localStorage.setItem(langStorageKey, link.dataset.langSet);
+      } catch (error) {
+        /* private mode */
+      }
+    });
+  });
+</script>
+
 <script>
   const root = document.documentElement;
   const button = document.getElementById('theme-toggle');
-  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const themeMetas = document.querySelectorAll('meta[name="theme-color"]');
+  const colors = { light: '#fff6ee', dark: '#2a2421' } as const;
 
   function preferred(): 'light' | 'dark' {
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -85,7 +134,7 @@ function current(href: string): 'page' | undefined {
 
   function syncTheme() {
     const mode = currentTheme();
-    if (themeMeta) themeMeta.setAttribute('content', mode === 'dark' ? '#2a2421' : '#fff6ee');
+    if (root.dataset.theme) themeMetas.forEach((meta) => meta.setAttribute('content', colors[mode]));
     if (!button) return;
     const english = root.dataset.lang === 'en';
     const nextLabel =
@@ -99,36 +148,6 @@ function current(href: string): 'page' | undefined {
     button.setAttribute('aria-label', nextLabel);
   }
 
-  function applyLang(next: 'zh' | 'en') {
-    root.dataset.lang = next;
-    root.lang = next === 'en' ? 'en' : 'zh-Hans';
-    const title = next === 'en' ? root.dataset.titleEn : root.dataset.titleZh;
-    const desc = next === 'en' ? root.dataset.descEn : root.dataset.descZh;
-    if (title) document.title = title;
-    const writeMeta = (selector: string, value: string | undefined) => {
-      if (!value) return;
-      document.querySelectorAll(selector).forEach((node) => node.setAttribute('content', value));
-    };
-    writeMeta('meta[name="description"]', desc);
-    writeMeta('meta[property="og:description"]', desc);
-    writeMeta('meta[name="twitter:description"]', desc);
-    writeMeta('meta[property="og:title"]', title);
-    writeMeta('meta[name="twitter:title"]', title);
-    writeMeta('meta[property="og:locale"]', next === 'en' ? 'en_US' : 'zh_CN');
-    document.querySelectorAll<HTMLButtonElement>('[data-lang-set]').forEach((item) => {
-      item.setAttribute('aria-pressed', item.dataset.langSet === next ? 'true' : 'false');
-    });
-    document.querySelectorAll<HTMLElement>('[data-label-zh]').forEach((el) => {
-      const label = next === 'en' ? el.dataset.labelEn : el.dataset.labelZh;
-      if (label) el.setAttribute('aria-label', label);
-    });
-    document.querySelectorAll<HTMLImageElement>('[data-alt-zh]').forEach((img) => {
-      const alt = next === 'en' ? img.dataset.altEn : img.dataset.altZh;
-      if (alt) img.alt = alt;
-    });
-    syncTheme();
-  }
-
   button?.addEventListener('click', () => {
     const next = currentTheme() === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
@@ -140,19 +159,6 @@ function current(href: string): 'page' | undefined {
     syncTheme();
   });
 
-  document.querySelectorAll<HTMLButtonElement>('[data-lang-set]').forEach((item) => {
-    item.addEventListener('click', () => {
-      const next = item.dataset.langSet;
-      if (next !== 'zh' && next !== 'en') return;
-      try {
-        localStorage.setItem('beastry-lang', next);
-      } catch {
-        /* private mode */
-      }
-      applyLang(next);
-    });
-  });
-
-  applyLang(root.dataset.lang === 'en' ? 'en' : 'zh');
+  syncTheme();
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncTheme);
 </script>

@@ -65,3 +65,7 @@ The book, pink rabbit, blue cat, and yellow bear stay the mother brand in `publi
 ## Agent index
 
 Checked 2026-11-23. `AGENTS.md` was on the default branch of [Beastry/stow](https://github.com/Beastry/stow/blob/main/AGENTS.md) and [Beastry/MijiaBar](https://github.com/Beastry/MijiaBar/blob/main/AGENTS.md) only. `CONTRIBUTING.md` was in [Beastry/Splatty](https://github.com/Beastry/Splatty/blob/main/CONTRIBUTING.md) only. Stow also had `CLAUDE.md`, `DEVELOPING.md`, `RELEASING.md`, and `ROADMAP.md` in the repo root. Beastry/ideas had `.github/ISSUE_TEMPLATE/idea.yml`. Octoshot, AgentKey, LetterBee, jiyi-mianbao, and beastry.app had no `AGENTS.md`. The website page `/agents` and `public/llms.txt` link those files. They do not copy open issues or release versions.
+
+## Derived copies
+
+`scripts/optimize-images.mjs` makes smaller WebP (and one PNG) copies of files listed above, for faster pages. They are resized or re-encoded only, not redrawn: `public/brand/mark-64.webp`, `mark-440.webp` (from `mark.jpg`), `apple-touch-icon.png` (from `app-icon-1024.png`); `public/media/*-220/440.webp`, `*-190/380.webp` (from the three character PNGs); `mijiabar-icon-144.webp` (from `public/mijiabar/assets/icon.png`); `stow-grid-light-640/1280.webp` (from `public/stow/assets/grid-light.webp`). The originals stay in place.

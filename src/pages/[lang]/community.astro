@@ -1,6 +1,13 @@
 ---
-import Base from '../layouts/Base.astro';
-import { products, site } from '../data/site';
+import Base from '../../layouts/Base.astro';
+import { products, site } from '../../data/site';
+import { langOf, langPaths, localize, pick } from '../../i18n';
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const lang = langOf(Astro.params);
 
 const description =
   '有一些事还开着。人和 agent 都可以接手。提交、+1 和留言都在 GitHub 上完成。这里没有账号，也不记投票。';
@@ -27,9 +34,7 @@ const promptEn = 'Read https://beastry.app/llms.txt and start from an open item 
 
       <div
         class="stats"
-        data-label-zh="来自 GitHub 的公开数字"
-        data-label-en="Public figures from GitHub"
-        aria-label="来自 GitHub 的公开数字"
+        aria-label={pick(lang, "来自 GitHub 的公开数字", "Public figures from GitHub")}
       >
         <div class="stat">
           <div class="stat-num" id="stat-ideas">—</div>
@@ -45,8 +50,8 @@ const promptEn = 'Read https://beastry.app/llms.txt and start from an open item 
         </div>
       </div>
       <p class="stats-note" id="stats-note">
-        <span lang="zh-Hans">数字在打开页面后向 GitHub 查询。查询完成前不显示 0。可接手任务只计入标了 help wanted 或 good first issue 的打开 Issue。近期合并计入最近 7 天。</span>
-        <span lang="en">Figures are requested from GitHub after the page opens. Nothing is shown as 0 before that query finishes. Tasks to pick up count only open issues labeled help wanted or good first issue. Recently merged counts the last 7 days.</span>
+        <span lang="zh-Hans">数字来自 GitHub 公开记录。可接手任务指标了 help wanted 或 good first issue 的 Issue，近期合并指最近 7 天。</span>
+        <span lang="en">Figures come from public GitHub records. Tasks are open issues labeled help wanted or good first issue. Recently merged covers the last 7 days.</span>
       </p>
 
       <section class="agent" aria-labelledby="agent-title">
@@ -62,7 +67,7 @@ const promptEn = 'Read https://beastry.app/llms.txt and start from an open item 
           </button>
         </div>
         <p class="agent-links">
-          <a href="/agents"><span lang="zh-Hans">Agent 说明</span><span lang="en">For agents</span></a>
+          <a href={localize(lang, '/agents')}><span lang="zh-Hans">Agent 说明</span><span lang="en">For agents</span></a>
           <a href="/llms.txt">/llms.txt</a>
         </p>
         <p>
@@ -87,8 +92,7 @@ const promptEn = 'Read https://beastry.app/llms.txt and start from an open item 
           <span lang="en">From Beastry/ideas. A +1 shows interest and does not set priority. An idea is not a product yet.</span>
         </p>
         <div id="idea-board">
-          <p lang="zh-Hans">打开页面后向 GitHub 读取。若读不到，记录仍在上面的链接里。</p>
-          <p lang="en">Read from GitHub after the page opens. If that read fails, the record is still at the link above.</p>
+          <p class="board-loading"><span lang="zh-Hans">正在从 GitHub 读取…</span><span lang="en">Loading from GitHub…</span></p>
         </div>
       </section>
 
@@ -107,10 +111,9 @@ const promptEn = 'Read https://beastry.app/llms.txt and start from an open item 
           <span lang="en">This site does not keep its own task list. Only open issues labeled help wanted or good first issue appear here.</span>
         </p>
         <div id="task-board">
-          <p lang="zh-Hans">带标签的任务在页面打开后向 GitHub 查询。没有就显示没有。</p>
-          <p lang="en">Labeled tasks are requested from GitHub after the page opens. No result means none.</p>
+          <p class="board-loading"><span lang="zh-Hans">正在从 GitHub 读取…</span><span lang="en">Loading from GitHub…</span></p>
         </div>
-        <div class="repo-chips" data-label-zh="仓库 Issues" data-label-en="Repository issues" aria-label="仓库 Issues">
+        <div class="repo-chips" aria-label={pick(lang, "仓库 Issues", "Repository issues")}>
           {
             products.map((product) => (
               <a href={`${product.github}/issues`} rel="noreferrer">
@@ -138,8 +141,7 @@ const promptEn = 'Read https://beastry.app/llms.txt and start from an open item 
           <span lang="en">At most eight are listed below. A merge means the change landed in a repository. It does not make the work an official brand asset. Releases still need a maintainer.</span>
         </p>
         <div id="pull-board">
-          <p lang="zh-Hans">已合并的记录在页面打开后向 GitHub 查询。</p>
-          <p lang="en">Merged records are requested from GitHub after the page opens.</p>
+          <p class="board-loading"><span lang="zh-Hans">正在从 GitHub 读取…</span><span lang="en">Loading from GitHub…</span></p>
         </div>
       </section>
 
@@ -166,8 +168,8 @@ const promptEn = 'Read https://beastry.app/llms.txt and start from an open item 
             <li>
               <h3><span lang="zh-Hans">已有的作品</span><span lang="en">An existing app</span></h3>
               <p>
-                <span lang="zh-Hans">问题和建议去<a href="/help">帮助</a>。代码用那个仓库的 Pull Request 交回。</span>
-                <span lang="en">Bugs and suggestions start at <a href="/help">Help</a>. Code comes back as a pull request to that repository.</span>
+                <span lang="zh-Hans">问题和建议去<a href="/zh/help">帮助</a>。代码用那个仓库的 Pull Request 交回。</span>
+                <span lang="en">Bugs and suggestions start at <a href="/en/help">Help</a>. Code comes back as a pull request to that repository.</span>
               </p>
             </li>
           </ul>
@@ -178,8 +180,8 @@ const promptEn = 'Read https://beastry.app/llms.txt and start from an open item 
         <summary><span lang="zh-Hans">权利与说明</span><span lang="en">Rights and notes</span></summary>
         <div class="more-body">
           <p>
-            <span lang="zh-Hans">想法还不是正式作品。正式作品在<a href="/projects">作品</a>。一条 Issue 在维护者另作决定之前，不是正式资产，也不把权利转给 Beastry。本站没有账号，也没有权利转让表单。</span>
-            <span lang="en">An idea is not a product yet. The products are on <a href="/projects">Works</a>. An issue is not an official asset, and it does not transfer rights to Beastry, unless a maintainer decides that later. This site has no account and no assignment form.</span>
+            <span lang="zh-Hans">想法还不是正式作品。正式作品在<a href="/zh/projects">作品</a>。一条 Issue 在维护者另作决定之前，不是正式资产，也不把权利转给 Beastry。本站没有账号，也没有权利转让表单。</span>
+            <span lang="en">An idea is not a product yet. The products are on <a href="/en/projects">Works</a>. An issue is not an official asset, and it does not transfer rights to Beastry, unless a maintainer decides that later. This site has no account and no assignment form.</span>
           </p>
           <p>
             <span lang="zh-Hans">母品牌的粉兔、蓝猫、黄熊写在<a href={beasts} rel="noreferrer">Beastry/brand 的寓言三兽</a>。</span>
@@ -190,8 +192,8 @@ const promptEn = 'Read https://beastry.app/llms.txt and start from an open item 
             <span lang="en">People and agents are both welcome. Submitting, adding +1, and commenting use a responsible person’s own GitHub account. An agent may draft the words. Merges, releases, and permissions stay with the maintainer.</span>
           </p>
           <p>
-            <span lang="zh-Hans">未登录时，读取大约每小时 60 次，搜索大约每分钟 10 次，按来访者的网络计算。到上限时，列表会说明读不到，上面的 GitHub 链接仍可用。写信：<a href="mailto:community@beastry.app">community@beastry.app</a>。</span>
-            <span lang="en">Signed-out reads are about 60 an hour, and searches about 10 a minute, counted on the visitor’s network. At the limit the list says GitHub could not be read, and the links above still work. Write to <a href="mailto:community@beastry.app">community@beastry.app</a>.</span>
+            <span lang="zh-Hans">GitHub 限制了未登录时的读取次数。列表偶尔读不到时，稍后再试，或直接点上面的 GitHub 链接。其他问题写信到 <a href="mailto:community@beastry.app">community@beastry.app</a>。</span>
+            <span lang="en">GitHub limits how often a signed-out visitor can read it. If a list does not load, try again later or use the GitHub links above. Anything else: <a href="mailto:community@beastry.app">community@beastry.app</a>.</span>
           </p>
         </div>
       </details>
@@ -212,7 +214,7 @@ const promptEn = 'Read https://beastry.app/llms.txt and start from an open item 
     renderTasks,
     type BoardState,
     type Lang,
-  } from '../lib/cocreate';
+  } from '../../lib/cocreate';
 
   const ideaBoard = document.querySelector<HTMLElement>('#idea-board');
   const taskBoard = document.querySelector<HTMLElement>('#task-board');
