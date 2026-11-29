@@ -1488,3 +1488,453 @@ html.stage-js .stage-slide:not(.is-active) button {
     transition: none !important;
   }
 }
+
+/* Participate page only. Other pages do not use .participate. */
+.participate h1 {
+  max-width: 16em;
+  font-size: clamp(1.95rem, 3.4vw, 2.55rem);
+}
+
+.participate .intro {
+  max-width: 42rem;
+}
+
+.participate .lede {
+  max-width: 42rem;
+  margin: 0.9rem 0 0;
+  font-size: 1.12rem;
+}
+
+.participate .stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  max-width: 42rem;
+  margin: 2.1rem 0 0;
+}
+
+.participate .stat {
+  padding: 1rem 1.15rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  background: var(--bg-elev);
+  box-shadow: var(--shadow);
+}
+
+.participate .stat-num {
+  font-variant-numeric: tabular-nums;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.participate .stat-label {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.participate .stats-note {
+  max-width: 42rem;
+  margin: 0.7rem 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.participate .agent {
+  max-width: 52rem;
+  margin: 1.8rem 0 0;
+  padding: 1.05rem 1.2rem 1.15rem;
+  border: 1px solid color-mix(in srgb, var(--mint) 70%, var(--line));
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, var(--mint) 42%, var(--bg-elev));
+}
+
+.participate .agent h2 {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.participate .agent p {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.participate .agent-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+
+.participate .agent-cmd {
+  flex: 1;
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--bg-elev);
+  color: var(--ink);
+  font-family: 'SF Mono', ui-monospace, 'Noto Sans Mono CJK SC', Menlo, Consolas, monospace;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  white-space: normal;
+}
+
+.participate .copy-btn {
+  flex: none;
+  min-height: 44px;
+  padding: 0 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--bg-elev);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.participate .copy-btn:hover {
+  border-color: var(--accent);
+}
+
+.participate .agent-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  margin: 0.65rem 0 0;
+  font-size: 0.9rem;
+}
+
+.participate .agent-links a {
+  color: var(--ink);
+}
+
+.participate .board-section {
+  margin: 2.8rem 0 0;
+}
+
+.participate .section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.2rem;
+  margin: 0 0 0.55rem;
+}
+
+.participate .section-head h2 {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+
+.participate .section-count {
+  margin-left: 0.45rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.participate .section-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.9rem;
+  font-size: 0.92rem;
+}
+
+.participate .section-note {
+  max-width: 42rem;
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-wrap: pretty;
+}
+
+.participate .idea-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.participate .card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 1.05rem 1.15rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  background: var(--bg-elev);
+  box-shadow: var(--shadow);
+  color: inherit;
+  text-decoration: none;
+}
+
+.participate a.card:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  color: inherit;
+}
+
+.participate .card h3 {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.participate .card-body {
+  flex: 1;
+  margin: 0.45rem 0 0;
+  font-size: 0.98rem;
+  text-wrap: pretty;
+}
+
+.participate .card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 0.8rem;
+  margin: 0.85rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.participate .labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.65rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.participate .labels li {
+  padding: 0.08rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--honey) 55%, var(--bg-elev));
+  font-size: 0.78rem;
+}
+
+.participate .empty-card {
+  padding: 1.2rem 1.2rem 1.25rem;
+  border: 1px dashed color-mix(in srgb, var(--line) 80%, var(--muted));
+  border-radius: 1.15rem;
+  background: color-mix(in srgb, var(--bg-elev) 70%, transparent);
+}
+
+.participate .empty-card p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.participate .empty-card p + p {
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.participate .repo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.9rem 0 0;
+}
+
+.participate .repo-chips a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.15rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-elev);
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+
+.participate .repo-chips a:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.participate .merge-list {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  background: var(--bg-elev);
+}
+
+.participate .merge-list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.participate .merge-list a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.7rem 1rem;
+  align-items: baseline;
+  padding: 0.85rem 1.1rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.participate .merge-list a:hover {
+  background: color-mix(in srgb, var(--peach) 22%, var(--bg-elev));
+  color: inherit;
+}
+
+.participate .repo-tag {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.participate .merge-title {
+  font-weight: 600;
+  text-wrap: pretty;
+}
+
+.participate .merge-side {
+  color: var(--muted);
+  font-size: 0.86rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.participate .more {
+  max-width: 46rem;
+  margin: 2.6rem 0 0;
+}
+
+.participate .more + .more {
+  margin-top: 0.7rem;
+}
+
+.participate .more summary {
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 1.02rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.participate .more summary::-webkit-details-marker {
+  display: none;
+}
+
+.participate .more summary::after {
+  content: '';
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-left: 0.55rem;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(45deg) translateY(-2px);
+}
+
+.participate .more[open] summary::after {
+  transform: rotate(225deg) translateY(-2px);
+}
+
+.participate .more-body {
+  padding: 0 0 1rem;
+}
+
+.participate .more-body p {
+  margin: 0;
+  font-size: 0.98rem;
+  text-wrap: pretty;
+}
+
+.participate .more-body p + p {
+  margin-top: 0.55rem;
+}
+
+.participate .start-list {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.participate .start-list h3 {
+  margin: 0 0 0.2rem;
+  font-family: var(--sans);
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.participate .start-list p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.participate .start-list a {
+  font-weight: 600;
+}
+
+@media (max-width: 800px) {
+  .participate .idea-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .participate .merge-list a {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
+  .participate .merge-side {
+    text-align: left;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 720px) {
+  .participate .stats {
+    gap: 0.5rem;
+  }
+
+  .participate .stat {
+    padding: 0.85rem 0.6rem 0.9rem;
+  }
+
+  .participate .stat-num {
+    font-size: 1.55rem;
+  }
+
+  .participate .stat-label {
+    font-size: 0.8rem;
+  }
+
+  .participate .agent-row {
+    flex-direction: column;
+  }
+
+  .participate .copy-btn {
+    align-self: flex-start;
+  }
+}
