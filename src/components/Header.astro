@@ -148,8 +148,7 @@ const label = (zh: string, en: string) => pick(lang ?? 'zh', zh, en);
     button.setAttribute('aria-label', nextLabel);
   }
 
-  button?.addEventListener('click', () => {
-    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+  function applyTheme(next: 'light' | 'dark') {
     root.dataset.theme = next;
     try {
       localStorage.setItem('theme', next);
@@ -157,6 +156,22 @@ const label = (zh: string, en: string) => pick(lang ?? 'zh', zh, en);
       /* private mode */
     }
     syncTheme();
+  }
+
+  button?.addEventListener('click', () => {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still || !document.startViewTransition) {
+      applyTheme(next);
+      return;
+    }
+    // The new theme spreads out in a circle from the toggle (see .theme-switching in global.css).
+    const box = button.getBoundingClientRect();
+    root.style.setProperty('--vt-x', `${box.left + box.width / 2}px`);
+    root.style.setProperty('--vt-y', `${box.top + box.height / 2}px`);
+    root.classList.add('theme-switching');
+    const transition = document.startViewTransition(() => applyTheme(next));
+    transition.finished.finally(() => root.classList.remove('theme-switching'));
   });
 
   syncTheme();

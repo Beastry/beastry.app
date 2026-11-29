@@ -354,9 +354,10 @@ a:hover {
 }
 
 .wordmark img.brand-mark {
-  width: 1.7rem;
-  height: 1.7rem;
-  border-radius: 0.45rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--line);
   object-fit: cover;
 }
 
@@ -1230,7 +1231,7 @@ html[data-lang='en'] .welcome-card h1 {
 }
 
 .text-link {
-  color: #2a2421;
+  color: var(--ink);
   font-weight: 600;
   text-decoration: none;
   min-height: 44px;
@@ -2103,5 +2104,510 @@ html.stage-js .stage-slide:not(.is-active) button {
 
   .participate .copy-btn {
     align-self: flex-start;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Help page: one card per product instead of a long single column.
+   ------------------------------------------------------------------ */
+.help-page .wrap {
+  width: min(58rem, calc(100% - 2rem));
+}
+
+.help-page .help-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: 0.85rem;
+  margin: 1.75rem 0 0.5rem;
+}
+
+.help-page .help-list > li {
+  display: flex;
+  flex-direction: column;
+  padding: 1.05rem 1.15rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  background: var(--bg-elev);
+}
+
+.help-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.help-page .help-list h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.help-page .help-list .status {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.help-page .help-list p {
+  margin: 0.45rem 0 0;
+}
+
+.help-page .help-list .project-links {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  color: var(--muted);
+}
+
+.help-page .help-list .project-links a {
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------------
+   Dark mode for the hand-tuned light surfaces (hero, stage, invite).
+   light-dark() follows color-scheme, which both dark rules set.
+   Browsers without light-dark() ignore these and keep the light look.
+   ------------------------------------------------------------------ */
+.welcome-card {
+  background: linear-gradient(
+    105deg,
+    light-dark(#ffe4d4, #4a3028) 0%,
+    light-dark(#fff6ee, #352e2a) 48%,
+    light-dark(#e4f1fb, #263845) 100%
+  );
+  color: light-dark(#2a2421, var(--ink));
+}
+
+.welcome-card h1,
+.welcome-card .lede,
+.welcome-card .text-link {
+  color: light-dark(#2a2421, var(--ink));
+}
+
+.welcome-card .kicker {
+  color: light-dark(#6b625b, var(--muted));
+}
+
+.welcome-mark {
+  box-shadow: 0 18px 44px light-dark(rgba(194, 65, 45, 0.12), rgba(0, 0, 0, 0.35));
+}
+
+.stage-slide {
+  background: light-dark(
+    var(--slide-bg, #fff6ee),
+    color-mix(in srgb, var(--slide-bg, #fff6ee) 14%, #2f2925)
+  );
+  color: light-dark(var(--slide-ink, #2a2421), var(--ink));
+  box-shadow: inset 0 0 0 1px light-dark(transparent, rgba(255, 255, 255, 0.06));
+}
+
+.stage-copy p {
+  color: light-dark(var(--slide-muted, #5c4636), var(--muted));
+}
+
+.stage-download {
+  background: light-dark(#fff, rgba(255, 255, 255, 0.09));
+  color: light-dark(#2a2421, var(--ink));
+  border-color: light-dark(rgba(42, 36, 33, 0.08), rgba(255, 255, 255, 0.14));
+}
+
+.stage-slide[data-slug='octoshot'] .stage-download {
+  background: light-dark(#f4f7fb, rgba(255, 255, 255, 0.09));
+  color: light-dark(#1b2430, var(--ink));
+}
+
+.stage-version {
+  background: light-dark(rgba(42, 36, 33, 0.07), rgba(255, 255, 255, 0.12));
+}
+
+.stage-arrow {
+  border-color: light-dark(#eadfd4, var(--line));
+  background: light-dark(#fff, var(--bg-elev));
+  color: light-dark(#2a2421, var(--ink));
+}
+
+.invite-card {
+  background: light-dark(color-mix(in srgb, var(--bg-elev) 88%, white), var(--bg-elev));
+}
+
+/* ------------------------------------------------------------------
+   Motion. All of it is decoration: content is readable without it,
+   and prefers-reduced-motion switches it off at the end of this block.
+   Entrance and reveal animations use the individual `translate`,
+   `scale`, and `rotate` properties so hover `transform`s still work.
+   ------------------------------------------------------------------ */
+:root {
+  --ease-out: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+/* Page to page: a short cross-fade. The header stays where it is. */
+@view-transition {
+  navigation: auto;
+}
+
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-old(root) {
+  animation: 140ms ease both vt-fade-out;
+}
+
+::view-transition-new(root) {
+  animation: 260ms var(--ease-out) both vt-rise-in;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-rise-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+/* Theme switch: the new theme spreads out from the toggle (Header.astro sets --vt-x/--vt-y). */
+:root.theme-switching .site-header {
+  view-transition-name: none;
+}
+
+:root.theme-switching::view-transition-old(root) {
+  animation: none;
+}
+
+:root.theme-switching::view-transition-new(root) {
+  animation: 520ms var(--ease-out) both theme-reveal;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--vt-x, 100%) var(--vt-y, 0));
+  }
+  to {
+    clip-path: circle(150vmax at var(--vt-x, 100%) var(--vt-y, 0));
+  }
+}
+
+/* Header gains a soft shadow once the page scrolls. */
+@supports (animation-timeline: scroll()) {
+  .site-header {
+    animation: header-lift linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 96px;
+  }
+
+  @keyframes header-lift {
+    to {
+      border-bottom-color: transparent;
+      box-shadow: 0 8px 28px light-dark(rgba(42, 36, 33, 0.08), rgba(0, 0, 0, 0.35));
+    }
+  }
+}
+
+/* Controls: quick color changes, a slight lift on hover, a press on click. */
+.button,
+.stage-download,
+.copy-btn,
+.stage-arrow,
+.theme-btn,
+.lang-switch a,
+.nav a,
+.stage-tab,
+.download-card,
+.help-page .help-list > li,
+.participate .card,
+.participate .repo-chips a,
+.participate .merge-list a {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 220ms ease,
+    transform 220ms var(--ease-out);
+}
+
+.button:hover,
+.stage-download:hover {
+  transform: translateY(-1px);
+}
+
+.button.primary:hover {
+  box-shadow: 0 10px 24px rgba(194, 65, 45, 0.28);
+}
+
+.button:active,
+.stage-download:active,
+.copy-btn:active,
+.stage-arrow:active,
+.theme-btn:active,
+.lang-switch a:active,
+.nav a:active {
+  transform: scale(0.96);
+}
+
+.stage-arrow:hover {
+  transform: scale(1.06);
+  box-shadow: 0 8px 22px light-dark(rgba(42, 36, 33, 0.14), rgba(0, 0, 0, 0.4));
+}
+
+.stage-tab:hover {
+  color: var(--ink);
+}
+
+.theme-btn svg {
+  transition: rotate 500ms var(--ease-spring);
+}
+
+.theme-btn:hover svg {
+  rotate: -20deg;
+}
+
+.copy-btn[data-state='done'] {
+  border-color: color-mix(in srgb, #2f9e74 55%, var(--line));
+  background: color-mix(in srgb, #2f9e74 14%, var(--bg-elev));
+}
+
+/* Chevron links nudge toward where they go. */
+.text-link [aria-hidden='true'],
+.stage-more a [aria-hidden='true'] {
+  display: inline-block;
+  transition: translate 220ms var(--ease-out);
+}
+
+.text-link:hover [aria-hidden='true'],
+.stage-more a:hover [aria-hidden='true'] {
+  translate: 3px 0;
+}
+
+/* Inline links: a quiet underline that firms up on hover. */
+.prose a:not(.button),
+.lede a,
+.legal a,
+.project-links a,
+.footnote a {
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition:
+    color 180ms ease,
+    text-decoration-color 180ms ease;
+}
+
+.prose a:not(.button):hover,
+.lede a:hover,
+.legal a:hover,
+.project-links a:hover,
+.footnote a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Cards lift a little under the pointer. */
+@media (hover: hover) {
+  .download-card:hover,
+  .help-page .help-list > li:hover,
+  .participate a.card:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+    box-shadow: 0 12px 30px light-dark(rgba(42, 36, 33, 0.08), rgba(0, 0, 0, 0.3));
+  }
+}
+
+/* Homepage welcome: copy rises in, the mark pops in. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+@keyframes soft-rise-in {
+  from {
+    opacity: 0.35;
+    translate: 0 10px;
+  }
+}
+
+@keyframes mark-pop {
+  from {
+    opacity: 0;
+    scale: 0.86;
+    rotate: -8deg;
+  }
+}
+
+.welcome-copy > * {
+  animation: rise-in 700ms var(--ease-out) backwards;
+}
+
+/* The heading and lede never start fully transparent, so they still count as painted early. */
+.welcome-copy > h1,
+.welcome-copy > .lede {
+  animation-name: soft-rise-in;
+}
+
+.welcome-copy > :nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.welcome-copy > :nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.welcome-copy > :nth-child(4) {
+  animation-delay: 210ms;
+}
+
+.welcome-mark {
+  animation: mark-pop 900ms var(--ease-spring) 120ms backwards;
+  transition:
+    rotate 500ms var(--ease-spring),
+    scale 500ms var(--ease-spring);
+}
+
+.welcome-mark:hover {
+  rotate: -5deg;
+  scale: 1.04;
+}
+
+/* Product stage: the active card is in focus, the peek recedes, and the mascot hops in. */
+html.stage-js .stage-slide {
+  transform-origin: left center;
+  transition:
+    opacity 450ms ease,
+    scale 450ms var(--ease-out);
+}
+
+html.stage-js .stage-slide:not(.is-active) {
+  opacity: 0.6;
+  scale: 0.965;
+}
+
+html.stage-js .stage-mascot {
+  transition:
+    translate 650ms var(--ease-spring) 120ms,
+    rotate 650ms var(--ease-spring) 120ms,
+    opacity 300ms ease 120ms;
+}
+
+html.stage-js .stage-slide:not(.is-active) .stage-mascot {
+  opacity: 0;
+  translate: 0 18px;
+  rotate: -6deg;
+}
+
+.stage-shot {
+  transition: translate 400ms var(--ease-out), box-shadow 400ms ease;
+}
+
+@media (hover: hover) {
+  .stage-slide.is-active:hover .stage-shot {
+    translate: 0 -3px;
+  }
+}
+
+/* Sections fade up as they scroll into view (where scroll-driven animations exist). */
+@supports (animation-timeline: view()) {
+  .stage-frame,
+  .invite-card,
+  .project,
+  .download-card,
+  .help-page .help-list > li,
+  .participate .agent,
+  .participate .board-section,
+  .about-page .prose > h2 {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      translate: 0 22px;
+    }
+  }
+}
+
+/* GitHub boards: a gentle shimmer while loading. */
+.board-loading {
+  margin: 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  color: var(--muted);
+  background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--peach) 45%, transparent) 50%,
+      transparent 100%
+    )
+    0 0 / 200% 100% no-repeat,
+    var(--bg-elev);
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 150% 0, 0 0;
+  }
+  to {
+    background-position: -50% 0, 0 0;
+  }
+}
+
+.participate .empty-card,
+.participate .idea-grid > *,
+.participate .merge-list > li {
+  animation: rise-in 420ms var(--ease-out) backwards;
+}
+
+.participate .idea-grid > :nth-child(2),
+.participate .merge-list > li:nth-child(2) {
+  animation-delay: 40ms;
+}
+
+.participate .idea-grid > :nth-child(3),
+.participate .merge-list > li:nth-child(3) {
+  animation-delay: 80ms;
+}
+
+.participate .idea-grid > :nth-child(n + 4),
+.participate .merge-list > li:nth-child(n + 4) {
+  animation-delay: 120ms;
+}
+
+.participate .more summary::after {
+  transition: transform 250ms var(--ease-out);
+}
+
+/* Reduced motion: no movement anywhere, color changes stay instant. */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html.stage-js .stage-slide:not(.is-active) {
+    scale: none;
+  }
+
+  html.stage-js .stage-slide:not(.is-active) .stage-mascot {
+    opacity: 1;
+    translate: none;
+    rotate: none;
+  }
+
+  .welcome-mark:hover {
+    rotate: none;
+    scale: none;
   }
 }

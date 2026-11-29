@@ -15,17 +15,19 @@ const descriptionEn =
 ---
 
 <Base title="帮助" titleEn="Help" description={description} descriptionEn={descriptionEn}>
-  <article class="page">
-    <div class="wrap prose">
-      <p class="kicker"><span lang="zh-Hans">帮助</span><span lang="en">Help</span></p>
-      <h1><span lang="zh-Hans">帮助</span><span lang="en">Help</span></h1>
-      <p lang="zh-Hans">
-        每个产品的 Bug 和建议都进它自己的 GitHub Issues，标题不同，方便认。新的产品想法不要写进某个产品的仓库，请到
-        <a href={site.ideaIssue} rel="noreferrer">Beastry/ideas</a>。没有账号，也没有论坛。
-      </p>
-      <p lang="en">
-        A bug or a suggestion goes to that product’s own GitHub issues, with a title that says which it is. A new product idea belongs in Beastry/ideas, not in an existing app’s repo. There is no account and no forum.
-      </p>
+  <article class="page help-page">
+    <div class="wrap">
+      <div class="prose">
+        <p class="kicker"><span lang="zh-Hans">帮助</span><span lang="en">Help</span></p>
+        <h1><span lang="zh-Hans">帮助</span><span lang="en">Help</span></h1>
+        <p lang="zh-Hans">
+          每个产品的 Bug 和建议都进它自己的 GitHub Issues，标题不同，方便认。新的产品想法不要写进某个产品的仓库，请到
+          <a href={site.ideaIssue} rel="noreferrer">Beastry/ideas</a>。没有账号，也没有论坛。
+        </p>
+        <p lang="en">
+          A bug or a suggestion goes to that product’s own GitHub issues, with a title that says which it is. A new product idea belongs in Beastry/ideas, not in an existing app’s repo. There is no account and no forum.
+        </p>
+      </div>
 
       <ul class="help-list">
         {
@@ -33,14 +35,16 @@ const descriptionEn =
             const status = statusMeta[product.status];
             return (
               <li id={product.slug}>
-                <h2>
-                  {product.name}
-                  {product.aka && <span class="aka">{product.aka}</span>}
-                </h2>
-                <p class={`status status-${product.status}`}>
-                  <span lang="zh-Hans">{status.zh}</span>
-                  <span lang="en">{status.en}</span>
-                </p>
+                <div class="help-head">
+                  <h2>
+                    {product.name}
+                    {product.aka && <span class="aka">{product.aka}</span>}
+                  </h2>
+                  <p class={`status status-${product.status}`}>
+                    <span lang="zh-Hans">{status.zh}</span>
+                    <span lang="en">{status.en}</span>
+                  </p>
+                </div>
                 <p>
                   <span lang="zh-Hans">{product.summaryZh}</span>
                   <span lang="en">{product.summaryEn}</span>
@@ -72,26 +76,28 @@ const descriptionEn =
         }
       </ul>
 
-      <h2><span lang="zh-Hans">安全</span><span lang="en">Security</span></h2>
-      <p lang="zh-Hans">
-        如果发现漏洞，请寄到 <a href="mailto:security@beastry.app">security@beastry.app</a>。AgentKey 的 README 写明尚未经过安全审计。
-      </p>
-      <p lang="en">
-        If you find a vulnerability, email security@beastry.app. AgentKey’s README says it has not been security-audited.
-      </p>
+      <div class="prose">
+        <h2><span lang="zh-Hans">安全</span><span lang="en">Security</span></h2>
+        <p lang="zh-Hans">
+          如果发现漏洞，请寄到 <a href="mailto:security@beastry.app">security@beastry.app</a>。AgentKey 的 README 写明尚未经过安全审计。
+        </p>
+        <p lang="en">
+          If you find a vulnerability, email security@beastry.app. AgentKey’s README says it has not been security-audited.
+        </p>
 
-      <h2><span lang="zh-Hans">其他联系</span><span lang="en">Other contact</span></h2>
-      <ul>
-        {
-          site.emails.map((email) => (
-            <li>
-              <a href={`mailto:${email.address}`}>{email.address}</a>
-              <span lang="zh-Hans"> — {email.labelZh}</span>
-              <span lang="en"> — {email.labelEn}</span>
-            </li>
-          ))
-        }
-      </ul>
+        <h2><span lang="zh-Hans">其他联系</span><span lang="en">Other contact</span></h2>
+        <ul>
+          {
+            site.emails.map((email) => (
+              <li>
+                <a href={`mailto:${email.address}`}>{email.address}</a>
+                <span lang="zh-Hans"> — {email.labelZh}</span>
+                <span lang="en"> — {email.labelEn}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
   </article>
 </Base>

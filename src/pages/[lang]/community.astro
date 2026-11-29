@@ -260,7 +260,9 @@ const promptEn = 'Read https://beastry.app/llms.txt and start from an open item 
         await navigator.clipboard.writeText(value);
         if (zh) zh.textContent = '已复制';
         if (en) en.textContent = 'Copied';
+        btn.dataset.state = 'done';
         window.setTimeout(() => {
+          delete btn.dataset.state;
           if (zh) zh.textContent = '复制';
           if (en) en.textContent = 'Copy';
         }, 1600);
