@@ -3,140 +3,216 @@ import Base from '../layouts/Base.astro';
 import { products, site } from '../data/site';
 
 const description =
-  '参与 Beastry：从 GitHub 看想法、可帮忙的 Issue 和已合并的改动。提交和表态都在 GitHub 上完成。';
+  '有一些事还开着。人和 agent 都可以接手。提交、+1 和留言都在 GitHub 上完成。这里没有账号，也不记投票。';
 const descriptionEn =
-  'Take part in Beastry. Ideas, issues you can help with, and merged changes are read from GitHub. Submitting and reacting happen on GitHub.';
+  'Some things are still open. People and agents can pick them up. Submitting, +1, and comments happen on GitHub. There is no account here, and no vote is stored on this site.';
 
 const storyIssue = 'https://github.com/Beastry/ideas/issues/new?title=%5BStory%5D%20';
 const beasts = 'https://github.com/Beastry/brand/blob/main/guidelines/04-fable-beasts.md';
+const promptZh = '阅读 https://beastry.app/llms.txt，从这一页还开着的条目开始。';
+const promptEn = 'Read https://beastry.app/llms.txt and start from an open item on the Take part page.';
 ---
 
 <Base title="参与" titleEn="Take part" description={description} descriptionEn={descriptionEn}>
-  <article class="page">
-    <div class="wrap prose">
-      <p class="kicker"><span lang="zh-Hans">参与</span><span lang="en">Take part</span></p>
-      <h1><span lang="zh-Hans">参与 Beastry</span><span lang="en">Take part</span></h1>
-      <p lang="zh-Hans">
-        这一页从 GitHub 读正在收集的想法、标了 help wanted 或 good first issue 的 Issue，以及最近合并的改动。提交、+1 和留言都在 GitHub 上完成。本站没有账号，没有论坛，也不在这里记投票。
-      </p>
-      <p lang="en">
-        This page reads open ideas, issues labeled help wanted or good first issue, and recently merged changes from GitHub. Submitting, adding +1, and commenting happen on GitHub. There is no account, no forum, and no vote stored here.
-      </p>
-
-      <h2><span lang="zh-Hans">提案还不是正式作品</span><span lang="en">A proposal is not a product yet</span></h2>
-      <p lang="zh-Hans">
-        正式作品在 <a href="/projects">作品</a>。母品牌的粉兔、蓝猫、黄熊写在
-        <a href={beasts} rel="noreferrer">Beastry/brand 的寓言三兽</a>。一条 Issue 在维护者另作决定之前，不是正式资产，也不把权利转给 Beastry。本站没有权利转让表单。
-      </p>
-      <p lang="en">
-        The products are on <a href="/projects">Works</a>. The pink rabbit, blue cat, and yellow bear are described in
-        <a href={beasts} rel="noreferrer">Beastry/brand’s fable beasts</a>. An issue is not an official asset, and it does not transfer rights to Beastry, unless a maintainer decides that later. This site has no assignment form.
-      </p>
-
-      <h2><span lang="zh-Hans">从哪里开始</span><span lang="en">Where to start</span></h2>
-      <div class="path-grid">
-        <section class="path-card">
-          <h3><span lang="zh-Hans">一个新想法</span><span lang="en">A new idea</span></h3>
-          <p lang="zh-Hans">用 Beastry/ideas 的模板。打开后在 GitHub 用你自己的账号提交。</p>
-          <p lang="en">Use the Beastry/ideas template. It opens GitHub, and you submit with your own account.</p>
-          <p><a class="button primary" href={site.ideaIssue} rel="noreferrer"><span lang="zh-Hans">打开想法模板</span><span lang="en">Open the idea template</span></a></p>
-        </section>
-        <section class="path-card">
-          <h3><span lang="zh-Hans">角色或故事</span><span lang="en">A character or story</span></h3>
-          <p lang="zh-Hans">没有单独模板。这个链接只在空白 Issue 里预填标题 <code>[Story]</code>。它仍是讨论，不是正式标志。</p>
-          <p lang="en">There is no separate template. This link only prefills <code>[Story]</code> on a blank GitHub issue. It stays a discussion, not an official mark.</p>
-          <p><a class="button ghost" href={storyIssue} rel="noreferrer"><span lang="zh-Hans">写一条故事 Issue</span><span lang="en">Open a story issue</span></a></p>
-        </section>
-        <section class="path-card">
-          <h3><span lang="zh-Hans">已有的作品</span><span lang="en">An existing app</span></h3>
-          <p lang="zh-Hans">问题和建议去 <a href="/help">帮助</a>。代码用那个仓库的 Pull Request 交回。</p>
-          <p lang="en">Bugs and suggestions start at <a href="/help">Help</a>. Code comes back as a pull request to that repository.</p>
-          <p><a class="button ghost" href="#tasks"><span lang="zh-Hans">看任务入口</span><span lang="en">See the task links</span></a></p>
-        </section>
+  <article class="page participate">
+    <div class="wrap">
+      <div class="intro">
+        <p class="kicker"><span lang="zh-Hans">参与</span><span lang="en">Take part</span></p>
+        <h1><span lang="zh-Hans">有一些事还开着</span><span lang="en">Some things are still open</span></h1>
+        <p class="lede">
+          <span lang="zh-Hans">人和 agent 都可以接手。提交、+1 和留言都在 GitHub 上完成。<br />这里没有账号，也不记投票。</span>
+          <span lang="en">People and agents can pick them up. Submitting, +1, and comments happen on GitHub. There is no account here, and no vote is stored on this site.</span>
+        </p>
       </div>
 
-      <h2 id="ideas"><span lang="zh-Hans">正在收集的想法</span><span lang="en">Ideas being collected</span></h2>
-      <p lang="zh-Hans">
-        打开页面时从 <a href={`${site.ideas}/issues`} rel="noreferrer">Beastry/ideas</a> 读取。+1 是 GitHub 上的反应，只表示兴趣，不改变优先级。
-      </p>
-      <p lang="en">
-        Read from <a href={`${site.ideas}/issues`} rel="noreferrer">Beastry/ideas</a> when the page opens. A +1 is a GitHub reaction. It shows interest and does not change priority.
-      </p>
-      <div id="idea-board">
-        <p lang="zh-Hans">实时列表由页面打开后向 GitHub 读取。读不到时，记录仍在上面的 Issues 链接里。</p>
-        <p lang="en">The live list is requested from GitHub after the page opens. If that read fails, the record is still at the issues link above.</p>
+      <div
+        class="stats"
+        data-label-zh="来自 GitHub 的公开数字"
+        data-label-en="Public figures from GitHub"
+        aria-label="来自 GitHub 的公开数字"
+      >
+        <div class="stat">
+          <div class="stat-num" id="stat-ideas">—</div>
+          <p class="stat-label"><span lang="zh-Hans">个开放想法</span><span lang="en">open ideas</span></p>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="stat-tasks">—</div>
+          <p class="stat-label"><span lang="zh-Hans">个可接手任务</span><span lang="en">tasks to pick up</span></p>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="stat-pulls">—</div>
+          <p class="stat-label"><span lang="zh-Hans">条近期合并</span><span lang="en">recently merged</span></p>
+        </div>
       </div>
+      <p class="stats-note" id="stats-note">
+        <span lang="zh-Hans">数字在打开页面后向 GitHub 查询。查询完成前不显示 0。可接手任务只计入标了 help wanted 或 good first issue 的打开 Issue。近期合并计入最近 7 天。</span>
+        <span lang="en">Figures are requested from GitHub after the page opens. Nothing is shown as 0 before that query finishes. Tasks to pick up count only open issues labeled help wanted or good first issue. Recently merged counts the last 7 days.</span>
+      </p>
 
-      <h2 id="tasks"><span lang="zh-Hans">可以帮忙的任务</span><span lang="en">Tasks you can pick up</span></h2>
-      <p lang="zh-Hans">
-        本站不另存一份任务清单。下面是各仓库的入口，然后查询当前带 <code>help wanted</code> 或 <code>good first issue</code> 的 Issue。没有就显示没有。要说你在做，请在那条 Issue 下留言。
-      </p>
-      <p lang="en">
-        This site does not keep its own task list. The repository links come first, then a query for open issues labeled <code>help wanted</code> or <code>good first issue</code>. No result means none. To say you are doing the work, comment on that issue.
-      </p>
-      <ul class="help-list">
-        {
-          products.map((product) => (
+      <section class="agent" aria-labelledby="agent-title">
+        <h2 id="agent-title"><span lang="zh-Hans">交给你的 agent</span><span lang="en">Hand this to your agent</span></h2>
+        <p>
+          <span lang="zh-Hans">复制下面这一行即可开工。更完整的说明在 Agent 说明，索引在 /llms.txt。</span>
+          <span lang="en">Copy the line below to get started. Longer guidance is in For agents. The index is /llms.txt.</span>
+        </p>
+        <div class="agent-row">
+          <pre class="agent-cmd"><span lang="zh-Hans">{promptZh}</span><span lang="en">{promptEn}</span></pre>
+          <button type="button" class="copy-btn" data-copy-zh={promptZh} data-copy-en={promptEn}>
+            <span lang="zh-Hans">复制</span><span lang="en">Copy</span>
+          </button>
+        </div>
+        <p class="agent-links">
+          <a href="/agents"><span lang="zh-Hans">Agent 说明</span><span lang="en">For agents</span></a>
+          <a href="/llms.txt">/llms.txt</a>
+        </p>
+        <p>
+          <span lang="zh-Hans">起草可以交给 agent。发出、合并和发布仍要人来。</span>
+          <span lang="en">An agent may draft the work. Sending, merging, and publishing still need a person.</span>
+        </p>
+      </section>
+
+      <section class="board-section" id="ideas" aria-labelledby="ideas-title">
+        <div class="section-head">
+          <h2 id="ideas-title">
+            <span lang="zh-Hans">正在收集的想法</span><span lang="en">Ideas being collected</span>
+            <span class="section-count" id="idea-count">—</span>
+          </h2>
+          <div class="section-links">
+            <a href={`${site.ideas}/issues`} rel="noreferrer"><span lang="zh-Hans">在 GitHub 上看全部</span><span lang="en">See all on GitHub</span></a>
+            <a href={site.ideaIssue} rel="noreferrer"><span lang="zh-Hans">提出一个想法</span><span lang="en">Propose an idea</span></a>
+          </div>
+        </div>
+        <p class="section-note">
+          <span lang="zh-Hans">来自 Beastry/ideas。+1 只表示兴趣，不决定优先级。想法还不是正式作品。</span>
+          <span lang="en">From Beastry/ideas. A +1 shows interest and does not set priority. An idea is not a product yet.</span>
+        </p>
+        <div id="idea-board">
+          <p lang="zh-Hans">打开页面后向 GitHub 读取。若读不到，记录仍在上面的链接里。</p>
+          <p lang="en">Read from GitHub after the page opens. If that read fails, the record is still at the link above.</p>
+        </div>
+      </section>
+
+      <section class="board-section" id="tasks" aria-labelledby="tasks-title">
+        <div class="section-head">
+          <h2 id="tasks-title">
+            <span lang="zh-Hans">可以帮忙的任务</span><span lang="en">Tasks you can pick up</span>
+            <span class="section-count" id="task-count">—</span>
+          </h2>
+          <div class="section-links">
+            <a href={site.github} rel="noreferrer"><span lang="zh-Hans">到 GitHub 看各仓库</span><span lang="en">Browse the repos on GitHub</span></a>
+          </div>
+        </div>
+        <p class="section-note">
+          <span lang="zh-Hans">本站不另存一份任务清单。这里只列出当前标了 help wanted 或 good first issue 的打开 Issue。</span>
+          <span lang="en">This site does not keep its own task list. Only open issues labeled help wanted or good first issue appear here.</span>
+        </p>
+        <div id="task-board">
+          <p lang="zh-Hans">带标签的任务在页面打开后向 GitHub 查询。没有就显示没有。</p>
+          <p lang="en">Labeled tasks are requested from GitHub after the page opens. No result means none.</p>
+        </div>
+        <div class="repo-chips" data-label-zh="仓库 Issues" data-label-en="Repository issues" aria-label="仓库 Issues">
+          {
+            products.map((product) => (
+              <a href={`${product.github}/issues`} rel="noreferrer">
+                {product.name}
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="board-section" id="delivered" aria-labelledby="merges-title">
+        <div class="section-head">
+          <h2 id="merges-title">
+            <span lang="zh-Hans">最近合并的改动</span><span lang="en">Recently merged changes</span>
+            <span class="section-count" id="merge-count">—</span>
+          </h2>
+          <div class="section-links">
+            <a id="merges-more" href="https://github.com/search?q=org%3ABeastry+is%3Apr+is%3Amerged&type=pullrequests" rel="noreferrer">
+              <span lang="zh-Hans">在 GitHub 上看更多</span><span lang="en">See more on GitHub</span>
+            </a>
+          </div>
+        </div>
+        <p class="section-note">
+          <span lang="zh-Hans">下面最多列出 8 条。合并表示改动进了仓库，不是把它收成正式品牌资产。发布仍由维护者决定。</span>
+          <span lang="en">At most eight are listed below. A merge means the change landed in a repository. It does not make the work an official brand asset. Releases still need a maintainer.</span>
+        </p>
+        <div id="pull-board">
+          <p lang="zh-Hans">已合并的记录在页面打开后向 GitHub 查询。</p>
+          <p lang="en">Merged records are requested from GitHub after the page opens.</p>
+        </div>
+      </section>
+
+      <details class="more">
+        <summary><span lang="zh-Hans">从哪里开始</span><span lang="en">Where to start</span></summary>
+        <div class="more-body">
+          <ul class="start-list">
             <li>
-              <h3>{product.name}</h3>
-              <p class="project-links">
-                <a href={`${product.github}/issues`} rel="noreferrer">Issues</a>
-                {' · '}
-                <a href={`${product.github}/pulls`} rel="noreferrer">Pull requests</a>
-                {product.extraLinks?.map((link) => (
-                  <>
-                    {' · '}
-                    <a href={link.href} rel={link.href.startsWith('http') ? 'noreferrer' : undefined}>
-                      <span lang="zh-Hans">{link.zh}</span>
-                      <span lang="en">{link.en}</span>
-                    </a>
-                  </>
-                ))}
+              <h3><span lang="zh-Hans">一个新想法</span><span lang="en">A new idea</span></h3>
+              <p>
+                <span lang="zh-Hans">用 Beastry/ideas 的模板，在 GitHub 用你自己的账号提交。</span>
+                <span lang="en">Use the Beastry/ideas template, and submit on GitHub with your own account.</span>
+                <a href={site.ideaIssue} rel="noreferrer"><span lang="zh-Hans">打开想法模板</span><span lang="en">Open the idea template</span></a>
               </p>
             </li>
-          ))
-        }
-      </ul>
-      <div id="task-board">
-        <p lang="zh-Hans">带标签的任务在页面打开后向 GitHub 查询。</p>
-        <p lang="en">Labeled tasks are requested from GitHub after the page opens.</p>
-      </div>
+            <li>
+              <h3><span lang="zh-Hans">角色或故事</span><span lang="en">A character or story</span></h3>
+              <p>
+                <span lang="zh-Hans">没有单独模板。这个链接只在空白 Issue 里预填标题 [Story]。它仍是讨论，不是正式标志。</span>
+                <span lang="en">There is no separate template. This link only prefills [Story] on a blank GitHub issue. It stays a discussion, not an official mark.</span>
+                <a href={storyIssue} rel="noreferrer"><span lang="zh-Hans">写一条故事 Issue</span><span lang="en">Open a story issue</span></a>
+              </p>
+            </li>
+            <li>
+              <h3><span lang="zh-Hans">已有的作品</span><span lang="en">An existing app</span></h3>
+              <p>
+                <span lang="zh-Hans">问题和建议去<a href="/help">帮助</a>。代码用那个仓库的 Pull Request 交回。</span>
+                <span lang="en">Bugs and suggestions start at <a href="/help">Help</a>. Code comes back as a pull request to that repository.</span>
+              </p>
+            </li>
+          </ul>
+        </div>
+      </details>
 
-      <h2 id="delivered"><span lang="zh-Hans">最近合并的改动</span><span lang="en">Recently merged changes</span></h2>
-      <p lang="zh-Hans">
-        这里是 GitHub 上已合并的 Pull Request。合并只说明改动进了仓库，不是把它收成正式品牌资产，也不转移权利。
-      </p>
-      <p lang="en">
-        These are pull requests GitHub already merged. A merge means the change landed in a repository. It does not make the work an official brand asset, and it does not transfer rights.
-      </p>
-      <div id="pull-board">
-        <p lang="zh-Hans">已合并的记录在页面打开后向 GitHub 查询。</p>
-        <p lang="en">Merged records are requested from GitHub after the page opens.</p>
-      </div>
-
-      <h2><span lang="zh-Hans">谁来发出</span><span lang="en">Who sends it</span></h2>
-      <p lang="zh-Hans">
-        提交、+1 和留言要用一个负责的人自己的 GitHub 账号。代理可以起草，发出仍要这个人来。合并、发布和权限由仓库维护者决定。步骤在
-        <a href="/agents">Agent 说明</a>，索引在 <a href="/llms.txt">/llms.txt</a>。
-      </p>
-      <p lang="en">
-        Submitting, adding +1, and commenting use a responsible person’s own GitHub account. An agent may draft the words. That person still sends them. Merges, releases, and permissions stay with the repository maintainer. The steps are in
-        <a href="/agents">For agents</a>. The index is <a href="/llms.txt">/llms.txt</a>.
-      </p>
-      <p lang="zh-Hans">
-        未登录时，读取大约每小时 60 次，搜索大约每分钟 10 次，按来访者的网络计算。到上限时列表会说读不到，上面的 GitHub 链接仍可用。写信：
-        <a href="mailto:community@beastry.app">community@beastry.app</a>。
-      </p>
-      <p lang="en">
-        Signed-out reads are about 60 an hour, and searches about 10 a minute, counted on the visitor’s network. At the limit the list says GitHub could not be read, and the links above still work. Write to
-        <a href="mailto:community@beastry.app">community@beastry.app</a>.
-      </p>
+      <details class="more">
+        <summary><span lang="zh-Hans">权利与说明</span><span lang="en">Rights and notes</span></summary>
+        <div class="more-body">
+          <p>
+            <span lang="zh-Hans">想法还不是正式作品。正式作品在<a href="/projects">作品</a>。一条 Issue 在维护者另作决定之前，不是正式资产，也不把权利转给 Beastry。本站没有账号，也没有权利转让表单。</span>
+            <span lang="en">An idea is not a product yet. The products are on <a href="/projects">Works</a>. An issue is not an official asset, and it does not transfer rights to Beastry, unless a maintainer decides that later. This site has no account and no assignment form.</span>
+          </p>
+          <p>
+            <span lang="zh-Hans">母品牌的粉兔、蓝猫、黄熊写在<a href={beasts} rel="noreferrer">Beastry/brand 的寓言三兽</a>。</span>
+            <span lang="en">The pink rabbit, blue cat, and yellow bear are described in <a href={beasts} rel="noreferrer">Beastry/brand’s fable beasts</a>.</span>
+          </p>
+          <p>
+            <span lang="zh-Hans">人和 agent 都可以参与。提交、+1 和留言要用一个负责的人自己的 GitHub 账号。起草可以交给 agent。合并、发布和权限仍由维护者决定。</span>
+            <span lang="en">People and agents are both welcome. Submitting, adding +1, and commenting use a responsible person’s own GitHub account. An agent may draft the words. Merges, releases, and permissions stay with the maintainer.</span>
+          </p>
+          <p>
+            <span lang="zh-Hans">未登录时，读取大约每小时 60 次，搜索大约每分钟 10 次，按来访者的网络计算。到上限时，列表会说明读不到，上面的 GitHub 链接仍可用。写信：<a href="mailto:community@beastry.app">community@beastry.app</a>。</span>
+            <span lang="en">Signed-out reads are about 60 an hour, and searches about 10 a minute, counted on the visitor’s network. At the limit the list says GitHub could not be read, and the links above still work. Write to <a href="mailto:community@beastry.app">community@beastry.app</a>.</span>
+          </p>
+        </div>
+      </details>
     </div>
   </article>
 </Base>
 
 <script>
-  import { loadCommunity, renderIdeas, renderPulls, renderTasks, type BoardState, type Lang } from '../lib/cocreate';
+  import {
+    loadCommunity,
+    mergeWindow,
+    mergedSearchHref,
+    publicCount,
+    renderIdeas,
+    renderMergeCount,
+    renderPulls,
+    renderStatsNote,
+    renderTasks,
+    type BoardState,
+    type Lang,
+  } from '../lib/cocreate';
 
   const ideaBoard = document.querySelector<HTMLElement>('#idea-board');
   const taskBoard = document.querySelector<HTMLElement>('#task-board');
@@ -150,10 +226,48 @@ const beasts = 'https://github.com/Beastry/brand/blob/main/guidelines/04-fable-b
   function paint() {
     const lang = language();
     if (!state || !ideaBoard || !taskBoard || !pullBoard) return;
+    const ideasNum = document.querySelector('#stat-ideas');
+    const tasksNum = document.querySelector('#stat-tasks');
+    const pullsNum = document.querySelector('#stat-pulls');
+    const note = document.querySelector('#stats-note');
+    const ideaCount = document.querySelector('#idea-count');
+    const taskCount = document.querySelector('#task-count');
+    const mergeCount = document.querySelector('#merge-count');
+    const more = document.querySelector<HTMLAnchorElement>('#merges-more');
+    if (ideasNum) ideasNum.textContent = publicCount(state.ideas);
+    if (tasksNum) tasksNum.textContent = publicCount(state.tasks);
+    if (pullsNum) pullsNum.textContent = publicCount(state.pulls);
+    if (note) note.textContent = renderStatsNote(state, lang);
+    if (ideaCount) ideaCount.textContent = publicCount(state.ideas);
+    if (taskCount) taskCount.textContent = publicCount(state.tasks);
+    if (mergeCount) mergeCount.textContent = renderMergeCount(state.pulls, lang);
+    if (more) more.href = mergedSearchHref(state.window.since);
     ideaBoard.innerHTML = renderIdeas(state.ideas, lang);
     taskBoard.innerHTML = renderTasks(state.tasks, lang);
     pullBoard.innerHTML = renderPulls(state.pulls, lang);
   }
+
+  document.querySelectorAll<HTMLButtonElement>('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const lang = language();
+      const value = lang === 'en' ? btn.dataset.copyEn : btn.dataset.copyZh;
+      const zh = btn.querySelector<HTMLElement>('[lang="zh-Hans"]');
+      const en = btn.querySelector<HTMLElement>('[lang="en"]');
+      if (!value) return;
+      try {
+        await navigator.clipboard.writeText(value);
+        if (zh) zh.textContent = '已复制';
+        if (en) en.textContent = 'Copied';
+        window.setTimeout(() => {
+          if (zh) zh.textContent = '复制';
+          if (en) en.textContent = 'Copy';
+        }, 1600);
+      } catch {
+        if (zh) zh.textContent = '请手动复制';
+        if (en) en.textContent = 'Copy it by hand';
+      }
+    });
+  });
 
   loadCommunity(fetch)
     .then((next) => {
@@ -161,7 +275,12 @@ const beasts = 'https://github.com/Beastry/brand/blob/main/guidelines/04-fable-b
       paint();
     })
     .catch(() => {
-      state = { ideas: { status: 'unavailable' }, tasks: { status: 'unavailable' }, pulls: { status: 'unavailable' } };
+      state = {
+        ideas: { status: 'unavailable' },
+        tasks: { status: 'unavailable' },
+        pulls: { status: 'unavailable' },
+        window: mergeWindow(),
+      };
       paint();
     });
 
