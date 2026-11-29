@@ -1,7 +1,14 @@
 ---
-import Base from '../layouts/Base.astro';
-import DownloadList from '../components/DownloadList.astro';
-import { products, statusMeta } from '../data/site';
+import Base from '../../layouts/Base.astro';
+import DownloadList from '../../components/DownloadList.astro';
+import { linkHref, productHref, products, statusMeta } from '../../data/site';
+import { langOf, langPaths, pick } from '../../i18n';
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const lang = langOf(Astro.params);
 
 const description = 'Beastry 的作品：三款公测可以下载，其余还在开发或先搁着。';
 const descriptionEn =
@@ -15,11 +22,10 @@ const descriptionEn =
       <h1><span lang="zh-Hans">作品</span><span lang="en">Works</span></h1>
       <p class="lede" lang="zh-Hans">
         公测的三款现在可以下载。其余还在做，或先搁着，没有安装包。版本和系统要求写在这一页下面。新想法去
-        <a href="/community">参与</a>，问题去 <a href="/help">帮助</a>。
+        <a href="/zh/community">参与</a>，问题去 <a href="/zh/help">帮助</a>。
       </p>
       <p class="lede en" lang="en">
-        The three public betas can be downloaded now. The others are still being built, or are paused, and have no installer. Versions and system requirements are below. New ideas go to
-        <a href="/community">Take part</a>. Problems go to <a href="/help">Help</a>.
+        The three public betas can be downloaded now. The others are still being built, or are paused, and have no installer. Versions and system requirements are below. New ideas go to <a href="/en/community">Take part</a>. Problems go to <a href="/en/help">Help</a>.
       </p>
 
       <ol class="project-list">
@@ -32,12 +38,10 @@ const descriptionEn =
                 {product.logo && (
                   <img
                     class="logo-mark"
-                    src={product.logo.src}
+                    src={product.logo.webSrc ?? product.logo.src}
                     width="72"
                     height="72"
-                    alt={product.logo.altZh}
-                    data-alt-zh={product.logo.altZh}
-                    data-alt-en={product.logo.altEn}
+                    alt={pick(lang, product.logo.altZh, product.logo.altEn)}
                   />
                 )}
                 <div class="project-main">
@@ -46,7 +50,7 @@ const descriptionEn =
                     <span lang="en">{status.en}</span>
                   </p>
                   <h2>
-                    <a href={product.href} rel={external ? 'noreferrer' : undefined}>
+                    <a href={productHref(product, lang)} rel={external ? 'noreferrer' : undefined}>
                       {product.name}
                     </a>
                     {product.aka && <span class="aka">{product.aka}</span>}
@@ -76,11 +80,11 @@ const descriptionEn =
                     <figure class="shot">
                       <img
                         src={product.shot.src}
+                        srcset={product.shot.srcset}
+                        sizes={product.shot.srcset ? '(max-width: 720px) 92vw, 42rem' : undefined}
                         width={product.shot.width}
                         height={product.shot.height}
-                        alt={product.shot.altZh}
-                        data-alt-zh={product.shot.altZh}
-                        data-alt-en={product.shot.altEn}
+                        alt={pick(lang, product.shot.altZh, product.shot.altEn)}
                         loading="lazy"
                         decoding="async"
                       />
@@ -101,7 +105,7 @@ const descriptionEn =
                     {!external && (
                       <>
                         {' · '}
-                        <a href={product.href}><span lang="zh-Hans">介绍页</span><span lang="en">Product page</span></a>
+                        <a href={productHref(product, lang)}><span lang="zh-Hans">介绍页</span><span lang="en">Product page</span></a>
                       </>
                     )}
                     {' · '}
@@ -111,7 +115,7 @@ const descriptionEn =
                     {product.extraLinks?.map((link) => (
                       <>
                         {' · '}
-                        <a href={link.href} rel={link.href.startsWith('http') ? 'noreferrer' : undefined}>
+                        <a href={linkHref(link, lang)} rel={link.href.startsWith('http') ? 'noreferrer' : undefined}>
                           <span lang="zh-Hans">{link.zh}</span>
                           <span lang="en">{link.en}</span>
                         </a>

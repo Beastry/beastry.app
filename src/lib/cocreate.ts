@@ -267,11 +267,11 @@ function taskCard(issue: GhIssue, lang: Lang): string {
 }
 
 function unavailable(lang: Lang): string {
-  return `<p>${text(
+  return `<div class="empty-card is-unavailable"><p>${text(
     lang,
     '现在读不到 GitHub。可能是访问次数到了上限。上面的链接仍然打开 GitHub 上的记录。',
     'GitHub could not be read just now. The request limit may be used up. The links above still open the record on GitHub.',
-  )}</p>`;
+  )}</p></div>`;
 }
 
 export function renderIdeas(result: ListResult, lang: Lang): string {

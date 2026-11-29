@@ -5,15 +5,15 @@ import test from 'node:test';
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
 test('homepage is the approved welcome and a manual product stage', () => {
-  const page = read('src/pages/index.astro');
+  const page = read('src/pages/[lang]/index.astro');
   const stage = read('src/components/ProductStage.astro');
   const css = read('src/styles/global.css');
   assert.match(page, /先用起来/);
   assert.match(page, /也欢迎留下来/);
   assert.match(page, /Use them now/);
-  assert.match(page, /\/brand\/mark\.jpg/);
+  assert.match(page, /\/brand\/mark-440\.webp/);
   assert.match(page, /href="#downloads"/);
-  assert.match(page, /href="\/community"/);
+  assert.match(page, /href=\{localize\(lang, '\/community'\)\}/);
   assert.match(page, /ideaIssue/);
   assert.match(page, /不用在本站注册账号/);
   assert.doesNotMatch(page, /待确认|proposal pending/i);
@@ -44,11 +44,28 @@ test('homepage is the approved welcome and a manual product stage', () => {
   assert.match(stage, /file\.href/);
   assert.match(stage, /data-pinned=/);
   assert.match(stage, /data-release/);
+  assert.match(stage, /data-release-version/);
+  assert.doesNotMatch(stage, /stage-hint|左右滑动|不锁定页面滚动/);
+  assert.match(stage, /fetchpriority/);
   assert.match(read('docs/asset-sources.md'), /this website only/);
   assert.match(read('docs/asset-sources.md'), /stow-squirrel\.png/);
   for (const file of ['stow-squirrel.png', 'mijiabar-swallow.png', 'octoshot-yijiang.png']) {
     const bytes = readFileSync(new URL(`../public/media/${file}`, import.meta.url));
     assert.equal(bytes.subarray(1, 4).toString(), 'PNG');
+  }
+  // Smaller WebP copies made by scripts/optimize-images.mjs from the originals above.
+  for (const file of [
+    'brand/mark-64.webp',
+    'brand/mark-440.webp',
+    'media/stow-squirrel-220.webp',
+    'media/stow-squirrel-440.webp',
+    'media/mijiabar-swallow-190.webp',
+    'media/mijiabar-swallow-380.webp',
+    'media/octoshot-yijiang-220.webp',
+    'media/octoshot-yijiang-440.webp',
+  ]) {
+    const bytes = readFileSync(new URL(`../public/${file}`, import.meta.url));
+    assert.equal(bytes.subarray(8, 12).toString(), 'WEBP', file);
   }
 });
 
@@ -69,19 +86,26 @@ test('Chinese UI shares one system sans and English keeps its own Latin faces', 
 
 test('old routes stay available when the nav labels change', () => {
   for (const path of [
-    'src/pages/projects.astro',
-    'src/pages/help.astro',
-    'src/pages/community.astro',
-    'src/pages/about.astro',
-    'src/pages/agents.astro',
+    'src/pages/[lang]/projects.astro',
+    'src/pages/[lang]/help.astro',
+    'src/pages/[lang]/community.astro',
+    'src/pages/[lang]/about.astro',
+    'src/pages/[lang]/agents.astro',
     'public/llms.txt',
   ]) {
     assert.equal(typeof read(path), 'string');
   }
-  const projects = read('src/pages/projects.astro');
+  const projects = read('src/pages/[lang]/projects.astro');
   assert.match(projects, /products\.map/);
   assert.match(projects, /statusMeta/);
   assert.match(projects, /DownloadList/);
-  assert.match(read('src/pages/community.astro'), /loadCommunity|idea-board/);
-  assert.doesNotMatch(read('src/components/Header.astro'), /href="\/agents"/);
+  assert.match(read('src/pages/[lang]/community.astro'), /loadCommunity|idea-board/);
+  assert.doesNotMatch(read('src/components/Header.astro'), /localize\(lang, '\/agents'\)|href="\/agents"/);
+  // Old unprefixed paths are negotiated (302), not permanently sent to Chinese.
+  const redirects = read('public/_redirects');
+  for (const page of ['projects', 'help', 'community', 'about', 'agents']) {
+    assert.doesNotMatch(redirects, new RegExp(`^/${page}\\s+/zh/${page}\\s+301$`, 'm'));
+  }
+  assert.match(redirects, /^\/zh\/\s+\/zh\s+301$/m);
+  assert.match(redirects, /^\/en\/\s+\/en\s+301$/m);
 });

@@ -1,0 +1,5 @@
+# /zh/ and /en/ only drop the trailing slash. They are already localized, so this is not a language choice.
+# `/` and the old unprefixed paths are negotiated in functions/_middleware.ts
+# (cookie beastry-lang, then Accept-Language, else /zh) with a 302. Do not 301 them here.
+/zh/    /zh    301
+/en/    /en    301

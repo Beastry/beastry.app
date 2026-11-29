@@ -8,7 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "node --test --experimental-strip-types tests/site.test.mjs tests/cocreate.test.mjs tests/home-stage.test.mjs"
+    "test": "node --test --experimental-strip-types tests/site.test.mjs tests/cocreate.test.mjs tests/home-stage.test.mjs tests/i18n.test.mjs tests/negotiate.test.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -17,7 +17,8 @@
     "@astrojs/sitemap": "^3.7.4",
     "@fontsource-variable/newsreader": "^5.2.10",
     "@fontsource-variable/outfit": "^5.2.8",
-    "astro": "^7.4.4"
+    "astro": "^7.4.4",
+    "ultrahtml": "^1.7.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

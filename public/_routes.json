@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "include": [
+    "/",
+    "/projects",
+    "/projects/",
+    "/help",
+    "/help/",
+    "/community",
+    "/community/",
+    "/about",
+    "/about/",
+    "/agents",
+    "/agents/"
+  ],
+  "exclude": [
+    "/stow",
+    "/stow/*",
+    "/mijiabar",
+    "/mijiabar/*",
+    "/octoshot",
+    "/octoshot/*",
+    "/llms.txt",
+    "/zh",
+    "/zh/*",
+    "/en",
+    "/en/*",
+    "/_astro/*",
+    "/brand/*",
+    "/media/*"
+  ]
+}

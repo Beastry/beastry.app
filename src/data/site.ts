@@ -28,6 +28,8 @@ export interface ProductLogo {
   altEn: string;
   /** Where the file was taken from. */
   source: string;
+  /** Smaller copy made by scripts/optimize-images.mjs, used on pages. */
+  webSrc?: string;
 }
 
 export interface ProductShot {
@@ -39,6 +41,8 @@ export interface ProductShot {
   source: string;
   noteZh?: string;
   noteEn?: string;
+  /** Responsive copies made by scripts/optimize-images.mjs, used on pages. */
+  srcset?: string;
 }
 
 export type ReleasePattern = 'stow' | 'mijiabar' | 'octoshot';
@@ -61,6 +65,8 @@ export interface ProductDownload {
 
 export interface SourcedLink {
   href: string;
+  /** English counterpart, when the target has one. */
+  hrefEn?: string;
   zh: string;
   en: string;
 }
@@ -79,6 +85,8 @@ export interface Product {
   detailEn: string;
   /** Primary card link: product site when migrated, else GitHub. */
   href: string;
+  /** English product page, when it differs from `href`. */
+  hrefEn?: string;
   github: string;
   platform: string;
   /** Short factual caveat shown on the card. */
@@ -133,6 +141,7 @@ export const site = {
   ],
 } as const;
 
+/** Paths without a language. Header adds /zh or /en. */
 export const navLinks = [
   { href: '/projects', zh: '作品', en: 'Works' },
   { href: '/#downloads', zh: '下载', en: 'Download' },
@@ -171,6 +180,7 @@ export const products: Product[] = [
       altZh: 'Stow 浏览压缩包中的照片文件夹',
       altEn: 'Stow browsing a photos folder inside an archive',
       source: 'https://github.com/Beastry/stow/blob/main/website/assets/grid-light.webp',
+      srcset: '/media/stow-grid-light-640.webp 640w, /media/stow-grid-light-1280.webp 1280w',
     },
     download: {
       version: 'v0.1.11',
@@ -217,7 +227,8 @@ export const products: Product[] = [
       '在菜单栏查看和控制米家设备，也可以通过命令行和 MCP 交给 Agent。扫码登录，凭据留在系统钥匙串。',
     detailEn:
       'See and control Mi Home devices from the menu bar, or hand them to an agent through the CLI and MCP. Sign-in is a QR code; credentials stay in the Keychain.',
-    href: '/mijiabar/',
+    href: '/mijiabar/zh-CN',
+    hrefEn: '/mijiabar/',
     github: 'https://github.com/Beastry/MijiaBar',
     platform: 'macOS',
     noteZh: '非官方，与小米公司无关。',
@@ -229,6 +240,7 @@ export const products: Product[] = [
       altZh: 'MijiaBar 应用图标',
       altEn: 'MijiaBar app icon',
       source: 'https://github.com/Beastry/beastry.app/blob/main/public/mijiabar/assets/icon.png',
+      webSrc: '/media/mijiabar-icon-144.webp',
     },
     shot: {
       src: '/media/mijiabar-list-light.webp',
@@ -261,6 +273,7 @@ export const products: Product[] = [
     extraLinks: [
       {
         href: 'https://github.com/Beastry/MijiaBar/blob/main/docs/AGENT_SETUP.zh-CN.md',
+        hrefEn: 'https://github.com/Beastry/MijiaBar/blob/main/docs/AGENT_SETUP.md',
         zh: 'Agent 安装说明',
         en: 'Agent setup',
       },
@@ -279,7 +292,8 @@ export const products: Product[] = [
       'macOS 原生截图：区域、窗口、全屏、滚动拼接和录屏，智能处理留在本机。菜单栏常驻。正式发布版面向 Apple Silicon。',
     detailEn:
       'A native macOS capture tool. Region, window, fullscreen, scrolling capture, and recording, with on-device AI. The release build targets Apple Silicon.',
-    href: '/octoshot/',
+    href: '/octoshot/zh/',
+    hrefEn: '/octoshot/en/',
     github: 'https://github.com/Beastry/Octoshot',
     platform: 'macOS',
     wash: '#D6ECE7',
@@ -328,6 +342,7 @@ export const products: Product[] = [
       },
       {
         href: '/octoshot/zh/docs/getting-started/',
+        hrefEn: '/octoshot/en/docs/getting-started/',
         zh: '快速开始',
         en: 'Getting started',
       },
@@ -452,6 +467,16 @@ export const products: Product[] = [
     ...issueLinks('Beastry/jiyi-mianbao'),
   },
 ];
+
+/** Product page in the visitor's language. */
+export function productHref(product: Pick<Product, 'href' | 'hrefEn'>, lang: 'zh' | 'en'): string {
+  return lang === 'en' && product.hrefEn ? product.hrefEn : product.href;
+}
+
+/** Sourced link in the visitor's language. */
+export function linkHref(link: Pick<SourcedLink, 'href' | 'hrefEn'>, lang: 'zh' | 'en'): string {
+  return lang === 'en' && link.hrefEn ? link.hrefEn : link.href;
+}
 
 export function productsByStatus(status: ProductStatus): Product[] {
   return products.filter((p) => p.status === status);

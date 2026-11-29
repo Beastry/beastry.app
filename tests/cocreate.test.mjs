@@ -200,13 +200,13 @@ test('an unfinished task search is not reported as an exact zero or an exact tot
 });
 
 test('the community page does not store votes or ship sample issues', () => {
-  const page = read('src/pages/community.astro');
+  const page = read('src/pages/[lang]/community.astro');
   const lib = read('src/lib/cocreate.ts');
   const css = read('src/styles/global.css');
   assert.match(page, /ideaIssue/);
   assert.match(page, /title=%5BStory%5D%20/);
   assert.match(page, /04-fable-beasts\.md/);
-  assert.match(page, /href="\/agents"/);
+  assert.match(page, /href=\{localize\(lang, '\/agents'\)\}/);
   assert.match(page, /href="\/llms\.txt"/);
   assert.match(page, /阅读 https:\/\/beastry\.app\/llms\.txt，从这一页还开着的条目开始。/);
   assert.match(page, /Read https:\/\/beastry\.app\/llms\.txt and start from an open item on the Take part page\./);
