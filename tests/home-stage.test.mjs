@@ -101,9 +101,11 @@ test('old routes stay available when the nav labels change', () => {
   assert.match(projects, /DownloadList/);
   assert.match(read('src/pages/[lang]/community.astro'), /loadCommunity|idea-board/);
   assert.doesNotMatch(read('src/components/Header.astro'), /localize\(lang, '\/agents'\)|href="\/agents"/);
-  // Links from before the /zh and /en split still land somewhere.
+  // Old unprefixed paths are negotiated (302), not permanently sent to Chinese.
   const redirects = read('public/_redirects');
   for (const page of ['projects', 'help', 'community', 'about', 'agents']) {
-    assert.match(redirects, new RegExp(`^/${page}\\s+/zh/${page}\\s+301$`, 'm'));
+    assert.doesNotMatch(redirects, new RegExp(`^/${page}\\s+/zh/${page}\\s+301$`, 'm'));
   }
+  assert.match(redirects, /^\/zh\/\s+\/zh\s+301$/m);
+  assert.match(redirects, /^\/en\/\s+\/en\s+301$/m);
 });

@@ -227,7 +227,7 @@ export const products: Product[] = [
       '在菜单栏查看和控制米家设备，也可以通过命令行和 MCP 交给 Agent。扫码登录，凭据留在系统钥匙串。',
     detailEn:
       'See and control Mi Home devices from the menu bar, or hand them to an agent through the CLI and MCP. Sign-in is a QR code; credentials stay in the Keychain.',
-    href: '/mijiabar/zh-CN.html',
+    href: '/mijiabar/zh-CN',
     hrefEn: '/mijiabar/',
     github: 'https://github.com/Beastry/MijiaBar',
     platform: 'macOS',

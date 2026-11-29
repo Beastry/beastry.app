@@ -6,9 +6,9 @@
 
 - [For agents](https://beastry.app/en/agents): website guidance for people and coding agents ([中文](https://beastry.app/zh/agents))
 - [Projects](https://beastry.app/en/projects): current product status ([中文](https://beastry.app/zh/projects))
-- [Take part](https://beastry.app/en/community): reads public GitHub ideas, open issues labeled help wanted or good first issue, and pull requests merged in the last 7 days. Submitting, +1, and comments happen on GitHub. This file does not list those items.
-- [Help](https://beastry.app/en/help): bug and suggestion links for each product
-- [About](https://beastry.app/en/about): mother brand
+- [Take part](https://beastry.app/en/community): reads public GitHub ideas, open issues labeled help wanted or good first issue, and pull requests merged in the last 7 days. Submitting, +1, and comments happen on GitHub. This file does not list those items. ([中文](https://beastry.app/zh/community))
+- [Help](https://beastry.app/en/help): bug and suggestion links for each product ([中文](https://beastry.app/zh/help))
+- [About](https://beastry.app/en/about): mother brand ([中文](https://beastry.app/zh/about))
 - [Home](https://beastry.app/en) ([中文](https://beastry.app/zh))
 
 ## Where work is tracked

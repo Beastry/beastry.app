@@ -15,7 +15,7 @@ export default defineConfig({
       // The root only redirects to /zh or /en.
       filter: (page) => page !== `${site}/`,
       // Product pages copied into public/ (Octoshot keeps its own sitemap, listed in robots.txt).
-      customPages: [`${site}/stow/`, `${site}/mijiabar/`, `${site}/mijiabar/zh-CN.html`],
+      customPages: [`${site}/stow/`, `${site}/mijiabar/`, `${site}/mijiabar/zh-CN`],
       i18n: {
         defaultLocale: 'zh',
         locales: { zh: 'zh-Hans', en: 'en' },

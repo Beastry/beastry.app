@@ -105,15 +105,44 @@ const label = (zh: string, en: string) => pick(lang ?? 'zh', zh, en);
 </header>
 
 <script is:inline define:vars={{ langStorageKey }}>
-  document.querySelectorAll('[data-lang-set]').forEach((link) => {
-    link.addEventListener('click', () => {
+  (function () {
+    function writeLangCookie(value) {
+      var secure = location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = langStorageKey + '=' + value + '; Path=/; Max-Age=31536000; SameSite=Lax' + secure;
+    }
+    function cookieLang() {
+      var parts = document.cookie ? document.cookie.split('; ') : [];
+      for (var i = 0; i < parts.length; i++) {
+        var eq = parts[i].indexOf('=');
+        if (eq === -1) continue;
+        if (parts[i].slice(0, eq) !== langStorageKey) continue;
+        var value = parts[i].slice(eq + 1);
+        if (value === 'zh' || value === 'en') return value;
+      }
+      return null;
+    }
+    // The server cannot see localStorage. Copy a choice the switch already saved.
+    if (!cookieLang()) {
       try {
-        localStorage.setItem(langStorageKey, link.dataset.langSet);
+        var saved = localStorage.getItem(langStorageKey);
+        if (saved === 'zh' || saved === 'en') writeLangCookie(saved);
       } catch (error) {
         /* private mode */
       }
+    }
+    document.querySelectorAll('[data-lang-set]').forEach((link) => {
+      link.addEventListener('click', () => {
+        var chosen = link.dataset.langSet;
+        if (chosen !== 'zh' && chosen !== 'en') return;
+        try {
+          localStorage.setItem(langStorageKey, chosen);
+        } catch (error) {
+          /* private mode */
+        }
+        writeLangCookie(chosen);
+      });
     });
-  });
+  })();
 </script>
 
 <script>

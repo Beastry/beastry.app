@@ -26,9 +26,9 @@
 
 ### 中英文两个站
 
-- 中文在 `/zh/…`，英文在 `/en/…`。根路径 `/` 按访客上次的选择或浏览器语言跳到其中一个，没有偏好时去英文。
+- 中文在 `/zh/…`，英文在 `/en/…`。根路径 `/` 和旧地址（`/projects`、`/help`、`/community`、`/about`、`/agents`，含末尾斜杠）由 Pages Function 做 **302**：先看语言开关写入的 Cookie `beastry-lang`，再看请求头 `Accept-Language`，都没有可用偏好时去 `/zh`。已在 `/zh` 或 `/en` 下的地址不再协商。`/zh/` 和 `/en/` 仍 301 到去掉斜杠的地址。
 - 页面仍在 `src/pages/[lang]/` 里中英并排书写（`<span lang="zh-Hans">…</span><span lang="en">…</span>`）。构建时 [`src/middleware.ts`](src/middleware.ts) 删掉不属于当前语言的元素，所以每个发布页只带一种语言。加了 `data-keep-lang` 的元素两边都保留。
-- 链接用 [`src/i18n.ts`](src/i18n.ts) 的 `localize(lang, '/projects')` 生成。旧地址（`/projects`、`/help` 等）在 [`public/_redirects`](public/_redirects) 里 301 到中文页。
+- 链接用 [`src/i18n.ts`](src/i18n.ts) 的 `localize(lang, '/projects')` 生成。语言跳转的逻辑在 [`src/lib/negotiate.ts`](src/lib/negotiate.ts)，由 [`functions/_middleware.ts`](functions/_middleware.ts) 在请求时执行。`public/_redirects` 读不到 `Accept-Language`，所以不要把这些路径再写成 301。
 - 首页和作品页的图片用的是 [`scripts/optimize-images.mjs`](scripts/optimize-images.mjs) 生成的 WebP 小图；改了原图后运行 `node scripts/optimize-images.mjs` 重新生成。
 
 ## Contact
@@ -66,7 +66,7 @@ npm test         # 源码与 i18n 单元测试
 4. 如需指定 Node 版本，设置环境变量 `NODE_VERSION` = `22`（仓库里的 `.node-version` 也是 22）。
 5. 自定义域名绑定 `beastry.app`。
 
-构建结果是普通静态文件，不需要 Pages Functions，也不要安装 Astro 的 Cloudflare 服务端适配器。
+构建命令仍是 `npm run build`，输出目录仍是 `dist`。语言跳转是仓库根目录的 Pages Function（`functions/`），不是 Astro 的 Cloudflare 服务端适配器。`public/_routes.json` 会进 `dist`，只让 `/` 和上面的旧路径进入 Function；`/stow/`、`/mijiabar/`、`/octoshot/`、`/llms.txt` 以及已经带 `/zh`、`/en` 的页面不经过它。
 
 已登录 Wrangler 时，也可以在本地构建后直接上传：
 

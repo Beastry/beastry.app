@@ -71,6 +71,8 @@ test('mother-site navigation is Chinese or English, with real destinations', () 
   assert.match(header, /data-keep-lang/);
   assert.match(header, /hreflang=/);
   assert.match(header, /localStorage\.setItem\(/);
+  assert.match(header, /document\.cookie/);
+  assert.match(header, /SameSite=Lax/);
   assert.match(layout, /rel="alternate"/);
   assert.match(layout, /hreflang: 'x-default'/);
   assert.match(layout, /rel="canonical"/);
@@ -131,6 +133,9 @@ test('agent page and llms.txt link the files that exist', () => {
     'https://github.com/Beastry/ideas/issues/new?template=idea.yml',
     'https://beastry.app/en/agents',
     'https://beastry.app/en/projects',
+    'https://beastry.app/zh/community',
+    'https://beastry.app/zh/help',
+    'https://beastry.app/zh/about',
   ]) {
     assert.ok(combined.includes(url), url);
   }
@@ -141,4 +146,11 @@ test('agent page and llms.txt link the files that exist', () => {
   assert.doesNotMatch(combined, /issues\?q=.*good-first-issue|label%3Agood-first-issue/i);
   assert.doesNotMatch(page, /Octoshot\/blob\/main\/AGENTS\.md|AgentKey\/blob\/main\/AGENTS\.md|LetterBee\/blob\/main\/AGENTS\.md/);
   assert.doesNotMatch(index, /<html|<!doctype/i);
+  assert.match(read('src/data/site.ts'), /href: '\/mijiabar\/zh-CN'/);
+  assert.doesNotMatch(read('src/data/site.ts'), /mijiabar\/zh-CN\.html/);
+  assert.match(read('astro.config.mjs'), /\/mijiabar\/zh-CN`/);
+  assert.doesNotMatch(read('astro.config.mjs'), /mijiabar\/zh-CN\.html/);
+  const community = read('src/pages/[lang]/community.astro');
+  assert.match(community, /可接手任务只计入标了 help wanted 或 good first issue 的打开 Issue/);
+  assert.doesNotMatch(community, /指标了/);
 });
