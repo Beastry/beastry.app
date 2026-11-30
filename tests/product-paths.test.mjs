@@ -70,6 +70,11 @@ test('the works rail is a tick list on the page, not a filled sidebar slab', () 
   assert.match(css, /a\[aria-current="page"\]::before \{[^}]*var\(--beastry-bar/);
   assert.doesNotMatch(css, /inset 3px 0 0/);
   assert.doesNotMatch(css, /Canvas 92%, CanvasText 8%/);
+  assert.match(css, /translate: 1px 0/);
+  assert.match(css, /scale\(1\.05\)/);
+  assert.match(css, /translateY\(-2px\)/);
+  assert.match(css, /prefers-reduced-motion: reduce[\s\S]*translate: none/);
+  assert.doesNotMatch(css, /beastry-rail nav a:hover \{[^}]*CanvasText 8%/);
   for (const path of [
     'public/stow/index.html',
     'public/mijiabar/index.html',

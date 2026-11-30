@@ -260,10 +260,18 @@ function label(product: Product): string {
       return slides[0].getBoundingClientRect().width + gap;
     };
 
+    const settleMotion = () => {
+      delete root.dataset.moving;
+    };
+
     const place = (slot: number, animate: boolean) => {
       const motion = animate && !reduce.matches;
       track.style.transition = motion ? '' : 'none';
       track.style.transform = `translate3d(${-slot * step()}px, 0, 0)`;
+      // Hide download chips for the slide. A chip on the leaving card sits on the
+      // seam and would cross the next mascot while the track is still moving.
+      if (motion) root.dataset.moving = '';
+      else settleMotion();
     };
 
     const sync = (announce: boolean) => {
@@ -315,10 +323,13 @@ function label(product: Product): string {
 
     const select = (next: number, announce = true) => {
       if (lock) return;
-      index = (next + count) % count;
-      place(index, true);
+      const slot = (next + count) % count;
+      const changed = slot !== index;
+      index = slot;
+      place(index, changed);
       sync(announce);
       settleFocus();
+      if (changed && root.dataset.moving === '') afterMotion(settleMotion);
     };
 
     const next = () => {
@@ -336,6 +347,7 @@ function label(product: Product): string {
         index = 0;
         place(0, false);
         sync(true);
+        settleMotion();
         release();
         settleFocus();
       });
@@ -357,6 +369,7 @@ function label(product: Product): string {
         place(index, true);
         sync(true);
         afterMotion(() => {
+          settleMotion();
           release();
           settleFocus();
         });
@@ -425,6 +438,7 @@ function label(product: Product): string {
         else prev();
       } else if (nudged) {
         place(index, true);
+        if (root.dataset.moving === '') afterMotion(settleMotion);
       }
     };
 

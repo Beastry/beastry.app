@@ -52,6 +52,13 @@ test('homepage is the approved welcome and a manual product stage', () => {
   assert.match(stage, /file\.osZh/);
   assert.match(stage, /file\.chipZh/);
   assert.match(css, /stage-slide:not\(\.is-active\) \.stage-download/);
+  assert.match(css, /data-moving\] \.stage-download/);
+  assert.match(css, /translate: 0 -2px/);
+  assert.match(css, /scale: 1\.025/);
+  assert.match(css, /cubic-bezier\(0\.4, 0, 0\.2, 1\)/);
+  assert.match(css, /stage-slide\.is-active:hover \{\s*translate: 0 0 !important/);
+  assert.match(css, /card:hover \.mark \{\s*scale: 1 !important/);
+  assert.match(stage, /dataset\.moving/);
   assert.match(data, /macOS 26 或更高/);
   assert.match(data, /正式版仅 Apple 芯片/);
   assert.doesNotMatch(stage, /stage-hint|左右滑动|不锁定页面滚动/);
