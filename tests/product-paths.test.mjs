@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { productAliases, productAliasLocation, productAliasStatus } from '../src/lib/product-paths.ts';
+
+const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+
+const live = ['/stow/', '/mijiabar/', '/mijiabar/zh-CN', '/octoshot/', '/octoshot/zh/', '/octoshot/en/'];
+
+test('language-prefixed product guesses redirect to the live page for that language', () => {
+  assert.equal(productAliasStatus, 301);
+  assert.equal(productAliasLocation('/zh/stow'), '/stow/');
+  assert.equal(productAliasLocation('/zh/stow/'), '/stow/');
+  assert.equal(productAliasLocation('/en/stow'), '/stow/');
+  assert.equal(productAliasLocation('/zh/mijiabar'), '/mijiabar/zh-CN');
+  assert.equal(productAliasLocation('/en/mijiabar/'), '/mijiabar/');
+  assert.equal(productAliasLocation('/zh/octoshot'), '/octoshot/zh/');
+  assert.equal(productAliasLocation('/en/octoshot/'), '/octoshot/en/');
+  assert.equal(productAliasLocation('/mijiabar/zh'), '/mijiabar/zh-CN');
+  assert.equal(productAliasLocation('/mijiabar/en'), '/mijiabar/');
+  assert.equal(productAliasLocation('/octoshot/zh-CN'), '/octoshot/zh/');
+  assert.equal(productAliasLocation('/stow/zh'), '/stow/');
+  for (const path of live) assert.equal(productAliasLocation(path), null, path);
+});
+
+test('the Pages redirect file contains each alias and does not retarget a live URL', () => {
+  const redirects = read('public/_redirects');
+  for (const alias of productAliases) {
+    assert.match(
+      redirects,
+      new RegExp(`^${alias.from} ${alias.to.replaceAll('/', '\\/')} ${productAliasStatus}$`, 'm'),
+      alias.from,
+    );
+  }
+  for (const path of live) {
+    assert.equal(redirects.split('\n').some((line) => line.startsWith(`${path} `)), false, path);
+  }
+  assert.match(read('public/_routes.json'), /"\/zh\/\*"/);
+});
+
+test('product intro pages share a works rail and a details rail', () => {
+  const pages = [
+    ['public/stow/index.html', '/en', '/stow/'],
+    ['public/mijiabar/index.html', '/en', '/mijiabar/'],
+    ['public/mijiabar/zh-CN.html', '/zh', '/mijiabar/zh-CN'],
+    ['public/octoshot/en/index.html', '/en', '/octoshot/en/'],
+    ['public/octoshot/zh/index.html', '/zh', '/octoshot/zh/'],
+  ];
+  for (const [path, home, current] of pages) {
+    const html = read(path);
+    assert.match(html, /product-frame\.css/, path);
+    assert.match(html, /class="beastry-rail"/, path);
+    assert.match(html, /class="beastry-details"/, path);
+    assert.match(html, new RegExp(`class="beastry-home"[^>]*href="${home}"`), path);
+    assert.match(html, new RegExp(`href="${current}"[^>]*aria-current="page"|aria-current="page"[^>]*href="${current}"`), path);
+    assert.doesNotMatch(html, /apple-logo|Apple logo/i, path);
+  }
+  assert.match(read('public/stow/index.html'), /class="stow-lang"/);
+  assert.match(read('public/stow/index.html'), /href="\/zh"/);
+});

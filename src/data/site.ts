@@ -56,11 +56,17 @@ export interface ProductDownload {
   pattern: ReleasePattern;
   requirementsZh: string;
   requirementsEn: string;
+  /** Short stage facts. The same support the requirements paragraph already states. */
+  osZh: string;
+  osEn: string;
+  chipZh: string;
+  chipEn: string;
   installZh: string;
   installEn: string;
   releaseUrl: string;
-  sourceNoteZh: string;
-  sourceNoteEn: string;
+  /** Sentences after the release version, date, and filename. */
+  sourceRestZh: string;
+  sourceRestEn: string;
 }
 
 export interface SourcedLink {
@@ -183,23 +189,27 @@ export const products: Product[] = [
       srcset: '/media/stow-grid-light-640.webp 640w, /media/stow-grid-light-1280.webp 1280w',
     },
     download: {
-      version: 'v0.1.11',
-      published: '2026-11-22',
-      assetName: 'Stow-0.1.11.dmg',
-      href: 'https://github.com/Beastry/stow/releases/download/v0.1.11/Stow-0.1.11.dmg',
+      version: 'v0.1.13',
+      published: '2026-11-29',
+      assetName: 'Stow-0.1.13.dmg',
+      href: 'https://github.com/Beastry/stow/releases/download/v0.1.13/Stow-0.1.13.dmg',
       repo: 'Beastry/stow',
       pattern: 'stow',
       requirementsZh: 'macOS 26 或更高。Apple 芯片和 Intel 都可以。',
       requirementsEn: 'macOS 26 or later. Apple silicon and Intel.',
+      osZh: 'macOS 26 或更高',
+      osEn: 'macOS 26 or later',
+      chipZh: 'Apple 芯片和 Intel',
+      chipEn: 'Apple silicon and Intel',
       installZh:
         '下载 DMG，把 Stow 拖进“应用程序”。也可以用 Homebrew：brew install --cask beastry/tap/stow。',
       installEn:
         'Download the DMG and drag Stow to Applications. Or: brew install --cask beastry/tap/stow.',
-      releaseUrl: 'https://github.com/Beastry/stow/releases/tag/v0.1.11',
-      sourceNoteZh:
-        '版本与日期来自 GitHub Release v0.1.11（2026-11-22 发布）。系统要求与安装步骤来自仓库 README；Homebrew cask 在同日为 0.1.11，且 depends_on macos: tahoe。',
-      sourceNoteEn:
-        'Version and date are GitHub release v0.1.11 (published 2026-11-22). Requirements and install steps are from the repo README. The Homebrew cask was 0.1.11 that day and depends on macOS Tahoe.',
+      releaseUrl: 'https://github.com/Beastry/stow/releases/tag/v0.1.13',
+      sourceRestZh:
+        '系统要求与安装步骤来自仓库 README。Homebrew cask 于 2026-11-30 核对为 0.1.13，且 depends_on macos: tahoe。',
+      sourceRestEn:
+        'Requirements and install steps are from the repo README. The Homebrew cask was checked on 2026-11-30: version 0.1.13, and it depends on macOS Tahoe.',
     },
     ...issueLinks('Beastry/stow'),
     extraLinks: [
@@ -259,15 +269,17 @@ export const products: Product[] = [
       pattern: 'mijiabar',
       requirementsZh: 'macOS 14 或更高。Apple 芯片和 Intel 都可以。',
       requirementsEn: 'macOS 14 or later. Apple silicon and Intel.',
+      osZh: 'macOS 14 或更高',
+      osEn: 'macOS 14 or later',
+      chipZh: 'Apple 芯片和 Intel',
+      chipEn: 'Apple silicon and Intel',
       installZh:
         '下载 DMG，把 MijiaBar 拖进“应用程序”再打开。第一次控制设备时允许“本地网络”。',
       installEn:
         'Download the DMG, drag MijiaBar to Applications, and open it. Allow Local Network the first time you control a device.',
       releaseUrl: 'https://github.com/Beastry/MijiaBar/releases/tag/v0.1.16',
-      sourceNoteZh:
-        '版本与日期来自 GitHub Release v0.1.16（2026-11-11 发布）。系统要求与安装步骤来自 Beastry/MijiaBar README。',
-      sourceNoteEn:
-        'Version and date are GitHub release v0.1.16 (published 2026-11-11). Requirements and install steps are from the Beastry/MijiaBar README.',
+      sourceRestZh: '系统要求与安装步骤来自 Beastry/MijiaBar README。',
+      sourceRestEn: 'Requirements and install steps are from the Beastry/MijiaBar README.',
     },
     ...issueLinks('Beastry/MijiaBar'),
     extraLinks: [
@@ -325,13 +337,16 @@ export const products: Product[] = [
         '官网写需要 macOS 14 或更高，捕获要允许屏幕录制。README 写正式发布版只支持 Apple 芯片；Intel Mac 请留在旧版。旧版的版本号仓库没有写出。',
       requirementsEn:
         'The product site says macOS 14 or later, and capture needs Screen Recording permission. The README says release builds support Apple silicon only; Intel Macs should stay on an older build. That older version number is not named in the repo.',
+      osZh: 'macOS 14 或更高',
+      osEn: 'macOS 14 or later',
+      chipZh: '正式版仅 Apple 芯片',
+      chipEn: 'Apple silicon only',
       installZh: '从 GitHub 下载发行版，打开 Octoshot.app，按提示允许屏幕录制。',
       installEn: 'Download the GitHub release, open Octoshot.app, and allow Screen Recording when prompted.',
       releaseUrl: 'https://github.com/Beastry/Octoshot/releases/tag/v0.3.3',
-      sourceNoteZh:
-        '版本与日期来自 GitHub Release v0.3.3（2026-11-14 发布）。macOS 14 与安装步骤来自官网“快速开始”；芯片范围来自仓库 README。',
-      sourceNoteEn:
-        'Version and date are GitHub release v0.3.3 (published 2026-11-14). macOS 14 and the install steps are from the site’s Getting started page. The chip note is from the repo README.',
+      sourceRestZh: 'macOS 14 与安装步骤来自官网“快速开始”；芯片范围来自仓库 README。',
+      sourceRestEn:
+        'macOS 14 and the install steps are from the site’s Getting started page. The chip note is from the repo README.',
     },
     ...issueLinks('Beastry/Octoshot'),
     extraLinks: [

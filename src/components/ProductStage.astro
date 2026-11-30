@@ -130,6 +130,10 @@ function label(product: Product): string {
                         <span lang="zh-Hans">{product.summaryZh}</span>
                         <span lang="en">{product.summaryEn}</span>
                       </p>
+                      <p class="stage-facts">
+                        <span lang="zh-Hans">{file.osZh} · {file.chipZh}</span>
+                        <span lang="en">{file.osEn} · {file.chipEn}</span>
+                      </p>
                       {product.noteZh && (
                         <p class="stage-note">
                           <span lang="zh-Hans">{product.noteZh}</span>
@@ -323,8 +327,11 @@ function label(product: Product): string {
         return;
       }
       lock = true;
+      slides[index].classList.remove('is-active');
+      clone?.classList.add('is-active');
       place(count, true);
       afterMotion(() => {
+        clone?.classList.remove('is-active');
         index = 0;
         place(0, false);
         sync(true);
@@ -340,8 +347,11 @@ function label(product: Product): string {
         return;
       }
       lock = true;
+      slides[index].classList.remove('is-active');
+      clone?.classList.add('is-active');
       place(count, false);
       requestAnimationFrame(() => {
+        clone?.classList.remove('is-active');
         index = count - 1;
         place(index, true);
         sync(true);
@@ -394,6 +404,7 @@ function label(product: Product): string {
           return;
         }
         dragging = true;
+        root.setAttribute('data-dragging', '');
       }
       delta = dx;
       if (reduce.matches) return;
@@ -406,6 +417,7 @@ function label(product: Product): string {
       const nudged = dragging;
       tracking = false;
       dragging = false;
+      root.removeAttribute('data-dragging');
       if (swiped) {
         blockClick = true;
         if (delta < 0) next();

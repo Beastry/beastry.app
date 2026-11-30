@@ -515,9 +515,22 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 13.
   .nav { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 </style>
+<link rel="stylesheet" href="/brand/product-frame.css">
 </head>
-<body class="no-js">
+<body class="no-js beastry-with-rail" style="--beastry-bar:#d97b2b">
 <script>document.body.classList.remove('no-js')</script>
+<aside class="beastry-rail" aria-label="Beastry works">
+  <a class="beastry-home" href="/en">
+    <img src="/brand/mark-64.webp" alt="" width="28" height="28">
+    <span>Beastry<small>Home</small></span>
+  </a>
+  <p class="beastry-rail-label">Works</p>
+  <nav aria-label="Works">
+    <a href="/stow/" aria-current="page"><img src="/stow/favicon.svg" alt="" width="22" height="22">Stow</a>
+    <a href="/mijiabar/"><img src="/mijiabar/assets/icon.png" alt="" width="22" height="22">MijiaBar</a>
+    <a href="/octoshot/en/"><img src="/octoshot/brand/logo.svg" alt="" width="22" height="22">Octoshot</a>
+  </nav>
+</aside>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-check" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.3l2.6 2.6L14.2 7.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -543,6 +556,8 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 13.
         <a href="#open-source">Open source</a>
         <a href="#faq">FAQ</a>
         <a href="https://github.com/Beastry/stow/blob/main/ROADMAP.md">Roadmap</a>
+        <a href="/zh" hreflang="zh-Hans" lang="zh-Hans">中文主站</a>
+        <a href="/stow/" hreflang="en" aria-current="page">English</a>
       </div>
     </details>
     <nav class="nav-links" aria-label="Main">
@@ -553,6 +568,10 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 13.
       <a href="#open-source">Open source</a>
       <a href="#faq">FAQ</a>
       <a href="https://github.com/Beastry/stow/blob/main/ROADMAP.md">Roadmap</a>
+      <span class="stow-lang">
+        <a href="/zh" hreflang="zh-Hans" lang="zh-Hans" title="中文主站。Stow 的产品介绍仍是英文。">中文</a>
+        <a href="/stow/" hreflang="en" aria-current="page">EN</a>
+      </span>
       <a class="btn btn-primary btn-sm" href="https://github.com/Beastry/stow">GitHub</a>
     </nav>
   </div>
@@ -561,15 +580,37 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 13.
 <main id="top">
 <!-- ───────── Hero ───────── -->
 <section class="hero" style="padding-bottom:0">
-  <div class="wrap">
-    <span class="eyebrow">Made for Mac. Designed with Liquid Glass.</span>
-    <h1>Archives, opened <em>with care.</em></h1>
-    <p class="lede">See what’s inside and take the next step — without extracting a thing. Packing for someone else? Stow makes sure it opens on their computer too.</p>
-    <div class="hero-cta">
-      <a class="btn btn-primary" data-stow-download href="https://github.com/Beastry/stow/releases/download/v0.1.10/Stow-0.1.10.dmg">Download for Mac</a>
-      <a class="btn btn-ghost" href="https://github.com/Beastry/stow">Read the source</a>
+  <div class="wrap beastry-intro">
+    <div class="beastry-identity">
+      <img class="beastry-icon" src="favicon.svg" alt="" width="112" height="112">
+      <p class="beastry-name">Stow</p>
+      <h1>Archives, opened <em>with care.</em></h1>
+      <p class="beastry-meta">v<span data-stow-version>0.1.13</span> · macOS 26 or later · Apple silicon and Intel · <a href="https://github.com/Beastry/stow/blob/main/LICENSE">GPL-3.0</a></p>
     </div>
-    <p class="hero-meta">Free and open source (GPL-3.0) · No ads, no accounts · Nothing leaves your Mac</p>
+    <div class="beastry-intro-body">
+      <div class="beastry-copy">
+        <span class="eyebrow">Made for Mac. Designed with Liquid Glass.</span>
+        <p class="lede">See what’s inside and take the next step — without extracting a thing. Packing for someone else? Stow makes sure it opens on their computer too.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" data-stow-download href="https://github.com/Beastry/stow/releases/download/v0.1.13/Stow-0.1.13.dmg">Download for Mac</a>
+          <a class="btn btn-ghost" href="https://github.com/Beastry/stow">Read the source</a>
+        </div>
+        <p class="hero-meta">Free and open source · No ads, no accounts · Nothing leaves your Mac</p>
+      </div>
+      <aside class="beastry-details" aria-labelledby="stow-details-title">
+        <h2 id="stow-details-title">Details</h2>
+        <dl>
+          <div><dt>Version</dt><dd>v<span data-stow-version>0.1.13</span></dd></div>
+          <div><dt>Minimum macOS</dt><dd>macOS 26 or later</dd></div>
+          <div><dt>Compatibility</dt><dd>Apple silicon and Intel</dd></div>
+          <div><dt>License</dt><dd><a href="https://github.com/Beastry/stow/blob/main/LICENSE">GPL-3.0</a></dd></div>
+        </dl>
+        <div class="beastry-details-links">
+          <a data-stow-download href="https://github.com/Beastry/stow/releases/download/v0.1.13/Stow-0.1.13.dmg">Download <span data-stow-file>Stow-0.1.13.dmg</span></a>
+          <a href="https://github.com/Beastry/stow">GitHub</a>
+        </div>
+      </aside>
+    </div>
   </div>
   <div class="hero-shot">
     <picture>
@@ -956,7 +997,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 13.
     <svg class="mark" aria-hidden="true"><use href="#logo"/></svg>
     <h2>Open your next archive<br>with Stow.</h2>
     <div class="hero-cta">
-      <a class="btn btn-primary" data-stow-download href="https://github.com/Beastry/stow/releases/download/v0.1.10/Stow-0.1.10.dmg">Download for Mac</a>
+      <a class="btn btn-primary" data-stow-download href="https://github.com/Beastry/stow/releases/download/v0.1.13/Stow-0.1.13.dmg">Download for Mac</a>
       <a class="btn btn-ghost" href="https://github.com/Beastry/stow">Read the source</a>
     </div>
     <p class="hero-meta">Early release · macOS 26 or later · Signed and notarized</p>
@@ -986,7 +1027,11 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 13.
       const url = `https://github.com/Beastry/stow/releases/download/${tag}/${filename}`;
       const available = release.assets?.some(asset =>
         asset.name === filename && asset.state === 'uploaded' && asset.browser_download_url === url);
-      if (available) document.querySelectorAll('[data-stow-download]').forEach(link => { link.href = url; });
+      if (available) {
+        document.querySelectorAll('[data-stow-download]').forEach(link => { link.href = url; });
+        document.querySelectorAll('[data-stow-version]').forEach(node => { node.textContent = tag.slice(1); });
+        document.querySelectorAll('[data-stow-file]').forEach(node => { node.textContent = filename; });
+      }
     })
     .catch(() => {
       // The existing links remain usable during network errors or API outages.

@@ -68,6 +68,8 @@ npm test         # 源码与 i18n 单元测试
 
 构建命令仍是 `npm run build`，输出目录仍是 `dist`。语言跳转是仓库根目录的 Pages Function（`functions/`），不是 Astro 的 Cloudflare 服务端适配器。`public/_routes.json` 会进 `dist`，只让 `/` 和上面的旧路径进入 Function；`/stow/`、`/mijiabar/`、`/octoshot/`、`/llms.txt` 以及已经带 `/zh`、`/en` 的页面不经过它。
 
+`/zh/stow` 这类带语言前缀的产品猜测不是母站页面。`public/_redirects` 用 301 把它们送到已经存在的产品地址：`/zh/mijiabar` → `/mijiabar/zh-CN`，`/en/octoshot` → `/octoshot/en/`。Stow 还没有中文产品页，所以 `/zh/stow` 去 `/stow/`。能打开的产品地址不在这张表里。
+
 已登录 Wrangler 时，也可以在本地构建后直接上传：
 
 ```bash

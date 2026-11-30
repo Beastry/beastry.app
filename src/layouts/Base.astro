@@ -119,42 +119,10 @@ const jsonLd = {
     </main>
     <Footer />
     <script>
-      type Pattern = 'stow' | 'mijiabar' | 'octoshot';
-      type Release = { url: string; tag: string; published: string };
+      import { matchRelease, type ReleasePattern } from '../lib/releases';
 
-      function matchedRelease(release: any, pattern: Pattern): Release | null {
-        const tag = release?.tag_name;
-        if (typeof tag !== 'string' || !/^v\d+\.\d+\.\d+$/.test(tag)) return null;
-        const assets = Array.isArray(release.assets) ? release.assets : [];
-        const uploaded = (name: string, url: string) =>
-          assets.some(
-            (asset: any) =>
-              asset &&
-              asset.name === name &&
-              asset.state === 'uploaded' &&
-              asset.browser_download_url === url,
-          );
-
-        if (pattern === 'stow') {
-          const filename = `Stow-${tag.slice(1)}.dmg`;
-          const url = `https://github.com/Beastry/stow/releases/download/${tag}/${filename}`;
-          return uploaded(filename, url) ? { url, tag, published: String(release.published_at || '') } : null;
-        }
-        if (pattern === 'mijiabar') {
-          const filename = `MijiaBar-${tag.slice(1)}.dmg`;
-          const url = `https://github.com/Beastry/MijiaBar/releases/download/${tag}/${filename}`;
-          return uploaded(filename, url) ? { url, tag, published: String(release.published_at || '') } : null;
-        }
-        const prefix = `https://github.com/Beastry/Octoshot/releases/download/${tag}/`;
-        const asset = assets.find(
-          (item: any) =>
-            item &&
-            item.state === 'uploaded' &&
-            typeof item.name === 'string' &&
-            /\.dmg$/i.test(item.name) &&
-            item.browser_download_url === prefix + item.name,
-        );
-        return asset ? { url: asset.browser_download_url, tag, published: String(release.published_at || '') } : null;
+      function isPattern(value: string): value is ReleasePattern {
+        return value === 'stow' || value === 'mijiabar' || value === 'octoshot';
       }
 
       /* GitHub allows about 60 signed-out reads an hour per network. Keep a short cache. */
@@ -195,7 +163,7 @@ const jsonLd = {
       document.querySelectorAll<HTMLElement>('[data-release]').forEach((node) => {
         const repo = node.dataset.repo;
         const pattern = node.dataset.pattern;
-        if (!repo || (pattern !== 'stow' && pattern !== 'mijiabar' && pattern !== 'octoshot')) return;
+        if (!repo || !pattern || !isPattern(pattern)) return;
         const key = `${repo}|${pattern}`;
         const list = groups.get(key) ?? [];
         list.push(node);
@@ -203,19 +171,21 @@ const jsonLd = {
       });
 
       groups.forEach((nodes, key) => {
-        const [repo, pattern] = key.split('|') as [string, Pattern];
+        const [repo, pattern] = key.split('|') as [string, ReleasePattern];
         latest(repo)
           .then((release) => {
-            const next = matchedRelease(release, pattern);
+            const next = matchRelease(release, pattern);
             if (!next) return;
-            const day = /^\d{4}-\d{2}-\d{2}/.test(next.published) ? next.published.slice(0, 10) : '';
             nodes.forEach((node) => {
-              if (node instanceof HTMLAnchorElement) node.href = next.url;
-              if (node.dataset.releaseVersion !== undefined) node.textContent = next.tag;
-              if (node.dataset.releaseDate !== undefined && day) {
-                node.textContent = day;
-                node.setAttribute('datetime', day);
+              if (node instanceof HTMLAnchorElement) {
+                node.href = node.dataset.releaseNotes !== undefined ? next.notesUrl : next.url;
               }
+              if (node.dataset.releaseVersion !== undefined) node.textContent = next.tag;
+              if (node.dataset.releaseDate !== undefined && next.published) {
+                node.textContent = next.published;
+                node.setAttribute('datetime', next.published);
+              }
+              if (node.dataset.releaseAsset !== undefined) node.textContent = next.assetName;
             });
           })
           .catch(() => {

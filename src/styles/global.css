@@ -1022,6 +1022,18 @@ html[data-lang='en'] [lang='zh-Hans']:not([data-keep-lang]) {
   margin-top: 2rem;
 }
 
+.project-list + .download-list {
+  margin-top: 0.35rem;
+}
+
+.works-later {
+  margin-top: 2.4rem;
+}
+
+.works-later .project-list {
+  margin-top: 0.35rem;
+}
+
 .download-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1363,7 +1375,22 @@ html.stage-js .stage-track {
 }
 
 html.stage-js .stage-slide {
+  position: relative;
+  z-index: 0;
   flex: 0 0 calc(100% - 9rem);
+  overflow: clip;
+}
+
+html.stage-js .stage-slide.is-active {
+  z-index: 1;
+}
+
+/* The chip sits on the right edge, the seam with the next card.
+   Hide it unless that card is the one in front, and while a drag moves the track. */
+html.stage-js .stage-slide:not(.is-active) .stage-download,
+html.stage-js [data-stage][data-dragging] .stage-download {
+  opacity: 0;
+  visibility: hidden;
 }
 
 html.stage-js .stage-slide:not(.is-active) a,
@@ -1420,8 +1447,14 @@ html.stage-js .stage-slide:not(.is-active) button {
   font-size: 0.95rem;
 }
 
-.stage-note {
+.stage-note,
+.stage-facts {
   font-size: 0.82rem !important;
+}
+
+.stage-facts {
+  margin-top: 0.35rem !important;
+  letter-spacing: 0;
 }
 
 .stage-download {

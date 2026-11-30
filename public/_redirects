@@ -3,3 +3,37 @@
 # (cookie beastry-lang, then Accept-Language, else /zh) with a 302. Do not 301 them here.
 /zh/    /zh    301
 /en/    /en    301
+
+# Language-prefixed product guesses, and locale paths copied from a sibling product.
+# The path names the language. Stow has no Chinese product page, so /zh/stow still goes to /stow/.
+# Live product URLs (/stow/, /mijiabar/, /mijiabar/zh-CN, /octoshot/zh/, /octoshot/en/) are not listed.
+/zh/stow /stow/ 301
+/zh/stow/ /stow/ 301
+/en/stow /stow/ 301
+/en/stow/ /stow/ 301
+/stow/zh /stow/ 301
+/stow/zh/ /stow/ 301
+/stow/en /stow/ 301
+/stow/en/ /stow/ 301
+/stow/zh-CN /stow/ 301
+/stow/zh-CN/ /stow/ 301
+/stow/zh-cn /stow/ 301
+/stow/zh-cn/ /stow/ 301
+/zh/mijiabar /mijiabar/zh-CN 301
+/zh/mijiabar/ /mijiabar/zh-CN 301
+/en/mijiabar /mijiabar/ 301
+/en/mijiabar/ /mijiabar/ 301
+/mijiabar/zh /mijiabar/zh-CN 301
+/mijiabar/zh/ /mijiabar/zh-CN 301
+/mijiabar/en /mijiabar/ 301
+/mijiabar/en/ /mijiabar/ 301
+/mijiabar/zh-cn /mijiabar/zh-CN 301
+/mijiabar/zh-cn/ /mijiabar/zh-CN 301
+/zh/octoshot /octoshot/zh/ 301
+/zh/octoshot/ /octoshot/zh/ 301
+/en/octoshot /octoshot/en/ 301
+/en/octoshot/ /octoshot/en/ 301
+/octoshot/zh-CN /octoshot/zh/ 301
+/octoshot/zh-CN/ /octoshot/zh/ 301
+/octoshot/zh-cn /octoshot/zh/ 301
+/octoshot/zh-cn/ /octoshot/zh/ 301

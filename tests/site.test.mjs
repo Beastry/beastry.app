@@ -6,8 +6,8 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf
 
 test('Stow page keeps the direct DMG and the latest-release refresh', () => {
   const html = read('public/stow/index.html');
-  const pinned = 'https://github.com/Beastry/stow/releases/download/v0.1.10/Stow-0.1.10.dmg';
-  assert.equal(html.split(pinned).length - 1, 2);
+  const pinned = 'https://github.com/Beastry/stow/releases/download/v0.1.13/Stow-0.1.13.dmg';
+  assert.equal(html.split(pinned).length - 1, 3);
   assert.match(html, /fetch\('https:\/\/api\.github\.com\/repos\/Beastry\/stow\/releases\/latest'\)/);
   assert.match(html, /const filename = `Stow-\$\{tag\.slice\(1\)\}\.dmg`;/);
   assert.match(html, /asset\.state === 'uploaded'/);
@@ -44,7 +44,7 @@ test('Octoshot download fallback and phone menu stay in place', () => {
   const license = 'https://github.com/Beastry/Octoshot/blob/main/LICENSE';
   for (const path of ['public/octoshot/zh/index.html', 'public/octoshot/en/index.html']) {
     const page = read(path);
-    assert.equal(page.split(license).length - 1, 3);
+    assert.equal(page.split(license).length - 1, 4);
     assert.match(page, /GPL-3\.0-only/);
     assert.doesNotMatch(page, /MIT/);
   }
@@ -93,7 +93,7 @@ test('mother-site navigation is Chinese or English, with real destinations', () 
 
 test('pinned downloads and logo files are the sourced ones', () => {
   const data = read('src/data/site.ts');
-  assert.match(data, /Stow-0\.1\.11\.dmg/);
+  assert.match(data, /Stow-0\.1\.13\.dmg/);
   assert.match(data, /MijiaBar-0\.1\.16\.dmg/);
   assert.match(data, /Octoshot-v0\.3\.3-macOS\.dmg/);
   assert.match(data, /\/stow\/favicon\.svg/);
