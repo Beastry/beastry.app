@@ -3,9 +3,13 @@ export type MarkName =
   | 'cat'
   | 'mouse'
   | 'fox'
+  | 'owl'
   | 'chameleon'
   | 'bee'
-  | 'squirrel';
+  | 'squirrel'
+  | 'kangaroo'
+  | 'bookworm'
+  | 'elephant';
 
 /** Product maturity on the mother-brand site. */
 export type ProductStatus = 'beta' | 'developing' | 'onhold';
@@ -370,8 +374,8 @@ export const products: Product[] = [
   {
     slug: 'agentkey',
     name: 'AgentKey',
-    mark: 'fox',
-    markLabel: '狐',
+    mark: 'owl',
+    markLabel: '猫头鹰',
     status: 'developing',
     summaryZh: '给人与 Agent 的密钥库。',
     summaryEn: 'Agent-native secrets for Apple.',
@@ -379,8 +383,15 @@ export const products: Product[] = [
       '个人密码库，面向人和 AI Agent。自己的设备之间端到端加密同步，不经过云。Agent 取用密钥需要你用 Touch ID 或 Apple Watch 批准。',
     detailEn:
       'A personal vault for people and AI agents. Devices sync end to end, with no cloud account. An agent only receives a secret after you approve it with Touch ID or Apple Watch.',
-    href: 'https://github.com/Beastry/AgentKey',
+    href: '/agentkey/',
     github: 'https://github.com/Beastry/AgentKey',
+    logo: {
+      src: '/media/agentkey-icon.svg',
+      altZh: 'AgentKey 的猫头鹰标志，本站预览',
+      altEn: 'AgentKey owl mark, a preview on this site',
+      source: 'Drawn for this website preview at Neil’s request. Not from the AgentKey repo.',
+      webSrc: '/media/agentkey-icon-144.webp',
+    },
     platform: 'Apple',
     noteZh: 'README 写明尚未安全审计。没有 GitHub Release，这里不提供下载。',
     noteEn: 'The README says it is not audited. There is no GitHub release, so this site has no download.',
@@ -412,8 +423,15 @@ export const products: Product[] = [
       '用手办、徽章、积木等收藏的多视角照片，在家里的 Apple Silicon Mac 上训练 3D Gaussian Splatting，再在手机里转着看。',
     detailEn:
       'Photograph figures, badges, and bricks, train a 3D Gaussian splat on a Mac at home, then turn it over on your phone.',
-    href: 'https://github.com/Beastry/Splatty',
+    href: '/splatty/',
     github: 'https://github.com/Beastry/Splatty',
+    logo: {
+      src: '/media/splatty-icon.svg',
+      altZh: 'Splatty 的变色龙标志，本站预览',
+      altEn: 'Splatty chameleon mark, a preview on this site',
+      source: 'Drawn for this website preview at Neil’s request. Not from the Splatty repo.',
+      webSrc: '/media/splatty-icon-144.webp',
+    },
     platform: 'iPhone · Mac',
     noteZh: 'README 写的是早期脚手架，接口还会变。没有 Release，不提供下载。',
     noteEn: 'The README calls it early scaffolding. Interfaces may change. No release, so no download.',
@@ -446,8 +464,15 @@ export const products: Product[] = [
       'Web 端慢通讯：把写信、寄出、按距离等待、再拆信做成一件完整的事。它故意不快。',
     detailEn:
       'A web app for writing, sending, waiting, and opening letters. The wait is part of the message.',
-    href: 'https://github.com/Beastry/LetterBee',
+    href: '/letterbee/',
     github: 'https://github.com/Beastry/LetterBee',
+    logo: {
+      src: '/media/letterbee-icon.svg',
+      altZh: 'LetterBee 的蜜蜂标志，本站预览',
+      altEn: 'LetterBee bee mark, a preview on this site',
+      source: 'Drawn for this website preview at Neil’s request. Not from the LetterBee repo.',
+      webSrc: '/media/letterbee-icon-144.webp',
+    },
     platform: 'Web',
     noteZh: '开发规划写的是先做能内测的 Web App。没有 Release，不提供下载。',
     noteEn: 'The development plan aims at an internal-test web app first. No release, so no download.',
@@ -463,11 +488,69 @@ export const products: Product[] = [
     ],
   },
   {
+    slug: 'clipboard',
+    name: 'clipboard',
+    aka: '暂定名',
+    mark: 'kangaroo',
+    markLabel: '袋鼠',
+    status: 'developing',
+    summaryZh: '剪贴板管理，名字还没定。',
+    summaryEn: 'A clipboard manager. The name is temporary.',
+    detailZh:
+      'GitHub 描述是「剪贴板 / 复制粘贴管理（类 Paste，暂定名）」，方向是原生 macOS。仓库目前只有 README 标题。没有 Release，不提供下载。',
+    detailEn:
+      'The GitHub description calls it a Paste-like clipboard manager and marks the name as temporary. The direction is a native macOS app. The repo is still a title-only README. No release, so no download.',
+    href: '/clipboard/',
+    github: 'https://github.com/Beastry/clipboard',
+    platform: 'macOS',
+    noteZh: '暂定名。仓库没有许可证文件，也没有安装包。',
+    noteEn: 'Temporary name. The repo has no license file and no installer.',
+    wash: '#F6D2AE',
+    washDark: '#3A2A1C',
+    logo: {
+      src: '/media/clipboard-icon.svg',
+      altZh: 'clipboard 的袋鼠标志，本站预览。名字仍是暂定。',
+      altEn: 'Kangaroo mark for clipboard, a preview on this site. The name is still temporary.',
+      source: 'Drawn for this website preview at Neil’s request. The clipboard repo has no logo.',
+      webSrc: '/media/clipboard-icon-144.webp',
+    },
+    ...issueLinks('Beastry/clipboard'),
+  },
+  {
+    slug: 'pdf-reader',
+    name: 'pdf-reader',
+    aka: '暂定名',
+    mark: 'bookworm',
+    markLabel: '书虫',
+    status: 'developing',
+    summaryZh: 'PDF 管理、阅读、编辑，名字还没定。',
+    summaryEn: 'PDFs: manage, read, edit. The name is temporary.',
+    detailZh:
+      'GitHub 描述是「PDF 管理 / 阅读 / 编辑（暂定名）」。仓库目前只有 README 标题，没有写运行平台。没有 Release，不提供下载。',
+    detailEn:
+      'The GitHub description says PDF management, reading, and editing, and marks the name as temporary. The repo is still a title-only README and does not name a platform. No release, so no download.',
+    href: '/pdf-reader/',
+    github: 'https://github.com/Beastry/pdf-reader',
+    platform: '—',
+    noteZh: '暂定名。仓库没有许可证文件，也没有安装包。',
+    noteEn: 'Temporary name. The repo has no license file and no installer.',
+    wash: '#E7F0D8',
+    washDark: '#1E2A1C',
+    logo: {
+      src: '/media/pdf-reader-icon.svg',
+      altZh: 'pdf-reader 的书虫标志，本站预览。名字仍是暂定。',
+      altEn: 'Bookworm mark for pdf-reader, a preview on this site. The name is still temporary.',
+      source: 'Drawn for this website preview at Neil’s request. The pdf-reader repo has no logo.',
+      webSrc: '/media/pdf-reader-icon-144.webp',
+    },
+    ...issueLinks('Beastry/pdf-reader'),
+  },
+  {
     slug: 'jiyi-mianbao',
     name: '记忆面包',
     aka: 'jiyi-mianbao',
-    mark: 'mouse',
-    markLabel: '小鼠',
+    mark: 'elephant',
+    markLabel: '大象',
     status: 'onhold',
     summaryZh: '一条 B 站链接，做成 Anki 和小红书卡片。',
     summaryEn: 'Bilibili → Anki + cards.',
@@ -475,8 +558,15 @@ export const products: Product[] = [
       '从哔哩哔哩字幕生成带时间戳的 Anki 卡组，并同时整理小红书卡片。也可以从本地字幕文件开始。',
     detailEn:
       'Turn a Bilibili video into a timestamped Anki deck and Xiaohongshu cards. Local subtitle files work too.',
-    href: 'https://github.com/Beastry/jiyi-mianbao',
+    href: '/jiyi-mianbao/',
     github: 'https://github.com/Beastry/jiyi-mianbao',
+    logo: {
+      src: '/media/jiyi-icon.svg',
+      altZh: '记忆面包的大象标志，本站预览',
+      altEn: 'Elephant mark for 记忆面包, a preview on this site',
+      source: 'Drawn for this website preview at Neil’s request. Not from the jiyi-mianbao repo.',
+      webSrc: '/media/jiyi-icon-144.webp',
+    },
     platform: 'Python',
     noteZh: '本站标为搁置。仓库 README 仍有使用说明，没有写“已搁置”，也没有 Release。',
     noteEn:

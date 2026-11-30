@@ -23,6 +23,12 @@ const jobs = [
   { from: 'public/media/octoshot-yijiang.png', to: 'public/media/octoshot-yijiang-440.webp', width: 440 },
   // Product icons are shown at 42–72px.
   { from: 'public/media/mijiabar-swallow-icon.png', to: 'public/media/mijiabar-icon-144.webp', width: 144 },
+  { from: 'public/media/letterbee-icon.png', to: 'public/media/letterbee-icon-144.webp', width: 144 },
+  { from: 'public/media/agentkey-icon.png', to: 'public/media/agentkey-icon-144.webp', width: 144 },
+  { from: 'public/media/splatty-icon.png', to: 'public/media/splatty-icon-144.webp', width: 144 },
+  { from: 'public/media/clipboard-icon.png', to: 'public/media/clipboard-icon-144.webp', width: 144 },
+  { from: 'public/media/pdf-reader-icon.png', to: 'public/media/pdf-reader-icon-144.webp', width: 144 },
+  { from: 'public/media/jiyi-icon.png', to: 'public/media/jiyi-icon-144.webp', width: 144 },
   // Stow screenshot is shown at up to 640px wide.
   { from: 'public/stow/assets/grid-light.webp', to: 'public/media/stow-grid-light-640.webp', width: 640 },
   { from: 'public/stow/assets/grid-light.webp', to: 'public/media/stow-grid-light-1280.webp', width: 1280 },

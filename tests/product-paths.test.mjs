@@ -5,7 +5,20 @@ import { productAliases, productAliasLocation, productAliasStatus } from '../src
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
-const live = ['/stow/', '/mijiabar/', '/mijiabar/zh-CN', '/octoshot/', '/octoshot/zh/', '/octoshot/en/'];
+const live = [
+  '/stow/',
+  '/mijiabar/',
+  '/mijiabar/zh-CN',
+  '/octoshot/',
+  '/octoshot/zh/',
+  '/octoshot/en/',
+  '/letterbee/',
+  '/agentkey/',
+  '/splatty/',
+  '/clipboard/',
+  '/pdf-reader/',
+  '/jiyi-mianbao/',
+];
 
 test('language-prefixed product guesses redirect to the live page for that language', () => {
   assert.equal(productAliasStatus, 301);
@@ -45,6 +58,12 @@ test('product intro pages share a works rail and a details rail', () => {
     ['public/mijiabar/zh-CN.html', '/zh', '/mijiabar/zh-CN'],
     ['public/octoshot/en/index.html', '/en', '/octoshot/en/'],
     ['public/octoshot/zh/index.html', '/zh', '/octoshot/zh/'],
+    ['public/letterbee/index.html', '/zh', '/letterbee/'],
+    ['public/agentkey/index.html', '/zh', '/agentkey/'],
+    ['public/splatty/index.html', '/zh', '/splatty/'],
+    ['public/clipboard/index.html', '/zh', '/clipboard/'],
+    ['public/pdf-reader/index.html', '/zh', '/pdf-reader/'],
+    ['public/jiyi-mianbao/index.html', '/zh', '/jiyi-mianbao/'],
   ];
   for (const [path, home, current] of pages) {
     const html = read(path);

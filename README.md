@@ -15,12 +15,14 @@
 | 公测 | [Stow](https://github.com/Beastry/stow) | [/stow](https://beastry.app/stow/) | native macOS archive tool |
 | 公测 | [MijiaBar](https://github.com/Beastry/MijiaBar) | [/mijiabar](https://beastry.app/mijiabar/) | Mi Home menu bar for macOS |
 | 公测 | [Octoshot](https://github.com/Beastry/Octoshot) | [/octoshot](https://beastry.app/octoshot/) | macOS screenshot with on-device AI |
-| 开发中 | [AgentKey](https://github.com/Beastry/AgentKey) | — | Agent-native secrets for Apple |
-| 开发中 | [Splatty](https://github.com/Beastry/Splatty) | — | Collectibles → 3DGS |
-| 开发中 | [LetterBee](https://github.com/Beastry/LetterBee) | — | Slow-mail Web app · 纸短情长 |
-| 搁置 | [记忆面包](https://github.com/Beastry/jiyi-mianbao) | — | Bilibili → Anki + 小红书卡片 |
+| 开发中 | [AgentKey](https://github.com/Beastry/AgentKey) | [/agentkey](https://beastry.app/agentkey/) | Agent-native secrets for Apple. README：尚未安全审计 |
+| 开发中 | [Splatty](https://github.com/Beastry/Splatty) | [/splatty](https://beastry.app/splatty/) | Collectibles → 3DGS. README：早期脚手架 |
+| 开发中 | [LetterBee](https://github.com/Beastry/LetterBee) | [/letterbee](https://beastry.app/letterbee/) | Slow-mail Web app · 纸短情长 |
+| 开发中 | [clipboard](https://github.com/Beastry/clipboard) | [/clipboard](https://beastry.app/clipboard/) | 暂定名。类 Paste 的 macOS 剪贴板。仓库还只有标题 |
+| 开发中 | [pdf-reader](https://github.com/Beastry/pdf-reader) | [/pdf-reader](https://beastry.app/pdf-reader/) | 暂定名。PDF 管理 / 阅读 / 编辑。仓库还只有标题 |
+| 搁置 | [记忆面包](https://github.com/Beastry/jiyi-mianbao) | [/jiyi-mianbao](https://beastry.app/jiyi-mianbao/) | Bilibili → Anki + 小红书卡片 |
 
-公测产品使用各自官网的标志。母品牌 JPG（书与粉兔、蓝猫、黄熊）只代表 Beastry，不充当产品吉祥物。没有核实到正式标志的项目不另画替代。MijiaBar 是非官方项目，与小米公司无关。AgentKey 尚未经过安全审计。剪贴板 / PDF 等构思只在 ideas 库，不进产品网格。
+公测里，Stow 用仓库里的应用图标，Octoshot 用一酱。MijiaBar 页面上的燕子是本站预览，下载到的应用仍是蓝色小屋。其余作品的动物是本站预览形象，不是仓库里的正式标志。母品牌 JPG（书与粉兔、蓝猫、黄熊）只代表 Beastry。MijiaBar 是非官方项目，与小米公司无关。AgentKey 尚未经过安全审计。clipboard 和 pdf-reader 的名字仍是暂定。
 
 主站导航还有 `/zh/help`、`/zh/community`（英文版在 `/en/…`）。帮助把 Bug 和建议分到对应 GitHub；社区只链到已有的想法模板和路线图，没有账号或论坛。
 

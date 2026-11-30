@@ -479,6 +479,84 @@ body.beastry-with-rail {
   }
 }
 
+.beastry-quip {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: min(920px, calc(100% - 2.4rem));
+  margin: 0.2rem auto 1.4rem;
+  padding: 0.75rem 1rem;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--beastry-bar, CanvasText) 14%, Canvas);
+  color: CanvasText;
+}
+
+.beastry-quip img {
+  width: 72px;
+  height: auto;
+  flex: none;
+}
+
+.beastry-quip p {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+body.beastry-dev {
+  margin: 0;
+  background: Canvas;
+  color: CanvasText;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+  line-height: 1.55;
+}
+
+body.beastry-dev main {
+  padding: 2.2rem 0 3.2rem;
+}
+
+body.beastry-dev .wrap {
+  width: min(920px, calc(100% - 2.4rem));
+  margin-inline: auto;
+}
+
+body.beastry-dev h1 {
+  margin: 0.35rem auto 0;
+  max-width: 14em;
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+body.beastry-dev .lede {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+}
+
+body.beastry-dev .beastry-btn {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  background: var(--beastry-bar, CanvasText);
+  color: Canvas;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+body.beastry-dev .beastry-dev-section {
+  margin-top: 0.6rem;
+}
+
+body.beastry-dev .beastry-dev-section h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.2rem;
+}
+
+body.beastry-dev .beastry-dev-section p {
+  margin: 0 0 0.7rem;
+}
+
 @media (max-width: 640px) {
   .beastry-character > .beastry-mascot-card {
     grid-template-columns: 1fr;

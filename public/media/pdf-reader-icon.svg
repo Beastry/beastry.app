@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect x="48" y="48" width="928" height="928" rx="220" fill="#F4F0E6"/>
+  <circle cx="180" cy="700" r="62" fill="#4E7A42"/>
+  <circle cx="290" cy="640" r="70" fill="#5C8F4E"/>
+  <circle cx="410" cy="590" r="76" fill="#6BAA5C"/>
+  <circle cx="540" cy="560" r="82" fill="#5C8F4E"/>
+  <circle cx="680" cy="520" r="96" fill="#4E7A42"/>
+  <ellipse cx="640" cy="512" rx="26" ry="24" fill="#fff"/>
+  <ellipse cx="724" cy="512" rx="26" ry="24" fill="#fff"/>
+  <circle cx="640" cy="514" r="9" fill="#2A1A1A"/>
+  <circle cx="724" cy="514" r="9" fill="#2A1A1A"/>
+  <circle cx="640" cy="512" r="28" fill="none" stroke="#1E3A18" stroke-width="6"/>
+  <circle cx="724" cy="512" r="28" fill="none" stroke="#1E3A18" stroke-width="6"/>
+  <path d="M668 512h28" stroke="#1E3A18" stroke-width="6"/>
+  <path d="M656 558q32 10 64 0" fill="none" stroke="#1E3A18" stroke-width="7" stroke-linecap="round"/>
+  <g transform="translate(760 220)">
+    <rect x="0" y="0" width="130" height="160" rx="10" fill="#fff" stroke="#5C8F4E" stroke-width="8"/>
+    <path d="M22 36h86M22 68h86M22 100h56" stroke="#5C8F4E" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>
