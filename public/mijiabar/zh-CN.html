@@ -339,9 +339,22 @@ footer a{color:var(--fg)}
 @keyframes rise{from{opacity:0;transform:translateY(20px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="/brand/product-frame.css">
 </head>
-<body>
+<body class="beastry-with-rail" style="--beastry-bar:#0071e3">
 <a class="skip" href="#main">跳到正文</a>
+<aside class="beastry-rail" aria-label="Beastry 的作品">
+  <a class="beastry-home" href="/zh">
+    <img src="/brand/mark-64.webp" alt="" width="28" height="28">
+    <span>Beastry<small>回首页</small></span>
+  </a>
+  <p class="beastry-rail-label">作品</p>
+  <nav aria-label="作品">
+    <a href="/stow/"><img src="/stow/favicon.svg" alt="" width="22" height="22">Stow</a>
+    <a href="/mijiabar/zh-CN" aria-current="page"><img src="/mijiabar/assets/icon.png" alt="" width="22" height="22">MijiaBar</a>
+    <a href="/octoshot/zh/"><img src="/octoshot/brand/logo.svg" alt="" width="22" height="22">Octoshot</a>
+  </nav>
+</aside>
 
 <header class="nav">
   <div class="wrap">
@@ -380,17 +393,36 @@ footer a{color:var(--fg)}
 
 <main id="main">
   <section class="hero" id="top">
-    <div class="wrap">
-      <img class="hero-icon rv" style="--i:0" src="assets/icon.png" alt="" width="112" height="112">
-      <p class="hero-name rv" style="--i:1">MijiaBar</p>
-      <h1 class="rv" style="--i:2">你的米家，<br>就在菜单栏。</h1>
-      <p class="hero-sub rv" style="--i:3">列表顶部有像素风小屋剖面，空调、灯、风扇、摄像机也能轻点控制，不用再去找手机。</p>
-      <div class="cta rv" style="--i:4">
-        <a class="btn" href="https://github.com/Beastry/MijiaBar/releases/latest" data-dl>下载 Mac 版</a>
-        <a class="more" href="https://github.com/Beastry/MijiaBar">在 GitHub 上查看<svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5l5 5.5-5 5.5"/></svg></a>
+    <div class="wrap beastry-intro">
+      <div class="beastry-identity">
+        <img class="hero-icon beastry-icon rv" style="--i:0" src="assets/icon.png" alt="" width="112" height="112">
+        <p class="hero-name beastry-name rv" style="--i:1">MijiaBar</p>
+        <h1 class="rv" style="--i:2">你的米家，<br>就在菜单栏。</h1>
+        <p class="fine beastry-meta rv" style="--i:5">v<span data-ver>0.1.16</span><span class="dot" aria-hidden="true">·</span>macOS 14 或更高<span class="dot" aria-hidden="true">·</span>Apple 芯片和 Intel<span class="dot" aria-hidden="true">·</span><a href="https://github.com/Beastry/MijiaBar/blob/main/LICENSE">GPL-3.0-only</a></p>
       </div>
-      <p class="fine rv" style="--i:5">免费开源<span class="dot" aria-hidden="true">·</span>macOS 14 或更高版本<span class="dot" aria-hidden="true">·</span>支持 Apple 芯片和 Intel</p>
-      <p class="note-mac" data-not-mac hidden>MijiaBar 是一款 Mac 应用，请在 Mac 上打开本页面下载。</p>
+      <div class="beastry-intro-body">
+        <div class="beastry-copy">
+          <p class="hero-sub rv" style="--i:3">列表顶部有像素风小屋剖面，空调、灯、风扇、摄像机也能轻点控制，不用再去找手机。</p>
+          <div class="cta rv" style="--i:4">
+            <a class="btn" href="https://github.com/Beastry/MijiaBar/releases/latest" data-dl>下载 Mac 版</a>
+            <a class="more" href="https://github.com/Beastry/MijiaBar">在 GitHub 上查看<svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5l5 5.5-5 5.5"/></svg></a>
+          </div>
+          <p class="note-mac" data-not-mac hidden>MijiaBar 是一款 Mac 应用，请在 Mac 上打开本页面下载。</p>
+        </div>
+        <aside class="beastry-details" aria-labelledby="mijiabar-details-title">
+          <h2 id="mijiabar-details-title">详情</h2>
+          <dl>
+            <div><dt>版本</dt><dd>v<span data-ver>0.1.16</span></dd></div>
+            <div><dt>最低系统</dt><dd>macOS 14 或更高</dd></div>
+            <div><dt>芯片</dt><dd>Apple 芯片和 Intel</dd></div>
+            <div><dt>许可证</dt><dd><a href="https://github.com/Beastry/MijiaBar/blob/main/LICENSE">GPL-3.0-only</a></dd></div>
+          </dl>
+          <div class="beastry-details-links">
+            <a data-dl href="https://github.com/Beastry/MijiaBar/releases/download/v0.1.16/MijiaBar-0.1.16.dmg">下载 MijiaBar-0.1.16.dmg</a>
+            <a href="https://github.com/Beastry/MijiaBar">GitHub</a>
+          </div>
+        </aside>
+      </div>
     </div>
     <div class="wrap">
       <figure class="desk rv" style="--i:6">

@@ -339,9 +339,22 @@ footer a{color:var(--fg)}
 @keyframes rise{from{opacity:0;transform:translateY(20px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="/brand/product-frame.css">
 </head>
-<body>
+<body class="beastry-with-rail" style="--beastry-bar:#0071e3">
 <a class="skip" href="#main">Skip to content</a>
+<aside class="beastry-rail" aria-label="Beastry works">
+  <a class="beastry-home" href="/en">
+    <img src="/brand/mark-64.webp" alt="" width="28" height="28">
+    <span>Beastry<small>Home</small></span>
+  </a>
+  <p class="beastry-rail-label">Works</p>
+  <nav aria-label="Works">
+    <a href="/stow/"><img src="/stow/favicon.svg" alt="" width="22" height="22">Stow</a>
+    <a href="/mijiabar/" aria-current="page"><img src="/mijiabar/assets/icon.png" alt="" width="22" height="22">MijiaBar</a>
+    <a href="/octoshot/en/"><img src="/octoshot/brand/logo.svg" alt="" width="22" height="22">Octoshot</a>
+  </nav>
+</aside>
 
 <header class="nav">
   <div class="wrap">
@@ -380,17 +393,36 @@ footer a{color:var(--fg)}
 
 <main id="main">
   <section class="hero" id="top">
-    <div class="wrap">
-      <img class="hero-icon rv" style="--i:0" src="assets/icon.png" alt="" width="112" height="112">
-      <p class="hero-name rv" style="--i:1">MijiaBar</p>
-      <h1 class="rv" style="--i:2">Your Mi Home.<br>Right in the menu bar.</h1>
-      <p class="hero-sub rv" style="--i:3">A pixel-art home at the top of the list, plus air conditioners, lights, fans and cameras — one click away, without reaching for your phone.</p>
-      <div class="cta rv" style="--i:4">
-        <a class="btn" href="https://github.com/Beastry/MijiaBar/releases/latest" data-dl>Download for Mac</a>
-        <a class="more" href="https://github.com/Beastry/MijiaBar">View on GitHub<svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5l5 5.5-5 5.5"/></svg></a>
+    <div class="wrap beastry-intro">
+      <div class="beastry-identity">
+        <img class="hero-icon beastry-icon rv" style="--i:0" src="assets/icon.png" alt="" width="112" height="112">
+        <p class="hero-name beastry-name rv" style="--i:1">MijiaBar</p>
+        <h1 class="rv" style="--i:2">Your Mi Home.<br>Right in the menu bar.</h1>
+        <p class="fine beastry-meta rv" style="--i:5">v<span data-ver>0.1.16</span><span class="dot" aria-hidden="true">·</span>macOS 14 or later<span class="dot" aria-hidden="true">·</span>Apple silicon and Intel<span class="dot" aria-hidden="true">·</span><a href="https://github.com/Beastry/MijiaBar/blob/main/LICENSE">GPL-3.0-only</a></p>
       </div>
-      <p class="fine rv" style="--i:5">Free and open source<span class="dot" aria-hidden="true">·</span>macOS 14 or later<span class="dot" aria-hidden="true">·</span>Apple silicon and Intel</p>
-      <p class="note-mac" data-not-mac hidden>MijiaBar is a Mac app. Open this page on your Mac to download it.</p>
+      <div class="beastry-intro-body">
+        <div class="beastry-copy">
+          <p class="hero-sub rv" style="--i:3">A pixel-art home at the top of the list, plus air conditioners, lights, fans and cameras — one click away, without reaching for your phone.</p>
+          <div class="cta rv" style="--i:4">
+            <a class="btn" href="https://github.com/Beastry/MijiaBar/releases/latest" data-dl>Download for Mac</a>
+            <a class="more" href="https://github.com/Beastry/MijiaBar">View on GitHub<svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5l5 5.5-5 5.5"/></svg></a>
+          </div>
+          <p class="note-mac" data-not-mac hidden>MijiaBar is a Mac app. Open this page on your Mac to download it.</p>
+        </div>
+        <aside class="beastry-details" aria-labelledby="mijiabar-details-title">
+          <h2 id="mijiabar-details-title">Details</h2>
+          <dl>
+            <div><dt>Version</dt><dd>v<span data-ver>0.1.16</span></dd></div>
+            <div><dt>Minimum macOS</dt><dd>macOS 14 or later</dd></div>
+            <div><dt>Compatibility</dt><dd>Apple silicon and Intel</dd></div>
+            <div><dt>License</dt><dd><a href="https://github.com/Beastry/MijiaBar/blob/main/LICENSE">GPL-3.0-only</a></dd></div>
+          </dl>
+          <div class="beastry-details-links">
+            <a data-dl href="https://github.com/Beastry/MijiaBar/releases/download/v0.1.16/MijiaBar-0.1.16.dmg">Download MijiaBar-0.1.16.dmg</a>
+            <a href="https://github.com/Beastry/MijiaBar">GitHub</a>
+          </div>
+        </aside>
+      </div>
     </div>
     <div class="wrap">
       <figure class="desk rv" style="--i:6">

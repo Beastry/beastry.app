@@ -34,7 +34,7 @@ test('homepage is the approved welcome and a manual product stage', () => {
     '/stow/assets/grid-light.webp',
     '/media/mijiabar-list-light.webp',
     '/octoshot/screenshots/zh/hero-web.webp',
-    'Stow-0.1.11.dmg',
+    'Stow-0.1.13.dmg',
     'MijiaBar-0.1.16.dmg',
     'Octoshot-v0.3.3-macOS.dmg',
   ]) {
@@ -45,6 +45,12 @@ test('homepage is the approved welcome and a manual product stage', () => {
   assert.match(stage, /data-pinned=/);
   assert.match(stage, /data-release/);
   assert.match(stage, /data-release-version/);
+  assert.match(stage, /stage-facts/);
+  assert.match(stage, /file\.osZh/);
+  assert.match(stage, /file\.chipZh/);
+  assert.match(css, /stage-slide:not\(\.is-active\) \.stage-download/);
+  assert.match(data, /macOS 26 或更高/);
+  assert.match(data, /正式版仅 Apple 芯片/);
   assert.doesNotMatch(stage, /stage-hint|左右滑动|不锁定页面滚动/);
   assert.match(stage, /fetchpriority/);
   assert.match(read('docs/asset-sources.md'), /this website only/);
@@ -96,8 +102,9 @@ test('old routes stay available when the nav labels change', () => {
     assert.equal(typeof read(path), 'string');
   }
   const projects = read('src/pages/[lang]/projects.astro');
-  assert.match(projects, /products\.map/);
-  assert.match(projects, /statusMeta/);
+  assert.match(projects, /ProjectRow/);
+  assert.match(projects, /works-later/);
+  assert.match(read('src/components/ProjectRow.astro'), /statusMeta/);
   assert.match(projects, /DownloadList/);
   assert.match(read('src/pages/[lang]/community.astro'), /loadCommunity|idea-board/);
   assert.doesNotMatch(read('src/components/Header.astro'), /localize\(lang, '\/agents'\)|href="\/agents"/);

@@ -18,10 +18,10 @@ const listed = products.filter((product) => product.download);
       </h3>
       <p class="status-lede">
         <span lang="zh-Hans">
-          安装包都放在 GitHub Release 上。出了新版，下面的链接会自动换成最新一版。
+          安装包都放在 GitHub Release 上。出了新版，版本、日期、文件名、更新说明和下载链接会一起换成最新一版。读不到 GitHub 时，就保持这一页写好的版本。
         </span>
         <span lang="en">
-          Installers live on GitHub Releases. When a new version ships, the links below switch to it automatically.
+          Installers live on GitHub Releases. A newer release updates the version, date, filename, notes, and download link together. If GitHub cannot be read, the version written on this page stays.
         </span>
       </p>
       <ul class="download-grid">
@@ -47,7 +47,13 @@ const listed = products.filter((product) => product.download);
                 >
                   {file.published}
                 </time>
-                <span class="muted"> · {file.assetName}</span>
+                <span class="muted">
+                  {' '}
+                  ·{' '}
+                  <span data-release data-release-asset data-repo={file.repo} data-pattern={file.pattern}>
+                    {file.assetName}
+                  </span>
+                </span>
               </p>
               <p>
                 <span lang="zh-Hans">{file.requirementsZh}</span>
@@ -65,17 +71,73 @@ const listed = products.filter((product) => product.download);
                   data-pattern={file.pattern}
                   href={file.href}
                 >
-                  <span lang="zh-Hans">下载 {file.assetName}</span>
-                  <span lang="en">Download {file.assetName}</span>
+                  <span lang="zh-Hans">
+                    下载{' '}
+                    <span data-release data-release-asset data-repo={file.repo} data-pattern={file.pattern}>
+                      {file.assetName}
+                    </span>
+                  </span>
+                  <span lang="en">
+                    Download{' '}
+                    <span data-release data-release-asset data-repo={file.repo} data-pattern={file.pattern}>
+                      {file.assetName}
+                    </span>
+                  </span>
                 </a>
-                <a href={file.releaseUrl} rel="noreferrer">
+                <a
+                  data-release
+                  data-release-notes
+                  data-repo={file.repo}
+                  data-pattern={file.pattern}
+                  href={file.releaseUrl}
+                  rel="noreferrer"
+                >
                   <span lang="zh-Hans">这一版的更新说明</span>
                   <span lang="en">This release’s notes</span>
                 </a>
               </p>
               <p class="footnote">
-                <span lang="zh-Hans">{file.sourceNoteZh}</span>
-                <span lang="en">{file.sourceNoteEn}</span>
+                <span lang="zh-Hans">
+                  版本与日期来自 GitHub Release{' '}
+                  <span data-release data-release-version data-repo={file.repo} data-pattern={file.pattern}>
+                    {file.version}
+                  </span>
+                  （<time
+                    data-release
+                    data-release-date
+                    data-repo={file.repo}
+                    data-pattern={file.pattern}
+                    datetime={file.published}
+                  >
+                    {file.published}
+                  </time>{' '}
+                  发布），文件名{' '}
+                  <span data-release data-release-asset data-repo={file.repo} data-pattern={file.pattern}>
+                    {file.assetName}
+                  </span>
+                  。{file.sourceRestZh}
+                </span>
+                <span lang="en">
+                  Version and date are GitHub release{' '}
+                  <span data-release data-release-version data-repo={file.repo} data-pattern={file.pattern}>
+                    {file.version}
+                  </span>{' '}
+                  (published{' '}
+                  <time
+                    data-release
+                    data-release-date
+                    data-repo={file.repo}
+                    data-pattern={file.pattern}
+                    datetime={file.published}
+                  >
+                    {file.published}
+                  </time>
+                  ), file{' '}
+                  <span data-release data-release-asset data-repo={file.repo} data-pattern={file.pattern}>
+                    {file.assetName}
+                  </span>
+                  . {file.sourceRestEn}
+                </span>
               </p>
             </li>
           );

@@ -1,0 +1,261 @@
+/* Shared intro frame for the product sites.
+   The rail and details use the page's own color-scheme. They do not restyle the product. */
+
+body.beastry-with-rail {
+  padding-left: 208px;
+}
+
+.beastry-rail {
+  position: fixed;
+  z-index: 60;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 208px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.85rem 0.7rem 1rem;
+  overflow: auto;
+  background: color-mix(in srgb, Canvas 92%, CanvasText 8%);
+  color: CanvasText;
+  border-right: 1px solid color-mix(in srgb, CanvasText 12%, transparent);
+}
+
+.beastry-rail a {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 40px;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.7rem;
+  color: inherit;
+  font: 600 0.95rem/1.2 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+  text-decoration: none;
+}
+
+.beastry-rail a img {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  border-radius: 6px;
+  object-fit: cover;
+  background: color-mix(in srgb, Canvas 80%, CanvasText);
+}
+
+.beastry-home {
+  margin-bottom: 0.35rem;
+}
+
+.beastry-home small {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+.beastry-rail-label {
+  margin: 0.35rem 0.55rem 0.1rem;
+  font: 600 0.72rem/1.2 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.62;
+}
+
+.beastry-rail nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.beastry-rail a[aria-current='page'] {
+  background: color-mix(in srgb, var(--beastry-bar, #c2412d) 16%, transparent);
+  box-shadow: inset 3px 0 0 var(--beastry-bar, #c2412d);
+}
+
+.beastry-intro {
+  margin-inline: auto;
+  max-width: 980px;
+}
+
+.beastry-identity {
+  text-align: center;
+}
+
+.beastry-identity picture,
+.beastry-identity .brand-mark,
+.beastry-identity h1 {
+  margin-inline: auto;
+}
+
+.beastry-identity picture,
+.beastry-identity .brand-mark {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+}
+
+.beastry-identity .beastry-icon,
+.beastry-identity .hero-icon {
+  display: block;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 0.35rem;
+  border-radius: 26px;
+  object-fit: cover;
+}
+
+.beastry-name {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 650;
+}
+
+.beastry-meta {
+  margin: 0.7rem auto 0;
+  max-width: 36rem;
+  color: color-mix(in srgb, CanvasText 68%, Canvas);
+  font-size: 0.92rem;
+}
+
+.beastry-character {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.6rem;
+}
+
+.beastry-character > * {
+  width: min(100%, 340px);
+}
+
+.beastry-intro-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(220px, 300px);
+  gap: 1.4rem 2rem;
+  align-items: start;
+  margin-top: 1.6rem;
+  text-align: start;
+}
+
+.beastry-details {
+  margin: 0;
+  padding: 1rem 1.05rem 1.1rem;
+  border: 1px solid color-mix(in srgb, CanvasText 14%, transparent);
+  border-radius: 18px;
+  background: color-mix(in srgb, Canvas 94%, CanvasText 6%);
+  color: CanvasText;
+}
+
+.beastry-details h2 {
+  margin: 0 0 0.7rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.beastry-details dl {
+  margin: 0;
+}
+
+.beastry-details dl > div + div {
+  margin-top: 0.75rem;
+}
+
+.beastry-details dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  opacity: 0.62;
+}
+
+.beastry-details dd {
+  margin: 0.12rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.beastry-details a {
+  color: inherit;
+}
+
+.beastry-details-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin-top: 0.95rem;
+}
+
+.beastry-details-links a {
+  font-weight: 650;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.beastry-details-links a:hover {
+  text-decoration: underline;
+}
+
+.stow-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin-right: 0.35rem;
+}
+
+.stow-lang a {
+  min-height: 32px;
+  padding: 0.2rem 0.45rem;
+  border-radius: 999px;
+  color: inherit;
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+.stow-lang a[aria-current='page'] {
+  background: color-mix(in srgb, var(--accent, #d97b2b) 18%, transparent);
+}
+
+@media (max-width: 900px) {
+  body.beastry-with-rail {
+    padding-left: 0;
+  }
+
+  .beastry-rail {
+    position: relative;
+    top: auto;
+    width: auto;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.15rem 0.35rem;
+    overflow: visible;
+    border-right: 0;
+    border-bottom: 1px solid color-mix(in srgb, CanvasText 12%, transparent);
+  }
+
+  .beastry-rail nav {
+    display: flex;
+    flex: 1 1 10rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .beastry-rail a {
+    min-height: 36px;
+    padding-inline: 0.4rem;
+  }
+
+  .beastry-rail-label,
+  .beastry-home small {
+    display: none;
+  }
+
+  .beastry-intro-body {
+    grid-template-columns: 1fr;
+  }
+}

@@ -34,13 +34,13 @@ The button starts at this file. If `https://api.github.com/repos/<repo>/releases
 
 | Product | Pinned file | Published |
 | --- | --- | --- |
-| Stow | [Stow-0.1.11.dmg](https://github.com/Beastry/stow/releases/download/v0.1.11/Stow-0.1.11.dmg) | 2026-11-22 |
+| Stow | [Stow-0.1.13.dmg](https://github.com/Beastry/stow/releases/download/v0.1.13/Stow-0.1.13.dmg) | 2026-11-29 |
 | MijiaBar | [MijiaBar-0.1.16.dmg](https://github.com/Beastry/MijiaBar/releases/download/v0.1.16/MijiaBar-0.1.16.dmg) | 2026-11-11 |
 | Octoshot | [Octoshot-v0.3.3-macOS.dmg](https://github.com/Beastry/Octoshot/releases/download/v0.3.3/Octoshot-v0.3.3-macOS.dmg) | 2026-11-14 |
 
-Stow’s own page still pins `Stow-0.1.10.dmg` and refreshes with the script from pull request 5. That page was not retargeted.
+Stow’s own page pins `Stow-0.1.13.dmg` and still refreshes from `releases/latest` with the script from pull request 5. MijiaBar v0.1.16 and Octoshot v0.3.3 were still the latest non-draft releases on 2026-11-30.
 
-Requirements and install lines are copied from the Stow README, the MijiaBar README, the Octoshot getting-started page, and the Octoshot README. The Homebrew line is the Stow README command; the cask at [Beastry/homebrew-tap `Casks/stow.rb`](https://github.com/Beastry/homebrew-tap/blob/main/Casks/stow.rb) was version 0.1.11 and `depends_on macos: :tahoe` on the same day.
+Requirements and install lines are copied from the Stow README, the MijiaBar README, the Octoshot getting-started page, and the Octoshot README. The Homebrew line is the Stow README command; the cask at [Beastry/homebrew-tap `Casks/stow.rb`](https://github.com/Beastry/homebrew-tap/blob/main/Casks/stow.rb) was version 0.1.13 and `depends_on macos: :tahoe` on 2026-11-30.
 
 ## Pull request 3
 
