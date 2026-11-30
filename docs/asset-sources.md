@@ -18,12 +18,13 @@ Same files as [Beastry/brand](https://github.com/Beastry/brand).
 
 | Product | File on this site | Source |
 | --- | --- | --- |
-| Stow | `public/stow/favicon.svg` | [Beastry/stow `website/favicon.svg`](https://github.com/Beastry/stow/blob/main/website/favicon.svg). The product page says this is the same drawing as `Design/AppIcon.svg`. The README’s alt text still says “squirrel”; the file itself is the lidded-box icon. |
+| Stow | `public/stow/favicon.svg` | [Beastry/stow `website/favicon.svg`](https://github.com/Beastry/stow/blob/main/website/favicon.svg), the same drawing as `Design/AppIcon.svg`. Refreshed 2026-11-30. The file is the squirrel app icon. The older lidded box is no longer `website/favicon.svg`. |
 | Stow | `public/stow/assets/grid-light.webp` | [Beastry/stow `website/assets/grid-light.webp`](https://github.com/Beastry/stow/blob/main/website/assets/grid-light.webp) |
 | MijiaBar | `public/mijiabar/assets/icon.png` | Icon already shown by the vendored product page. The app repo also has `Resources/AppIcon.icns`. |
 | MijiaBar | `public/media/mijiabar-list-light.webp` | [files.neardws.com/mijiabar/readme/list-light.webp](https://files.neardws.com/mijiabar/readme/list-light.webp), the light-mode list image linked from the MijiaBar README |
 | Octoshot | `public/octoshot/brand/logo.svg` | [Beastry/Octoshot `website/public/brand/logo.svg`](https://github.com/Beastry/Octoshot/blob/main/website/public/brand/logo.svg). The README describes this red octopus as 一酱. |
-| Octoshot | `public/octoshot/screenshots/zh/hero-web.webp` | [Beastry/Octoshot `website/public/screenshots/zh/hero-web.webp`](https://github.com/Beastry/Octoshot/blob/main/website/public/screenshots/zh/hero-web.webp). `public/octoshot/screenshots/README.md` says these scenes are generated to mirror the UI, not hand-captured screenshots. |
+| Octoshot | `public/octoshot/screenshots/zh/hero-web.webp` | [Beastry/Octoshot `website/public/screenshots/zh/hero-web.webp`](https://github.com/Beastry/Octoshot/blob/main/website/public/screenshots/zh/hero-web.webp). The Chinese homepage uses this file. `public/octoshot/screenshots/README.md` says these scenes are generated to mirror the UI, not hand-captured screenshots. |
+| Octoshot | `public/octoshot/screenshots/en/hero-web.webp` | [Beastry/Octoshot `website/public/screenshots/en/hero-web.webp`](https://github.com/Beastry/Octoshot/blob/main/website/public/screenshots/en/hero-web.webp). The English homepage uses this file. It was already on the site; the English works stage had been pointing at the Chinese file. |
 | Octoshot license label | Landing eyebrows, open-source cards, and the free-of-charge FAQ | Current wording from [Beastry/Octoshot `website/src/i18n/ui.ts`](https://github.com/Beastry/Octoshot/blob/main/website/src/i18n/ui.ts) on 2026-11-23. [Pull request #129](https://github.com/Beastry/Octoshot/pull/129) merged 2026-11-14. The label links to [`LICENSE`](https://github.com/Beastry/Octoshot/blob/main/LICENSE), which is GNU GPL version 3. The earlier MIT notice stays in `LICENSES/MIT-upstream-snapshots.txt`. |
 
 AgentKey, Splatty, LetterBee, and 记忆面包 had no product site and no logo file in the places checked (repo root, docs, Support, Apps, public). No substitute was drawn. LetterBee’s `public/` only has framework SVGs (`next.svg`, `vercel.svg`, and similar); those are not a product mark.
@@ -56,11 +57,23 @@ Added 2026-11-24 for the approved homepage. These pictures sit beside the three 
 
 | File | Scope |
 | --- | --- |
-| `public/media/stow-squirrel.png` | Squirrel drawing on the Stow card. Stow’s app icon is still the lidded box, `public/stow/favicon.svg`. |
+| `public/media/stow-squirrel.png` | Squirrel drawing on the Stow card. This PNG is only on this website. The app icon is the separate official file `public/stow/favicon.svg`. |
 | `public/media/mijiabar-swallow.png` | Swallow drawing on the MijiaBar card. MijiaBar’s app icon is still `public/mijiabar/assets/icon.png`. |
 | `public/media/octoshot-yijiang.png` | 一酱, Octoshot’s existing octopus, placed on the Octoshot card. The app mark is still `public/octoshot/brand/logo.svg`. |
 
 The book, pink rabbit, blue cat, and yellow bear stay the mother brand in `public/brand/mark.jpg`. They are not these three drawings.
+
+## Refresh on 2026-11-30
+
+Checked against the default branches of Beastry/stow (`website/`, commit `1bccd7e`), Beastry/MijiaBar (`site/` and `docs/`), and Beastry/Octoshot (`website/`).
+
+Stow’s vendored page and pictures were behind. `public/stow/` now follows `website/`: the squirrel app icon, the current screenshots and walkthrough frames, `assets/beastry-mark.jpg` in the official footer, and release notes through v0.1.13. The page copy is the current English site, including “Around your Mac”, the Homebrew line, and “Signed and notarized”. `{{REPO_URL}}` is `https://github.com/Beastry/stow`. Links that the product build would render as local docs point at the matching GitHub files, because this site does not publish those rendered docs. The works rail, the details block, the language link to the Chinese brand home, and the phone menu stay. There is still no Chinese Stow marketing page.
+
+MijiaBar’s icon files match `docs/assets/icon.png` and `icon.webp`. The marketing sentences and the `files.neardws.com` image URLs match `docs/index.html` and `docs/zh-CN.html`. The homepage list image matches `files.neardws.com/mijiabar/readme/list-light.webp`. Newer device-form art in the app repo is not on the marketing site, so it was not added here. `public/media/mijiabar-swallow.png` stays; the product repo has no newer swallow file.
+
+Octoshot’s `website/public` brand files and screenshots already matched `public/octoshot/`, and the English and Chinese landing pages already contain the current `website/src/i18n/ui.ts` sentences, including GPL-3.0-only and v0.3.3. The English works stage now uses `/octoshot/screenshots/en/hero-web.webp`. The Chinese works stage still uses the Chinese file. `public/media/octoshot-yijiang.png` stays; the product site’s mascot art is the existing logo, not a newer drawing. `website/public/appcast.xml` is still the 0.3.2 feed and still points at neardws.com. The copy on this site already points that feed at Beastry, and it was left as-is.
+
+Pinned downloads were still the latest non-draft releases that day: Stow 0.1.13, MijiaBar 0.1.16, Octoshot 0.3.3.
 
 ## Agent index
 

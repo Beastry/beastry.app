@@ -34,6 +34,7 @@ test('homepage is the approved welcome and a manual product stage', () => {
     '/stow/assets/grid-light.webp',
     '/media/mijiabar-list-light.webp',
     '/octoshot/screenshots/zh/hero-web.webp',
+    '/octoshot/screenshots/en/hero-web.webp',
     'Stow-0.1.13.dmg',
     'MijiaBar-0.1.16.dmg',
     'Octoshot-v0.3.3-macOS.dmg',
@@ -41,6 +42,8 @@ test('homepage is the approved welcome and a manual product stage', () => {
     assert.match(data, new RegExp(file.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   }
   assert.match(stage, /product\.shot/);
+  assert.match(stage, /shot\.srcEn/);
+  assert.match(stage, /lang === 'en' && shot\.srcEn \? shot\.srcEn : shot\.src/);
   assert.match(stage, /file\.href/);
   assert.match(stage, /data-pinned=/);
   assert.match(stage, /data-release/);

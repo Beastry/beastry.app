@@ -34,6 +34,8 @@ export interface ProductLogo {
 
 export interface ProductShot {
   src: string;
+  /** English-page file, when the product site ships a separate screenshot. */
+  srcEn?: string;
   width: number;
   height: number;
   altZh: string;
@@ -318,11 +320,13 @@ export const products: Product[] = [
     },
     shot: {
       src: '/octoshot/screenshots/zh/hero-web.webp',
+      srcEn: '/octoshot/screenshots/en/hero-web.webp',
       width: 1440,
       height: 900,
       altZh: 'Octoshot 官网的捕获界面画面',
       altEn: 'Capture scene from the Octoshot site',
-      source: 'https://github.com/Beastry/Octoshot/blob/main/website/public/screenshots/zh/hero-web.webp',
+      source:
+        'https://github.com/Beastry/Octoshot/blob/main/website/public/screenshots/zh/hero-web.webp and website/public/screenshots/en/hero-web.webp',
       noteZh: '官网写明这些画面是按界面生成的，不是手截的屏幕照片。',
       noteEn: 'The product site says these scenes are generated from the UI, not hand-captured screenshots.',
     },

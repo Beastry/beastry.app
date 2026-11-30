@@ -15,8 +15,14 @@ test('Stow page keeps the direct DMG and the latest-release refresh', () => {
   assert.doesNotMatch(html, /docs\/roadmap\.html/);
   assert.doesNotMatch(html, /docs\/readme\.html/);
   assert.match(html, /class="nav-fold"/);
-  assert.match(html, /@media \(max-width: 720px\) \{\s*\/\* The desktop bleed/);
-  assert.match(html, /\.hero-shot \{\s*width: calc\(100% - 32px\);/);
+  assert.match(html, /id="around"/);
+  assert.match(html, /brew install --cask beastry\/tap\/stow/);
+  assert.match(html, /class="stage stage-shot stage-hero"/);
+  assert.match(html, /Signed and notarized/);
+  assert.doesNotMatch(html, /\{\{REPO_URL\}\}/);
+  assert.doesNotMatch(html, /docs\/developing\.html/);
+  assert.match(read('public/stow/favicon.svg'), /#F2A057/);
+  assert.doesNotMatch(read('public/stow/favicon.svg'), /logo-lid/);
 });
 
 test('MijiaBar pages keep the merged org repo, GPL label, and phone menu', () => {
