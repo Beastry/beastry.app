@@ -250,6 +250,68 @@ body.beastry-with-rail {
   width: min(100%, 340px);
 }
 
+.beastry-character > .beastry-mascot-card {
+  width: min(100%, 560px);
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 0.85rem 1.15rem;
+  align-items: center;
+  margin: 0;
+  padding: 1rem 1.05rem 1.1rem;
+  border: 1px solid color-mix(in srgb, CanvasText 14%, transparent);
+  border-radius: 18px;
+  background: color-mix(in srgb, Canvas 94%, CanvasText 6%);
+  color: CanvasText;
+  text-align: start;
+}
+
+.beastry-mascot-card img {
+  width: 148px;
+  height: auto;
+}
+
+.beastry-mascot-card p,
+.beastry-mascot-card h2 {
+  margin: 0;
+}
+
+.beastry-mascot-card .beastry-mascot-kicker {
+  font-size: 0.75rem;
+  font-weight: 600;
+  opacity: 0.62;
+}
+
+.beastry-mascot-card h2 {
+  margin-top: 0.15rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.beastry-mascot-card .beastry-mascot-name {
+  margin-top: 0.15rem;
+  font-size: 0.95rem;
+}
+
+.beastry-mascot-card dl {
+  margin: 0.75rem 0 0;
+}
+
+.beastry-mascot-card dl > div + div {
+  margin-top: 0.65rem;
+}
+
+.beastry-mascot-card dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  opacity: 0.62;
+}
+
+.beastry-mascot-card dd {
+  margin: 0.12rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
 .beastry-intro-body {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(220px, 300px);
@@ -414,6 +476,14 @@ body.beastry-with-rail {
 @media (max-width: 900px) {
   .beastry-intro-body {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .beastry-character > .beastry-mascot-card {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
   }
 }
 

@@ -248,10 +248,10 @@ export const products: Product[] = [
     wash: '#FFD6C7',
     washDark: '#3A261C',
     logo: {
-      src: '/mijiabar/assets/icon.png',
-      altZh: 'MijiaBar 应用图标',
-      altEn: 'MijiaBar app icon',
-      source: 'https://github.com/Beastry/beastry.app/blob/main/public/mijiabar/assets/icon.png',
+      src: '/media/mijiabar-swallow-icon.svg',
+      altZh: '预览用的 MijiaBar 燕子标志。下载到的应用仍是蓝色小屋图标。',
+      altEn: 'Preview swallow mark for MijiaBar. The shipping app icon is still the blue house.',
+      source: 'Drawn for this website preview. The shipping mark remains public/mijiabar/assets/icon.png.',
       webSrc: '/media/mijiabar-icon-144.webp',
     },
     shot: {
