@@ -1,29 +1,30 @@
 ---
+import { mijiabarSwallow, stowSquirrel } from '../data/mascot-urls';
 import { productHref, products, type Product } from '../data/site';
 import { langOf, localize, pick } from '../i18n';
 
 const lang = langOf(Astro.params);
 const featured = products.filter((product) => product.status === 'beta' && product.download);
 
-/** Drawn mascots. Originals in /media/*.png; pages use the copies from scripts/optimize-images.mjs. */
+/** Drawn mascots. Pages request the content-addressed copies from scripts/optimize-images.mjs. */
 const art: Record<string, { original: string; src: string; srcset: string; width: number; height: number; altZh: string; altEn: string }> = {
   stow: {
-    original: '/media/stow-squirrel.png',
-    src: '/media/stow-squirrel-220.webp',
-    srcset: '/media/stow-squirrel-220.webp 1x, /media/stow-squirrel-440.webp 2x',
+    original: stowSquirrel.png,
+    src: stowSquirrel.webp220,
+    srcset: `${stowSquirrel.webp220} 1x, ${stowSquirrel.webp440} 2x`,
     width: 220,
     height: 220,
-    altZh: '扁平几何松鼠，本站 Stow 的吉祥物',
-    altEn: 'Flat geometric squirrel, Stow’s mascot on this site',
+    altZh: '松鼠俯向打开的盒子，本站 Stow 的插画',
+    altEn: 'Squirrel leaning over an open box, Stow’s illustration on this site',
   },
   mijiabar: {
-    original: '/media/mijiabar-swallow.png',
-    src: '/media/mijiabar-swallow-190.webp',
-    srcset: '/media/mijiabar-swallow-190.webp 1x, /media/mijiabar-swallow-380.webp 2x',
+    original: mijiabarSwallow.png,
+    src: mijiabarSwallow.webp190,
+    srcset: `${mijiabarSwallow.webp190} 1x, ${mijiabarSwallow.webp380} 2x`,
     width: 190,
     height: 190,
-    altZh: '扁平几何家燕，本站 MijiaBar 的吉祥物',
-    altEn: 'Flat geometric barn swallow, MijiaBar’s mascot on this site',
+    altZh: '飞行的家燕，深蓝的背、锈红的喉、浅色的腹，本站 MijiaBar 的插画',
+    altEn: 'Barn swallow in flight, with a dark blue back, rust-red throat, and pale belly. MijiaBar’s illustration on this site',
   },
   octoshot: {
     original: '/media/octoshot-yijiang.png',

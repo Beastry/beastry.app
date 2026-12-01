@@ -57,8 +57,8 @@ Added 2026-11-24 for the approved homepage. These pictures sit beside the three 
 
 | File | Scope |
 | --- | --- |
-| `public/media/stow-squirrel.png` | Preview drawing of Stow’s squirrel, in the flat geometric style of 一酱. Raster copies are `stow-squirrel.png` and the WebP files below. Only on this website. The app icon stays `public/stow/favicon.svg`. |
-| `public/media/mijiabar-swallow.png` | Preview drawing of MijiaBar’s barn swallow, same style. Raster copies are `mijiabar-swallow.png` and the WebP files below. It is an illustration beside the copy, not the app icon. |
+| `public/media/stow-squirrel.png` | Approved squirrel illustration: the squirrel leans over an open box. Pages request the content-addressed copy `/media/h/stow-squirrel-5020f357.png` and the 220px WebP under `/media/h/`. The stable names 301 there. Only on this website. The app icon stays `public/stow/favicon.svg`. |
+| `public/media/mijiabar-swallow.png` | Approved barn-swallow illustration: in flight, dark blue back, rust-red throat, pale belly. Pages request `/media/h/mijiabar-swallow-e2a2c5ca.png` and the 190px WebP under `/media/h/`. It is an illustration beside the copy, not the app icon. |
 | `public/media/octoshot-yijiang.png` | 一酱, Octoshot’s existing octopus, placed on the Octoshot card. The app mark is still `public/octoshot/brand/logo.svg`. The character design was not redrawn. |
 
 The book, pink rabbit, blue cat, and yellow bear stay the mother brand in `public/brand/mark.jpg`. They are not these three drawings.
@@ -77,7 +77,7 @@ Pinned downloads were still the latest non-draft releases that day: Stow 0.1.13,
 
 ## Mascot preview, 2026-11-30
 
-The homepage squirrel and swallow were painterly animal drawings. 一酱, on the Octoshot card and in `public/octoshot/brand/logo.svg`, is a flat geometric character. For this preview only, the other product animals were drawn in that family: simple shapes, a limited palette, and even strokes. Each one is in an action pose that matches its personality. They do not copy 一酱’s heavy lids. 一酱’s drawing and copy were not changed. The mother-brand rabbit, cat, and bear were not used.
+The homepage squirrel and swallow were painterly animal drawings, then a flat geometric pass. The files in the table below are the approved illustrations that replaced that pass: a squirrel leaning over an open box, and a barn swallow in flight. 一酱, on the Octoshot card and in `public/octoshot/brand/logo.svg`, was not redrawn. 一酱’s drawing and copy were not changed. The mother-brand rabbit, cat, and bear were not used.
 
 An app icon and a mascot are separate files. The icon is a tool symbol, readable at the size of the works rail. The mascot is the animal illustration beside the intro copy. Three app icons were left as they already were: Stow’s `public/stow/favicon.svg`, MijiaBar’s blue house `public/mijiabar/assets/icon.png`, and Octoshot’s 一酱 mark `public/octoshot/brand/logo.svg`.
 
@@ -89,7 +89,7 @@ These files were drawn for beastry.app. They were not copied from, and were not 
 | App icon | `public/stow/favicon.svg` | Existing box-with-squirrel mark. Unchanged. | Stow page, works rail, works stage, favicon. |
 | Mascot | `public/media/mijiabar-swallow.png` | Barn swallow in flight. Dark blue back, rust-red throat, cream belly, forked tail. | Homepage stage and the MijiaBar card, beside the copy. |
 | App icon | `public/mijiabar/assets/icon.png` | The original blue house. Unchanged. | Works stage icon, works rail, MijiaBar page icon, favicon, and the download. |
-| App icon | `public/media/letterbee-icon.png` | Sealed envelope. | `/letterbee/` hero, works list, favicon. |
+| App icon | `public/media/letterbee-icon.png` | Sealed envelope. | `/zh/letterbee/` and `/en/letterbee/` hero, works list, favicon. |
 | Mascot | `public/media/letterbee.png` | Bee carrying a letter. | The LetterBee card, beside the copy. |
 | App icon | `public/media/agentkey-icon.png` | A key. | `/agentkey/` hero, works list, favicon. |
 | Mascot | `public/media/agentkey-owl.png` | Owl with a facial disk and hooked beak, holding a key. | The AgentKey card, beside the copy. |
@@ -106,7 +106,7 @@ These files were drawn for beastry.app. They were not copied from, and were not 
 
 `public/mijiabar/assets/icon.png` is still the blue house. It is the app icon on this website and in the download. The swallow is an illustration beside the copy.
 
-The mascot and six tool-icon files in the table are the approved PNGs. Pages show those PNGs and the WebP copies made from them. The older SVG paths redirect to the matching PNGs: `stow-squirrel.svg`, `mijiabar-swallow.svg`, `letterbee.svg`, `letterbee-icon.svg`, `agentkey-owl.svg`, `agentkey-icon.svg`, `splatty-chameleon.svg`, `splatty-icon.svg`, `clipboard-kangaroo.svg`, `clipboard-icon.svg`, `pdf-reader-bookworm.svg`, `pdf-reader-icon.svg`, `jiyi-elephant.svg`, and `jiyi-icon.svg`.
+The mascot and six tool-icon files in the table are the approved PNGs. Pages show those PNGs and the WebP copies made from them. The older SVG paths still resolve: `stow-squirrel.svg` and `mijiabar-swallow.svg` 301 to the content-addressed PNGs, and `letterbee.svg`, `letterbee-icon.svg`, `agentkey-owl.svg`, `agentkey-icon.svg`, `splatty-chameleon.svg`, `splatty-icon.svg`, `clipboard-kangaroo.svg`, `clipboard-icon.svg`, `pdf-reader-bookworm.svg`, `pdf-reader-icon.svg`, `jiyi-elephant.svg`, and `jiyi-icon.svg` 301 to the matching PNGs.
 
 Personality lines used on the cards, in the mascot’s voice:
 
@@ -122,7 +122,7 @@ Personality lines used on the cards, in the mascot’s voice:
 | pdf-reader · 书虫 | Calm, precise page-keeper. A long caterpillar, not a bee. Temporary name. | 「文件在这，我帮你翻。」 / “The file’s here. I’ll turn the page.” |
 | 记忆面包 · 大象 | Listens, then writes study cards. Site status stays on hold. | 「我听完，写成卡片。」 / “I listened. Here are your cards.” |
 
-Stow still has no full Chinese marketing page. The Stow card includes the Chinese lines next to the English facts. LetterBee, AgentKey, Splatty, clipboard, pdf-reader, and 记忆面包 each have one bilingual page. There is no installer on those pages. AgentKey’s page repeats that the README says the project is not security-audited. clipboard and pdf-reader do not state a license, because those repos have no license file.
+Stow still has no full Chinese marketing page. The Stow card includes the Chinese lines next to the English facts. AgentKey, Splatty, clipboard, pdf-reader, and 记忆面包 each have one bilingual page. LetterBee’s intro is the same bilingual page at `/zh/letterbee/` and `/en/letterbee/`. `/letterbee/` is the live web app on the custom domain and is not the intro. There is no installer on those pages. AgentKey’s page repeats that the README says the project is not security-audited. clipboard and pdf-reader do not state a license, because those repos have no license file.
 
 ## Agent index
 
@@ -130,4 +130,6 @@ Checked 2026-11-23. `AGENTS.md` was on the default branch of [Beastry/stow](http
 
 ## Derived copies
 
-`scripts/optimize-images.mjs` makes smaller WebP (and one PNG) copies of files listed above, for faster pages. They are resized or re-encoded only, not redrawn: `public/brand/mark-64.webp`, `mark-440.webp` (from `mark.jpg`), `apple-touch-icon.png` (from `app-icon-1024.png`); `public/media/*-220/440.webp`, `*-190/380.webp` (from the three homepage character PNGs); `mijiabar-icon-144.webp` and the other `*-icon-144.webp` files (from the preview icon PNGs); `stow-grid-light-640/1280.webp` (from `public/stow/assets/grid-light.webp`). The originals stay in place.
+`scripts/optimize-images.mjs` makes smaller WebP (and one PNG) copies of files listed above, for faster pages. They are resized or re-encoded only, not redrawn: `public/brand/mark-64.webp`, `mark-440.webp` (from `mark.jpg`), `apple-touch-icon.png` (from `app-icon-1024.png`); the squirrel and swallow WebP files (from those two PNGs); `mijiabar-icon-144.webp` and the other `*-icon-144.webp` files (from the preview icon PNGs); `stow-grid-light-640/1280.webp` (from `public/stow/assets/grid-light.webp`). The originals stay in place.
+
+The squirrel PNG, the 220px squirrel WebP, the swallow PNG, and the 190px swallow WebP are published under `public/media/h/` with a sha256 prefix in the name. Pages request those names. The previous `/media/stow-squirrel.png`, `/media/stow-squirrel-220.webp`, `/media/mijiabar-swallow.png`, and `/media/mijiabar-swallow-190.webp` paths 301 to them, and the files remain so the path is not a 404. `/media/*` is cached for a week, which is why replacing bytes at the same URL stayed stale on the custom domain. `/media/h/*` is cached as immutable. The 440px squirrel and 380px swallow WebP files are already the approved art at their existing names; the script leaves those names until the bytes change, then publishes a new hashed name. Re-run `node scripts/optimize-images.mjs` after replacing a source PNG.

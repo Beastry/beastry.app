@@ -464,7 +464,8 @@ export const products: Product[] = [
       'Web 端慢通讯：把写信、寄出、按距离等待、再拆信做成一件完整的事。它故意不快。',
     detailEn:
       'A web app for writing, sending, waiting, and opening letters. The wait is part of the message.',
-    href: '/letterbee/',
+    href: '/zh/letterbee/',
+    hrefEn: '/en/letterbee/',
     github: 'https://github.com/Beastry/LetterBee',
     logo: {
       src: '/media/letterbee-icon.png',

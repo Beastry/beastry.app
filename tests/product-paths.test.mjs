@@ -13,6 +13,10 @@ const live = [
   '/octoshot/zh/',
   '/octoshot/en/',
   '/letterbee/',
+  '/zh/letterbee',
+  '/zh/letterbee/',
+  '/en/letterbee',
+  '/en/letterbee/',
   '/agentkey/',
   '/splatty/',
   '/clipboard/',
@@ -33,6 +37,10 @@ test('language-prefixed product guesses redirect to the live page for that langu
   assert.equal(productAliasLocation('/mijiabar/en'), '/mijiabar/');
   assert.equal(productAliasLocation('/octoshot/zh-CN'), '/octoshot/zh/');
   assert.equal(productAliasLocation('/stow/zh'), '/stow/');
+  assert.equal(productAliasLocation('/zh/letterbee'), null);
+  assert.equal(productAliasLocation('/zh/letterbee/'), null);
+  assert.equal(productAliasLocation('/en/letterbee'), null);
+  assert.equal(productAliasLocation('/en/letterbee/'), null);
   for (const path of live) assert.equal(productAliasLocation(path), null, path);
 });
 
@@ -48,6 +56,7 @@ test('the Pages redirect file contains each alias and does not retarget a live U
   for (const path of live) {
     assert.equal(redirects.split('\n').some((line) => line.startsWith(`${path} `)), false, path);
   }
+  assert.doesNotMatch(redirects, /^\/(?:zh|en)\/letterbee\/? \/letterbee\/ 301$/m);
   assert.match(read('public/_routes.json'), /"\/zh\/\*"/);
 });
 
@@ -59,6 +68,8 @@ test('product intro pages share a works rail and a details rail', () => {
     ['public/octoshot/en/index.html', '/en', '/octoshot/en/'],
     ['public/octoshot/zh/index.html', '/zh', '/octoshot/zh/'],
     ['public/letterbee/index.html', '/zh', '/letterbee/'],
+    ['public/zh/letterbee/index.html', '/zh', '/zh/letterbee/'],
+    ['public/en/letterbee/index.html', '/en', '/en/letterbee/'],
     ['public/agentkey/index.html', '/zh', '/agentkey/'],
     ['public/splatty/index.html', '/zh', '/splatty/'],
     ['public/clipboard/index.html', '/zh', '/clipboard/'],
@@ -94,17 +105,45 @@ test('the works rail is a tick list on the page, not a filled sidebar slab', () 
   assert.match(css, /translateY\(-2px\)/);
   assert.match(css, /prefers-reduced-motion: reduce[\s\S]*translate: none/);
   assert.doesNotMatch(css, /beastry-rail nav a:hover \{[^}]*CanvasText 8%/);
-  for (const path of [
-    'public/stow/index.html',
-    'public/mijiabar/index.html',
-    'public/mijiabar/zh-CN.html',
-    'public/octoshot/en/index.html',
-    'public/octoshot/zh/index.html',
-  ]) {
+  const order = ['Stow', 'MijiaBar', 'Octoshot', 'AgentKey', 'Splatty', 'LetterBee', 'clipboard', 'pdf-reader', '记忆面包'];
+  const rails = [
+    ['public/stow/index.html', 'en'],
+    ['public/mijiabar/index.html', 'en'],
+    ['public/mijiabar/zh-CN.html', 'zh'],
+    ['public/octoshot/en/index.html', 'en'],
+    ['public/octoshot/zh/index.html', 'zh'],
+    ['public/agentkey/index.html', 'zh'],
+    ['public/splatty/index.html', 'zh'],
+    ['public/clipboard/index.html', 'zh'],
+    ['public/pdf-reader/index.html', 'zh'],
+    ['public/jiyi-mianbao/index.html', 'zh'],
+    ['public/letterbee/index.html', 'zh'],
+    ['public/zh/letterbee/index.html', 'zh'],
+    ['public/en/letterbee/index.html', 'en'],
+  ];
+  for (const [path, lang] of rails) {
     const rail = read(path).match(/<aside class="beastry-rail"[\s\S]*?<\/aside>/)?.[0] ?? '';
-    assert.match(rail, />Stow</, path);
-    assert.match(rail, />MijiaBar</, path);
-    assert.match(rail, />Octoshot</, path);
-    assert.equal((rail.match(/<nav[\s\S]*?<\/nav>/)?.[0].match(/<a /g) ?? []).length, 3, path);
+    const nav = rail.match(/<nav[\s\S]*?<\/nav>/)?.[0] ?? '';
+    const names = [...nav.matchAll(/>([^<]+)<\/a>/g)].map((match) => match[1]);
+    assert.deepEqual(names, order, path);
+    assert.match(nav, /src="\/stow\/favicon\.svg"/, path);
+    assert.match(nav, /src="\/mijiabar\/assets\/icon\.png"/, path);
+    assert.match(nav, /src="\/octoshot\/brand\/logo\.svg"/, path);
+    assert.match(nav, /src="\/media\/agentkey-icon\.png"/, path);
+    assert.match(nav, /src="\/media\/splatty-icon\.png"/, path);
+    assert.match(nav, /src="\/media\/letterbee-icon\.png"/, path);
+    assert.match(nav, /src="\/media\/clipboard-icon\.png"/, path);
+    assert.match(nav, /src="\/media\/pdf-reader-icon\.png"/, path);
+    assert.match(nav, /src="\/media\/jiyi-icon\.png"/, path);
+    assert.doesNotMatch(nav, /squirrel|swallow|owl|chameleon|kangaroo|bookworm|elephant|yijiang|letterbee\.png/, path);
+    const letterbee = lang === 'en' ? '/en/letterbee/' : path.endsWith('public/letterbee/index.html') ? '/letterbee/' : '/zh/letterbee/';
+    assert.match(nav, new RegExp(`href="${letterbee.split('/').join('\\/')}"`), path);
+    if (lang === 'en') {
+      assert.match(nav, /href="\/mijiabar\/"/, path);
+      assert.match(nav, /href="\/octoshot\/en\/"/, path);
+    } else {
+      assert.match(nav, /href="\/mijiabar\/zh-CN"/, path);
+      assert.match(nav, /href="\/octoshot\/zh\/"/, path);
+    }
   }
 });

@@ -46,10 +46,8 @@ export const productAliases: readonly ProductAlias[] = [
   { from: '/octoshot/zh-cn/', to: '/octoshot/zh/' },
 
   // These intros are bilingual, so a language guess lands on the same page.
-  { from: '/zh/letterbee', to: '/letterbee/' },
-  { from: '/zh/letterbee/', to: '/letterbee/' },
-  { from: '/en/letterbee', to: '/letterbee/' },
-  { from: '/en/letterbee/', to: '/letterbee/' },
+  // LetterBee is not in this list. /zh/letterbee and /en/letterbee are the intro.
+  // /letterbee/ is the live app on the custom domain and must not be the target.
   { from: '/zh/agentkey', to: '/agentkey/' },
   { from: '/zh/agentkey/', to: '/agentkey/' },
   { from: '/en/agentkey', to: '/agentkey/' },

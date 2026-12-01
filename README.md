@@ -17,7 +17,7 @@
 | 公测 | [Octoshot](https://github.com/Beastry/Octoshot) | [/octoshot](https://beastry.app/octoshot/) | macOS screenshot with on-device AI |
 | 开发中 | [AgentKey](https://github.com/Beastry/AgentKey) | [/agentkey](https://beastry.app/agentkey/) | Agent-native secrets for Apple. README：尚未安全审计 |
 | 开发中 | [Splatty](https://github.com/Beastry/Splatty) | [/splatty](https://beastry.app/splatty/) | Collectibles → 3DGS. README：早期脚手架 |
-| 开发中 | [LetterBee](https://github.com/Beastry/LetterBee) | [/letterbee](https://beastry.app/letterbee/) | Slow-mail Web app · 纸短情长 |
+| 开发中 | [LetterBee](https://github.com/Beastry/LetterBee) | [/zh/letterbee](https://beastry.app/zh/letterbee/) · [/en/letterbee](https://beastry.app/en/letterbee/) | Slow-mail Web app · 纸短情长。介绍页。线上应用仍是 `/letterbee/` |
 | 开发中 | [clipboard](https://github.com/Beastry/clipboard) | [/clipboard](https://beastry.app/clipboard/) | 暂定名。类 Paste 的 macOS 剪贴板。仓库还只有标题 |
 | 开发中 | [pdf-reader](https://github.com/Beastry/pdf-reader) | [/pdf-reader](https://beastry.app/pdf-reader/) | 暂定名。PDF 管理 / 阅读 / 编辑。仓库还只有标题 |
 | 搁置 | [记忆面包](https://github.com/Beastry/jiyi-mianbao) | [/jiyi-mianbao](https://beastry.app/jiyi-mianbao/) | Bilibili → Anki + 小红书卡片 |
@@ -31,7 +31,7 @@
 - 中文在 `/zh/…`，英文在 `/en/…`。根路径 `/` 和旧地址（`/projects`、`/help`、`/community`、`/about`、`/agents`，含末尾斜杠）由 Pages Function 做 **302**：先看语言开关写入的 Cookie `beastry-lang`，再看请求头 `Accept-Language`，都没有可用偏好时去 `/zh`。已在 `/zh` 或 `/en` 下的地址不再协商。`/zh/` 和 `/en/` 仍 301 到去掉斜杠的地址。
 - 页面仍在 `src/pages/[lang]/` 里中英并排书写（`<span lang="zh-Hans">…</span><span lang="en">…</span>`）。构建时 [`src/middleware.ts`](src/middleware.ts) 删掉不属于当前语言的元素，所以每个发布页只带一种语言。加了 `data-keep-lang` 的元素两边都保留。
 - 链接用 [`src/i18n.ts`](src/i18n.ts) 的 `localize(lang, '/projects')` 生成。语言跳转的逻辑在 [`src/lib/negotiate.ts`](src/lib/negotiate.ts)，由 [`functions/_middleware.ts`](functions/_middleware.ts) 在请求时执行。`public/_redirects` 读不到 `Accept-Language`，所以不要把这些路径再写成 301。
-- 首页和作品页的图片用的是 [`scripts/optimize-images.mjs`](scripts/optimize-images.mjs) 生成的 WebP 小图；改了原图后运行 `node scripts/optimize-images.mjs` 重新生成。
+- 首页和作品页的图片用的是 [`scripts/optimize-images.mjs`](scripts/optimize-images.mjs) 生成的 WebP 小图；改了原图后运行 `node scripts/optimize-images.mjs` 重新生成。松鼠和燕子的替换图用内容哈希文件名（`/media/h/…`），不要在原来的 URL 上盖写。
 
 ## Contact
 
