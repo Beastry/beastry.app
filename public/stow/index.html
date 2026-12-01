@@ -445,13 +445,18 @@ section { padding: 0 0 var(--gap); }
 .peek .cap small { display: block; color: var(--ink-3); }
 @media (max-width: 620px) { .peek { left: auto; right: 0; } }
 
-/* Hover-demo pictures: the sample archive's own Harbor photos (sources in Resources/Sample/CREDITS.md), 640 × 427
-   so the 210 pt preview is sharp at 2x; the list's small icons reuse them. */
-.pal-dawn  { background-image: url("assets/demo/lighthouse.webp"); background-size: cover; background-position: center; }
-.pal-sea   { background-image: url("assets/demo/pier.webp"); background-size: cover; background-position: center; }
-.pal-night { background-image: url("assets/demo/night.webp"); background-size: cover; background-position: center; }
-.pal-rope  { background-image: url("assets/demo/rope.webp"); background-size: cover; background-position: center; }
-.pal-doc   { background-image: url("assets/demo/doc.webp"); background-size: cover; background-position: center; }
+/* Hover-demo pictures: the sample archive's own Harbor photos (sources in Resources/Sample/CREDITS.md).
+   The peek uses a 420px image so the 210pt preview is sharp at 2x. The list icons use the 40px file. */
+.pal-dawn { background-image: url("/media/h/stow-demo-lighthouse-420-161753fb.webp"); background-image: image-set(url("/media/h/stow-demo-lighthouse-210-6485e23e.webp") 1x, url("/media/h/stow-demo-lighthouse-420-161753fb.webp") 2x); background-size: cover; background-position: center; }
+.mini.pal-dawn { background-image: url("/media/h/stow-demo-lighthouse-40-2cd9a12c.webp"); }
+.pal-sea { background-image: url("/media/h/stow-demo-pier-420-38ecbeae.webp"); background-image: image-set(url("/media/h/stow-demo-pier-210-3aae5635.webp") 1x, url("/media/h/stow-demo-pier-420-38ecbeae.webp") 2x); background-size: cover; background-position: center; }
+.mini.pal-sea { background-image: url("/media/h/stow-demo-pier-40-dbe13dff.webp"); }
+.pal-night { background-image: url("/media/h/stow-demo-night-420-f6ab48f4.webp"); background-image: image-set(url("/media/h/stow-demo-night-210-86261008.webp") 1x, url("/media/h/stow-demo-night-420-f6ab48f4.webp") 2x); background-size: cover; background-position: center; }
+.mini.pal-night { background-image: url("/media/h/stow-demo-night-40-9f098cd3.webp"); }
+.pal-rope { background-image: url("/media/h/stow-demo-rope-420-81b6a693.webp"); background-image: image-set(url("/media/h/stow-demo-rope-210-4c5e2917.webp") 1x, url("/media/h/stow-demo-rope-420-81b6a693.webp") 2x); background-size: cover; background-position: center; }
+.mini.pal-rope { background-image: url("/media/h/stow-demo-rope-40-dc094c7c.webp"); }
+.pal-doc { background-image: url("/media/h/stow-demo-doc-420-49ad8443.webp"); background-image: image-set(url("/media/h/stow-demo-doc-210-949ac621.webp") 1x, url("/media/h/stow-demo-doc-420-49ad8443.webp") 2x); background-size: cover; background-position: center; }
+.mini.pal-doc { background-image: url("/media/h/stow-demo-doc-40-77b739f0.webp"); }
 
 /* Errors art (the app's own wording for a full disk) */
 .err-art { display: grid; grid-template-columns: 18px 1fr; gap: 10px; padding: 14px 16px; border-radius: 16px; font-size: 13.5px; line-height: 1.4;
@@ -578,14 +583,14 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 13.
   <p class="beastry-rail-label">Works</p>
   <nav aria-label="Works">
     <a href="/stow/" aria-current="page"><img src="/stow/favicon.svg" alt="" width="28" height="28">Stow</a>
-    <a href="/mijiabar/"><img src="/mijiabar/assets/icon.png" alt="" width="28" height="28">MijiaBar</a>
+    <a href="/mijiabar/"><img src="/media/h/mijiabar-icon-28-402387cf.webp" srcset="/media/h/mijiabar-icon-28-402387cf.webp 1x, /media/h/mijiabar-icon-56-0236c943.webp 2x" alt="" width="28" height="28">MijiaBar</a>
     <a href="/octoshot/en/"><img src="/octoshot/brand/logo.svg" alt="" width="28" height="28">Octoshot</a>
-    <a href="/agentkey/"><img class="beastry-tool-icon" src="/media/agentkey-icon.png" alt="" width="28" height="28">AgentKey</a>
-    <a href="/splatty/"><img class="beastry-tool-icon" src="/media/splatty-icon.png" alt="" width="28" height="28">Splatty</a>
-    <a href="/en/letterbee/"><img class="beastry-tool-icon" src="/media/letterbee-icon.png" alt="" width="28" height="28">LetterBee</a>
-    <a href="/clipboard/"><img class="beastry-tool-icon" src="/media/clipboard-icon.png" alt="" width="28" height="28">clipboard</a>
-    <a href="/pdf-reader/"><img class="beastry-tool-icon" src="/media/pdf-reader-icon.png" alt="" width="28" height="28">pdf-reader</a>
-    <a href="/jiyi-mianbao/"><img class="beastry-tool-icon" src="/media/jiyi-icon.png" alt="" width="28" height="28">记忆面包</a>
+    <a href="/agentkey/"><img class="beastry-tool-icon" src="/media/h/agentkey-icon-28-6895e9ac.webp" srcset="/media/h/agentkey-icon-28-6895e9ac.webp 1x, /media/h/agentkey-icon-56-ee22af4b.webp 2x" alt="" width="28" height="28">AgentKey</a>
+    <a href="/splatty/"><img class="beastry-tool-icon" src="/media/h/splatty-icon-28-05cc72d2.webp" srcset="/media/h/splatty-icon-28-05cc72d2.webp 1x, /media/h/splatty-icon-56-b09b4bf6.webp 2x" alt="" width="28" height="28">Splatty</a>
+    <a href="/en/letterbee/"><img class="beastry-tool-icon" src="/media/h/letterbee-icon-28-1640d53c.webp" srcset="/media/h/letterbee-icon-28-1640d53c.webp 1x, /media/h/letterbee-icon-56-4ec79a1e.webp 2x" alt="" width="28" height="28">LetterBee</a>
+    <a href="/clipboard/"><img class="beastry-tool-icon" src="/media/h/clipboard-icon-28-a3fd0621.webp" srcset="/media/h/clipboard-icon-28-a3fd0621.webp 1x, /media/h/clipboard-icon-56-8f4e1390.webp 2x" alt="" width="28" height="28">clipboard</a>
+    <a href="/pdf-reader/"><img class="beastry-tool-icon" src="/media/h/pdf-reader-icon-28-8f1f1c04.webp" srcset="/media/h/pdf-reader-icon-28-8f1f1c04.webp 1x, /media/h/pdf-reader-icon-56-29a2a889.webp 2x" alt="" width="28" height="28">pdf-reader</a>
+    <a href="/jiyi-mianbao/"><img class="beastry-tool-icon" src="/media/h/jiyi-icon-28-c122523f.webp" srcset="/media/h/jiyi-icon-28-c122523f.webp 1x, /media/h/jiyi-icon-56-53abaa4f.webp 2x" alt="" width="28" height="28">记忆面包</a>
   </nav>
 </aside>
 
@@ -670,7 +675,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 13.
     </div>
     <div class="beastry-character">
       <aside class="beastry-mascot-card" aria-labelledby="stow-mascot-title">
-        <img src="/media/h/stow-squirrel-5020f357.png" width="148" height="148" alt="Squirrel leaning over an open box, Stow’s illustration on this site.">
+        <img src="/media/h/stow-squirrel-148-f1a299ef.webp" srcset="/media/h/stow-squirrel-148-f1a299ef.webp 1x, /media/h/stow-squirrel-296-db2682bd.webp 2x" width="148" height="148" alt="Squirrel leaning over an open box, Stow’s illustration on this site.">
         <div>
           <p class="beastry-mascot-kicker">Mascot · 吉祥物</p>
           <h2 id="stow-mascot-title">Stow’s squirrel</h2>
@@ -689,15 +694,15 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 13.
   <div class="wrap">
     <div class="stage stage-shot stage-hero">
       <picture>
-        <source srcset="assets/grid-dark.webp" media="(prefers-color-scheme: dark)">
-        <img src="assets/grid-light.webp" width="2224" height="1438" fetchpriority="high" alt="Stow showing the Photos folder of Harbor Rebrand Handoff.zip: five photo thumbnails, two of them selected, Selection Info on the right, and Extract beside Extract All at the bottom.">
+        <source srcset="/media/h/stow-grid-dark-1120-5715d0e5.webp 1x, assets/grid-dark.webp 2x" media="(prefers-color-scheme: dark)">
+        <img src="/media/h/stow-grid-light-1120-484612b2.webp" srcset="/media/h/stow-grid-light-1120-484612b2.webp 1x, assets/grid-light.webp 2x" width="2224" height="1438" fetchpriority="high" alt="Stow showing the Photos folder of Harbor Rebrand Handoff.zip: five photo thumbnails, two of them selected, Selection Info on the right, and Extract beside Extract All at the bottom.">
       </picture>
     </div>
   </div>
 </section>
 
 <aside class="beastry-quip" aria-label="Stow’s squirrel">
-  <img src="/media/h/stow-squirrel-5020f357.png" width="88" height="88" alt="">
+  <img src="/media/h/stow-squirrel-72-e2a4fc10.webp" srcset="/media/h/stow-squirrel-72-e2a4fc10.webp 1x, /media/h/stow-squirrel-144-b6f478b7.webp 2x" width="88" height="88" alt="">
   <p><span lang="zh-Hans">「先看清楚再解。」</span> <span lang="en">“Peek first. Unpack when you’re sure.”</span></p>
 </aside>
 
@@ -827,8 +832,8 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 13.
     </div>
     <div class="stage stage-shot reveal" style="--tint:var(--sky)">
       <picture>
-        <source srcset="assets/steps-dark.webp" media="(prefers-color-scheme: dark)">
-        <img src="assets/steps-light.webp" width="2024" height="1318" loading="lazy" decoding="async" alt="The Fonts folder in Stow: three font files selected, each shown as a type specimen, with Install 3 Fonts at the bottom.">
+        <source srcset="/media/h/stow-steps-dark-1120-158f1c6a.webp 1x, assets/steps-dark.webp 2x" media="(prefers-color-scheme: dark)">
+        <img src="/media/h/stow-steps-light-1120-55ae792e.webp" srcset="/media/h/stow-steps-light-1120-55ae792e.webp 1x, assets/steps-light.webp 2x" width="2024" height="1318" loading="lazy" decoding="async" alt="The Fonts folder in Stow: three font files selected, each shown as a type specimen, with Install 3 Fonts at the bottom.">
       </picture>
     </div>
   </div>
@@ -876,11 +881,11 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 13.
       </div>
     <div class="tour-panel" role="tabpanel" id="tour-install" aria-labelledby="tab-install">
       <div class="tour-stage">
-        <figure class="tour-frame" data-on><picture><source srcset="assets/tour/install-1-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/tour/install-1-light.webp" width="1824" height="1370" loading="lazy" decoding="async" alt="Harbor Prototype 1.3.zip just opened, nothing selected: Harbor Prototype.app and Install Helper.pkg, a notice above them reading “Harbor Prototype.app isn’t notarized — 1 more”, and Archive Info on the right."></picture></figure>
-        <figure class="tour-frame"><picture><source data-srcset="assets/tour/install-2-dark.webp" media="(prefers-color-scheme: dark)"><img data-src="assets/tour/install-2-light.webp" width="1824" height="1370" loading="lazy" decoding="async" alt="Harbor Prototype.app selected. File Info shows the app, and Install App is at the bottom."></picture></figure>
-        <figure class="tour-frame"><picture><source data-srcset="assets/tour/install-3-dark.webp" media="(prefers-color-scheme: dark)"><img data-src="assets/tour/install-3-light.webp" width="1824" height="1370" loading="lazy" decoding="async" alt="A sheet: “Harbor Prototype” isn’t notarized by Apple. macOS may block it when you open it. Install Anyway, or Cancel."></picture></figure>
-        <figure class="tour-frame"><picture><source data-srcset="assets/tour/install-4-dark.webp" media="(prefers-color-scheme: dark)"><img data-src="assets/tour/install-4-light.webp" width="1824" height="1370" loading="lazy" decoding="async" alt="A sheet asking to replace the installed Harbor Prototype version 1.2 with version 1.3 from the archive, with Cancel, Keep Both and Replace."></picture></figure>
-        <figure class="tour-frame"><picture><source data-srcset="assets/tour/install-5-dark.webp" media="(prefers-color-scheme: dark)"><img data-src="assets/tour/install-5-light.webp" width="1824" height="1370" loading="lazy" decoding="async" alt="Harbor Prototype.app selected and a capsule at the bottom saying Installed in Applications."></picture></figure>
+        <figure class="tour-frame" data-on><picture><source srcset="/media/h/stow-tour-install-1-dark-1000-32c74a64.webp 1x, assets/tour/install-1-dark.webp 2x" media="(prefers-color-scheme: dark)"><img src="/media/h/stow-tour-install-1-light-1000-f9e596fe.webp" srcset="/media/h/stow-tour-install-1-light-1000-f9e596fe.webp 1x, assets/tour/install-1-light.webp 2x" width="1824" height="1370" loading="lazy" decoding="async" alt="Harbor Prototype 1.3.zip just opened, nothing selected: Harbor Prototype.app and Install Helper.pkg, a notice above them reading “Harbor Prototype.app isn’t notarized — 1 more”, and Archive Info on the right."></picture></figure>
+        <figure class="tour-frame"><picture><source data-srcset="/media/h/stow-tour-install-2-dark-1000-098d1ea0.webp 1x, assets/tour/install-2-dark.webp 2x" media="(prefers-color-scheme: dark)"><img data-src="/media/h/stow-tour-install-2-light-1000-b17660d7.webp" data-srcset="/media/h/stow-tour-install-2-light-1000-b17660d7.webp 1x, assets/tour/install-2-light.webp 2x" width="1824" height="1370" loading="lazy" decoding="async" alt="Harbor Prototype.app selected. File Info shows the app, and Install App is at the bottom."></picture></figure>
+        <figure class="tour-frame"><picture><source data-srcset="/media/h/stow-tour-install-3-dark-1000-9d8a6f70.webp 1x, assets/tour/install-3-dark.webp 2x" media="(prefers-color-scheme: dark)"><img data-src="/media/h/stow-tour-install-3-light-1000-1fe33400.webp" data-srcset="/media/h/stow-tour-install-3-light-1000-1fe33400.webp 1x, assets/tour/install-3-light.webp 2x" width="1824" height="1370" loading="lazy" decoding="async" alt="A sheet: “Harbor Prototype” isn’t notarized by Apple. macOS may block it when you open it. Install Anyway, or Cancel."></picture></figure>
+        <figure class="tour-frame"><picture><source data-srcset="/media/h/stow-tour-install-4-dark-1000-aaf114bd.webp 1x, assets/tour/install-4-dark.webp 2x" media="(prefers-color-scheme: dark)"><img data-src="/media/h/stow-tour-install-4-light-1000-354ed964.webp" data-srcset="/media/h/stow-tour-install-4-light-1000-354ed964.webp 1x, assets/tour/install-4-light.webp 2x" width="1824" height="1370" loading="lazy" decoding="async" alt="A sheet asking to replace the installed Harbor Prototype version 1.2 with version 1.3 from the archive, with Cancel, Keep Both and Replace."></picture></figure>
+        <figure class="tour-frame"><picture><source data-srcset="/media/h/stow-tour-install-5-dark-1000-3a072798.webp 1x, assets/tour/install-5-dark.webp 2x" media="(prefers-color-scheme: dark)"><img data-src="/media/h/stow-tour-install-5-light-1000-009bdb31.webp" data-srcset="/media/h/stow-tour-install-5-light-1000-009bdb31.webp 1x, assets/tour/install-5-light.webp 2x" width="1824" height="1370" loading="lazy" decoding="async" alt="Harbor Prototype.app selected and a capsule at the bottom saying Installed in Applications."></picture></figure>
       </div>
       <div class="tour-foot">
         <ol class="tour-steps" aria-label="Install steps">
@@ -895,11 +900,11 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 13.
     </div>
     <div class="tour-panel" role="tabpanel" id="tour-pack" aria-labelledby="tab-pack" hidden>
       <div class="tour-stage">
-        <figure class="tour-frame" data-on><picture><source data-srcset="assets/tour/pack-1-dark.webp" media="(prefers-color-scheme: dark)"><img data-src="assets/tour/pack-1-light.webp" width="1504" height="1488" loading="lazy" decoding="async" alt="The pack sheet: “Pack “Harbor Handoff” as a ZIP for Windows PCs, without a password, as one file”, reporting 3 names adjusted and 2 Mac-only files left out, about 3.1 MB."></picture></figure>
-        <figure class="tour-frame"><picture><source data-srcset="assets/tour/pack-2-dark.webp" media="(prefers-color-scheme: dark)"><img data-src="assets/tour/pack-2-light.webp" width="1504" height="1488" loading="lazy" decoding="async" alt="The same pack sentence, now for Macs: all names work there, and Finder tags, extended attributes, permissions and links stay intact."></picture></figure>
-        <figure class="tour-frame"><picture><source data-srcset="assets/tour/pack-3-dark.webp" media="(prefers-color-scheme: dark)"><img data-src="assets/tour/pack-3-light.webp" width="1504" height="1488" loading="lazy" decoding="async" alt="The pack sheet for Linux and servers: all names work there, 2 Mac-only files left out, and permissions and symlinks kept."></picture></figure>
-        <figure class="tour-frame"><picture><source data-srcset="assets/tour/pack-4-dark.webp" media="(prefers-color-scheme: dark)"><img data-src="assets/tour/pack-4-light.webp" width="1504" height="1488" loading="lazy" decoding="async" alt="A capsule at the bottom of the window showing Harbor Handoff.zip being packed."></picture></figure>
-        <figure class="tour-frame"><picture><source data-srcset="assets/tour/pack-5-dark.webp" media="(prefers-color-scheme: dark)"><img data-src="assets/tour/pack-5-light.webp" width="1504" height="1488" loading="lazy" decoding="async" alt="A capsule at the bottom of the window: Packed “Harbor Handoff.zip”, contents verified."></picture></figure>
+        <figure class="tour-frame" data-on><picture><source data-srcset="/media/h/stow-tour-pack-1-dark-1000-90e58b47.webp 1x, assets/tour/pack-1-dark.webp 2x" media="(prefers-color-scheme: dark)"><img data-src="/media/h/stow-tour-pack-1-light-1000-f8d54a9a.webp" data-srcset="/media/h/stow-tour-pack-1-light-1000-f8d54a9a.webp 1x, assets/tour/pack-1-light.webp 2x" width="1504" height="1488" loading="lazy" decoding="async" alt="The pack sheet: “Pack “Harbor Handoff” as a ZIP for Windows PCs, without a password, as one file”, reporting 3 names adjusted and 2 Mac-only files left out, about 3.1 MB."></picture></figure>
+        <figure class="tour-frame"><picture><source data-srcset="/media/h/stow-tour-pack-2-dark-1000-28f98034.webp 1x, assets/tour/pack-2-dark.webp 2x" media="(prefers-color-scheme: dark)"><img data-src="/media/h/stow-tour-pack-2-light-1000-24002039.webp" data-srcset="/media/h/stow-tour-pack-2-light-1000-24002039.webp 1x, assets/tour/pack-2-light.webp 2x" width="1504" height="1488" loading="lazy" decoding="async" alt="The same pack sentence, now for Macs: all names work there, and Finder tags, extended attributes, permissions and links stay intact."></picture></figure>
+        <figure class="tour-frame"><picture><source data-srcset="/media/h/stow-tour-pack-3-dark-1000-5fc47e2e.webp 1x, assets/tour/pack-3-dark.webp 2x" media="(prefers-color-scheme: dark)"><img data-src="/media/h/stow-tour-pack-3-light-1000-bf9a5481.webp" data-srcset="/media/h/stow-tour-pack-3-light-1000-bf9a5481.webp 1x, assets/tour/pack-3-light.webp 2x" width="1504" height="1488" loading="lazy" decoding="async" alt="The pack sheet for Linux and servers: all names work there, 2 Mac-only files left out, and permissions and symlinks kept."></picture></figure>
+        <figure class="tour-frame"><picture><source data-srcset="/media/h/stow-tour-pack-4-dark-1000-caa526fb.webp 1x, assets/tour/pack-4-dark.webp 2x" media="(prefers-color-scheme: dark)"><img data-src="/media/h/stow-tour-pack-4-light-1000-b6e35e97.webp" data-srcset="/media/h/stow-tour-pack-4-light-1000-b6e35e97.webp 1x, assets/tour/pack-4-light.webp 2x" width="1504" height="1488" loading="lazy" decoding="async" alt="A capsule at the bottom of the window showing Harbor Handoff.zip being packed."></picture></figure>
+        <figure class="tour-frame"><picture><source data-srcset="/media/h/stow-tour-pack-5-dark-1000-a094935a.webp 1x, assets/tour/pack-5-dark.webp 2x" media="(prefers-color-scheme: dark)"><img data-src="/media/h/stow-tour-pack-5-light-1000-f54acc77.webp" data-srcset="/media/h/stow-tour-pack-5-light-1000-f54acc77.webp 1x, assets/tour/pack-5-light.webp 2x" width="1504" height="1488" loading="lazy" decoding="async" alt="A capsule at the bottom of the window: Packed “Harbor Handoff.zip”, contents verified."></picture></figure>
       </div>
       <div class="tour-foot">
         <ol class="tour-steps" aria-label="Pack steps">
@@ -932,7 +937,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 13.
       </ul>
     </div>
     <div class="stage stage-shot reveal" style="--tint:var(--mint)">
-      <picture><source srcset="assets/editing-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/editing-light.webp" width="2024" height="1318" loading="lazy" decoding="async" alt="Stow editing the Photos folder of an archive: Contact Sheet.pdf and Field Notes.txt marked New, Harbor Lighthouse.jpg marked Renamed, the notes’ text in File Info, Save in the title bar, and a bar at the bottom reading “3 unsaved changes” with Revert."></picture>
+      <picture><source srcset="/media/h/stow-editing-dark-1120-163d8c7d.webp 1x, assets/editing-dark.webp 2x" media="(prefers-color-scheme: dark)"><img src="/media/h/stow-editing-light-1120-224722ce.webp" srcset="/media/h/stow-editing-light-1120-224722ce.webp 1x, assets/editing-light.webp 2x" width="2024" height="1318" loading="lazy" decoding="async" alt="Stow editing the Photos folder of an archive: Contact Sheet.pdf and Field Notes.txt marked New, Harbor Lighthouse.jpg marked Renamed, the notes’ text in File Info, Save in the title bar, and a bar at the bottom reading “3 unsaved changes” with Revert."></picture>
     </div>
   </div>
 </section>
@@ -947,19 +952,19 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 13.
     <div class="gallery">
       <article class="card reveal" style="--i:0">
         <div class="copy"><h3>Glance</h3><p>A small window that opens right by the pointer. See what’s inside, extract, and get back to work.</p></div>
-        <div class="pic pic-glance"><picture><source srcset="assets/glance-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/glance-light.webp" width="1104" height="1224" loading="lazy" decoding="async" alt="Glance: a compact window listing the Photos folder, two photos selected, with Extract and Extract All at the bottom."></picture></div>
+        <div class="pic pic-glance"><picture><source srcset="/media/h/stow-glance-dark-400-62827403.webp 1x, /media/h/stow-glance-dark-800-eeb49076.webp 2x" media="(prefers-color-scheme: dark)"><img src="/media/h/stow-glance-light-400-5aa95413.webp" srcset="/media/h/stow-glance-light-400-5aa95413.webp 1x, /media/h/stow-glance-light-800-64f1c1f0.webp 2x" width="1104" height="1224" loading="lazy" decoding="async" alt="Glance: a compact window listing the Photos folder, two photos selected, with Extract and Extract All at the bottom."></picture></div>
       </article>
       <article class="card reveal" style="--i:1">
         <div class="copy"><h3>The Tray</h3><p>A shelf for files from anywhere, one click away in the menu bar. Gather them, then pack them or drag them out together.</p></div>
-        <div class="pic pic-tray"><picture><source srcset="assets/tray-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/tray-light.webp" width="696" height="976" loading="lazy" decoding="async" alt="The Tray panel holding six items, two of them selected, with Pack Selected."></picture></div>
+        <div class="pic pic-tray"><picture><source srcset="/media/h/stow-tray-dark-330-b4d678c7.webp 1x, assets/tray-dark.webp 2x" media="(prefers-color-scheme: dark)"><img src="/media/h/stow-tray-light-330-6efb2bf5.webp" srcset="/media/h/stow-tray-light-330-6efb2bf5.webp 1x, assets/tray-light.webp 2x" width="696" height="976" loading="lazy" decoding="async" alt="The Tray panel holding six items, two of them selected, with Pack Selected."></picture></div>
       </article>
       <article class="card reveal" style="--i:0">
         <div class="copy"><h3>Open Recent</h3><p>The welcome window keeps your recent archives, with where they are and when you last opened them.</p></div>
-        <div class="pic pic-recents"><picture><source srcset="assets/recents-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/recents-light.webp" width="1504" height="1488" loading="lazy" decoding="async" alt="The welcome window: a drop area with Open Archive and Create Archive above a list of recent archives, each with its folder and when it was opened."></picture></div>
+        <div class="pic pic-recents"><picture><source srcset="/media/h/stow-recents-dark-560-003c32bc.webp 1x, /media/h/stow-recents-dark-1120-6fc1a99e.webp 2x" media="(prefers-color-scheme: dark)"><img src="/media/h/stow-recents-light-560-80b33e4d.webp" srcset="/media/h/stow-recents-light-560-80b33e4d.webp 1x, /media/h/stow-recents-light-1120-43f8cd8c.webp 2x" width="1504" height="1488" loading="lazy" decoding="async" alt="The welcome window: a drop area with Open Archive and Create Archive above a list of recent archives, each with its folder and when it was opened."></picture></div>
       </article>
       <article class="card reveal" style="--i:1">
         <div class="copy"><h3>Quick Look</h3><p>Press Space on an archive in Finder to see its size and contents without opening Stow.</p></div>
-        <div class="pic pic-quicklook"><picture><source srcset="assets/quicklook-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/quicklook-light.webp" width="1504" height="1248" loading="lazy" decoding="async" alt="A Quick Look preview of Harbor Rebrand Handoff.zip: 28 files in 11 folders, 3.6 MB, how much smaller it is packed, and the folder tree with file sizes."></picture></div>
+        <div class="pic pic-quicklook"><picture><source srcset="/media/h/stow-quicklook-dark-560-8ea91eef.webp 1x, /media/h/stow-quicklook-dark-1120-85db537a.webp 2x" media="(prefers-color-scheme: dark)"><img src="/media/h/stow-quicklook-light-560-1bdb40bb.webp" srcset="/media/h/stow-quicklook-light-560-1bdb40bb.webp 1x, /media/h/stow-quicklook-light-1120-6edf4586.webp 2x" width="1504" height="1248" loading="lazy" decoding="async" alt="A Quick Look preview of Harbor Rebrand Handoff.zip: 28 files in 11 folders, 3.6 MB, how much smaller it is packed, and the folder tree with file sizes."></picture></div>
       </article>
     </div>
   </div>
@@ -1107,7 +1112,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 13.
 <footer>
   <div class="wrap foot">
     <div class="foot-brand">
-      <a class="beastry" href="https://beastry.app"><img src="assets/beastry-mark.jpg" width="28" height="28" alt="" loading="lazy" decoding="async">Part of Beastry</a>
+      <a class="beastry" href="https://beastry.app"><img src="/media/h/beastry-mark-28-53f4390d.webp" srcset="/media/h/beastry-mark-28-53f4390d.webp 1x, /media/h/beastry-mark-56-c18c3f96.webp 2x" width="28" height="28" alt="" loading="lazy" decoding="async">Part of Beastry</a>
       <span>Stow is free software under the GPL-3.0. Built on the 7-Zip engine (LGPL).</span>
     </div>
     <nav aria-label="Footer">

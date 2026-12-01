@@ -64,9 +64,9 @@ const external = product.href.startsWith('http');
       product.shot && (
         <figure class="shot">
           <img
-            src={product.shot.src}
-            srcset={product.shot.srcset}
-            sizes={product.shot.srcset ? '(max-width: 720px) 92vw, 42rem' : undefined}
+            src={lang === 'en' && product.shot.srcEn ? product.shot.srcEn : product.shot.src}
+            srcset={lang === 'en' && product.shot.srcsetEn ? product.shot.srcsetEn : product.shot.srcset}
+            sizes={(lang === 'en' && product.shot.srcsetEn ? product.shot.srcsetEn : product.shot.srcset) ? '(max-width: 720px) 92vw, 42rem' : undefined}
             width={product.shot.width}
             height={product.shot.height}
             alt={pick(lang, product.shot.altZh, product.shot.altEn)}

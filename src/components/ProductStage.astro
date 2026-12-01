@@ -172,8 +172,8 @@ function label(product: Product): string {
                       class="stage-shot"
                       draggable="false"
                       src={shotSrc}
-                      srcset={shot.srcset}
-                      sizes={shot.srcset ? '(max-width: 800px) 90vw, 640px' : undefined}
+                      srcset={lang === 'en' && shot.srcsetEn ? shot.srcsetEn : shot.srcset}
+                      sizes={(lang === 'en' && shot.srcsetEn ? shot.srcsetEn : shot.srcset) ? '(max-width: 800px) 90vw, 640px' : undefined}
                       width={shot.width}
                       height={shot.height}
                       alt={pick(lang, shot.altZh, shot.altEn)}

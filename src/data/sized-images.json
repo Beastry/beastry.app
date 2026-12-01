@@ -1,0 +1,1189 @@
+{
+  "made": {
+    "agentkey-icon": {
+      "28": {
+        "url": "/media/h/agentkey-icon-28-6895e9ac.webp",
+        "bytes": 1432,
+        "width": 28,
+        "height": 28
+      },
+      "32": {
+        "url": "/media/h/agentkey-icon-32-e13510b0.png",
+        "bytes": 2374,
+        "width": 32,
+        "height": 32
+      },
+      "56": {
+        "url": "/media/h/agentkey-icon-56-ee22af4b.webp",
+        "bytes": 3674,
+        "width": 56,
+        "height": 56
+      },
+      "112": {
+        "url": "/media/h/agentkey-icon-112-edbb42aa.webp",
+        "bytes": 10180,
+        "width": 112,
+        "height": 112
+      },
+      "224": {
+        "url": "/media/h/agentkey-icon-224-5cfb9e52.webp",
+        "bytes": 29622,
+        "width": 224,
+        "height": 224
+      }
+    },
+    "splatty-icon": {
+      "28": {
+        "url": "/media/h/splatty-icon-28-05cc72d2.webp",
+        "bytes": 1480,
+        "width": 28,
+        "height": 28
+      },
+      "32": {
+        "url": "/media/h/splatty-icon-32-7a33faa1.png",
+        "bytes": 2554,
+        "width": 32,
+        "height": 32
+      },
+      "56": {
+        "url": "/media/h/splatty-icon-56-b09b4bf6.webp",
+        "bytes": 3922,
+        "width": 56,
+        "height": 56
+      },
+      "112": {
+        "url": "/media/h/splatty-icon-112-c6695ca8.webp",
+        "bytes": 11098,
+        "width": 112,
+        "height": 112
+      },
+      "224": {
+        "url": "/media/h/splatty-icon-224-2155feea.webp",
+        "bytes": 33056,
+        "width": 224,
+        "height": 224
+      }
+    },
+    "letterbee-icon": {
+      "28": {
+        "url": "/media/h/letterbee-icon-28-1640d53c.webp",
+        "bytes": 1394,
+        "width": 28,
+        "height": 28
+      },
+      "32": {
+        "url": "/media/h/letterbee-icon-32-346cc8d9.png",
+        "bytes": 2399,
+        "width": 32,
+        "height": 32
+      },
+      "56": {
+        "url": "/media/h/letterbee-icon-56-4ec79a1e.webp",
+        "bytes": 3526,
+        "width": 56,
+        "height": 56
+      },
+      "112": {
+        "url": "/media/h/letterbee-icon-112-efe97d9c.webp",
+        "bytes": 10128,
+        "width": 112,
+        "height": 112
+      },
+      "224": {
+        "url": "/media/h/letterbee-icon-224-e62e0e43.webp",
+        "bytes": 30752,
+        "width": 224,
+        "height": 224
+      }
+    },
+    "clipboard-icon": {
+      "28": {
+        "url": "/media/h/clipboard-icon-28-a3fd0621.webp",
+        "bytes": 1240,
+        "width": 28,
+        "height": 28
+      },
+      "32": {
+        "url": "/media/h/clipboard-icon-32-4f1f6685.png",
+        "bytes": 2359,
+        "width": 32,
+        "height": 32
+      },
+      "56": {
+        "url": "/media/h/clipboard-icon-56-8f4e1390.webp",
+        "bytes": 3240,
+        "width": 56,
+        "height": 56
+      },
+      "112": {
+        "url": "/media/h/clipboard-icon-112-31ada270.webp",
+        "bytes": 9876,
+        "width": 112,
+        "height": 112
+      },
+      "224": {
+        "url": "/media/h/clipboard-icon-224-8ca77894.webp",
+        "bytes": 31458,
+        "width": 224,
+        "height": 224
+      }
+    },
+    "pdf-reader-icon": {
+      "28": {
+        "url": "/media/h/pdf-reader-icon-28-8f1f1c04.webp",
+        "bytes": 1152,
+        "width": 28,
+        "height": 28
+      },
+      "32": {
+        "url": "/media/h/pdf-reader-icon-32-33c0735b.png",
+        "bytes": 2073,
+        "width": 32,
+        "height": 32
+      },
+      "56": {
+        "url": "/media/h/pdf-reader-icon-56-29a2a889.webp",
+        "bytes": 3164,
+        "width": 56,
+        "height": 56
+      },
+      "112": {
+        "url": "/media/h/pdf-reader-icon-112-dfa1ca67.webp",
+        "bytes": 8988,
+        "width": 112,
+        "height": 112
+      },
+      "224": {
+        "url": "/media/h/pdf-reader-icon-224-d639de49.webp",
+        "bytes": 27980,
+        "width": 224,
+        "height": 224
+      }
+    },
+    "jiyi-icon": {
+      "28": {
+        "url": "/media/h/jiyi-icon-28-c122523f.webp",
+        "bytes": 1532,
+        "width": 28,
+        "height": 28
+      },
+      "32": {
+        "url": "/media/h/jiyi-icon-32-c45ef6f0.png",
+        "bytes": 2478,
+        "width": 32,
+        "height": 32
+      },
+      "56": {
+        "url": "/media/h/jiyi-icon-56-53abaa4f.webp",
+        "bytes": 3860,
+        "width": 56,
+        "height": 56
+      },
+      "112": {
+        "url": "/media/h/jiyi-icon-112-82098b88.webp",
+        "bytes": 10776,
+        "width": 112,
+        "height": 112
+      },
+      "224": {
+        "url": "/media/h/jiyi-icon-224-0b1f6f6f.webp",
+        "bytes": 31832,
+        "width": 224,
+        "height": 224
+      }
+    },
+    "agentkey-owl": {
+      "72": {
+        "url": "/media/h/agentkey-owl-72-8cb25171.webp",
+        "bytes": 5840,
+        "width": 72,
+        "height": 72
+      },
+      "144": {
+        "url": "/media/h/agentkey-owl-144-0c02a1db.webp",
+        "bytes": 14366,
+        "width": 144,
+        "height": 144
+      },
+      "148": {
+        "url": "/media/h/agentkey-owl-148-a1c94e78.webp",
+        "bytes": 15022,
+        "width": 148,
+        "height": 148
+      },
+      "296": {
+        "url": "/media/h/agentkey-owl-296-41c509b2.webp",
+        "bytes": 42992,
+        "width": 296,
+        "height": 296
+      }
+    },
+    "splatty-chameleon": {
+      "72": {
+        "url": "/media/h/splatty-chameleon-72-307baebe.webp",
+        "bytes": 6624,
+        "width": 72,
+        "height": 72
+      },
+      "144": {
+        "url": "/media/h/splatty-chameleon-144-7166d916.webp",
+        "bytes": 17100,
+        "width": 144,
+        "height": 144
+      },
+      "148": {
+        "url": "/media/h/splatty-chameleon-148-dbc4d8f9.webp",
+        "bytes": 17496,
+        "width": 148,
+        "height": 148
+      },
+      "296": {
+        "url": "/media/h/splatty-chameleon-296-d5e2363e.webp",
+        "bytes": 43878,
+        "width": 296,
+        "height": 296
+      }
+    },
+    "letterbee": {
+      "72": {
+        "url": "/media/h/letterbee-72-bc6c0951.webp",
+        "bytes": 5880,
+        "width": 72,
+        "height": 72
+      },
+      "144": {
+        "url": "/media/h/letterbee-144-1ce15f58.webp",
+        "bytes": 14212,
+        "width": 144,
+        "height": 144
+      },
+      "148": {
+        "url": "/media/h/letterbee-148-dea5e38c.webp",
+        "bytes": 14716,
+        "width": 148,
+        "height": 148
+      },
+      "296": {
+        "url": "/media/h/letterbee-296-590b11ab.webp",
+        "bytes": 39232,
+        "width": 296,
+        "height": 296
+      }
+    },
+    "clipboard-kangaroo": {
+      "72": {
+        "url": "/media/h/clipboard-kangaroo-72-a722c4e2.webp",
+        "bytes": 5918,
+        "width": 72,
+        "height": 72
+      },
+      "144": {
+        "url": "/media/h/clipboard-kangaroo-144-db713830.webp",
+        "bytes": 15520,
+        "width": 144,
+        "height": 144
+      },
+      "148": {
+        "url": "/media/h/clipboard-kangaroo-148-efeb5244.webp",
+        "bytes": 15988,
+        "width": 148,
+        "height": 148
+      },
+      "296": {
+        "url": "/media/h/clipboard-kangaroo-296-cc7defdc.webp",
+        "bytes": 40940,
+        "width": 296,
+        "height": 296
+      }
+    },
+    "pdf-reader-bookworm": {
+      "72": {
+        "url": "/media/h/pdf-reader-bookworm-72-651474f1.webp",
+        "bytes": 6864,
+        "width": 72,
+        "height": 72
+      },
+      "144": {
+        "url": "/media/h/pdf-reader-bookworm-144-53fc8d64.webp",
+        "bytes": 17140,
+        "width": 144,
+        "height": 144
+      },
+      "148": {
+        "url": "/media/h/pdf-reader-bookworm-148-bac3e8ed.webp",
+        "bytes": 17860,
+        "width": 148,
+        "height": 148
+      },
+      "296": {
+        "url": "/media/h/pdf-reader-bookworm-296-b1537d64.webp",
+        "bytes": 47124,
+        "width": 296,
+        "height": 296
+      }
+    },
+    "jiyi-elephant": {
+      "72": {
+        "url": "/media/h/jiyi-elephant-72-1d3dc42a.webp",
+        "bytes": 5630,
+        "width": 72,
+        "height": 72
+      },
+      "144": {
+        "url": "/media/h/jiyi-elephant-144-e4ab41e4.webp",
+        "bytes": 14106,
+        "width": 144,
+        "height": 144
+      },
+      "148": {
+        "url": "/media/h/jiyi-elephant-148-b66b1cb2.webp",
+        "bytes": 14584,
+        "width": 148,
+        "height": 148
+      },
+      "296": {
+        "url": "/media/h/jiyi-elephant-296-d2c5a0a7.webp",
+        "bytes": 38874,
+        "width": 296,
+        "height": 296
+      }
+    },
+    "stow-squirrel": {
+      "72": {
+        "url": "/media/h/stow-squirrel-72-e2a4fc10.webp",
+        "bytes": 6712,
+        "width": 72,
+        "height": 72
+      },
+      "144": {
+        "url": "/media/h/stow-squirrel-144-b6f478b7.webp",
+        "bytes": 16972,
+        "width": 144,
+        "height": 144
+      },
+      "148": {
+        "url": "/media/h/stow-squirrel-148-f1a299ef.webp",
+        "bytes": 17502,
+        "width": 148,
+        "height": 148
+      },
+      "296": {
+        "url": "/media/h/stow-squirrel-296-db2682bd.webp",
+        "bytes": 46382,
+        "width": 296,
+        "height": 296
+      }
+    },
+    "mijiabar-swallow": {
+      "72": {
+        "url": "/media/h/mijiabar-swallow-72-131e7f71.webp",
+        "bytes": 4444,
+        "width": 72,
+        "height": 72
+      },
+      "144": {
+        "url": "/media/h/mijiabar-swallow-144-48849d6c.webp",
+        "bytes": 11276,
+        "width": 144,
+        "height": 144
+      },
+      "148": {
+        "url": "/media/h/mijiabar-swallow-148-75877c6f.webp",
+        "bytes": 11702,
+        "width": 148,
+        "height": 148
+      },
+      "296": {
+        "url": "/media/h/mijiabar-swallow-296-93570cc2.webp",
+        "bytes": 31764,
+        "width": 296,
+        "height": 296
+      }
+    },
+    "mijiabar-icon": {
+      "28": {
+        "url": "/media/h/mijiabar-icon-28-402387cf.webp",
+        "bytes": 1346,
+        "width": 28,
+        "height": 28
+      },
+      "56": {
+        "url": "/media/h/mijiabar-icon-56-0236c943.webp",
+        "bytes": 2944,
+        "width": 56,
+        "height": 56
+      },
+      "96": {
+        "url": "/media/h/mijiabar-icon-96-2742be69.webp",
+        "bytes": 6226,
+        "width": 96,
+        "height": 96
+      },
+      "112": {
+        "url": "/media/h/mijiabar-icon-112-e7855121.webp",
+        "bytes": 7574,
+        "width": 112,
+        "height": 112
+      },
+      "192": {
+        "url": "/media/h/mijiabar-icon-192-febdde9e.webp",
+        "bytes": 17954,
+        "width": 192,
+        "height": 192
+      },
+      "224": {
+        "url": "/media/h/mijiabar-icon-224-5c9933a2.webp",
+        "bytes": 21844,
+        "width": 224,
+        "height": 224
+      }
+    },
+    "octoshot-icon": {
+      "28": {
+        "url": "/media/h/octoshot-icon-28-6650a13f.webp",
+        "bytes": 1298,
+        "width": 28,
+        "height": 28
+      },
+      "56": {
+        "url": "/media/h/octoshot-icon-56-05cce980.webp",
+        "bytes": 2646,
+        "width": 56,
+        "height": 56
+      },
+      "72": {
+        "url": "/media/h/octoshot-icon-72-478b822f.webp",
+        "bytes": 3976,
+        "width": 72,
+        "height": 72
+      },
+      "88": {
+        "url": "/media/h/octoshot-icon-88-51850e5b.webp",
+        "bytes": 4628,
+        "width": 88,
+        "height": 88
+      },
+      "112": {
+        "url": "/media/h/octoshot-icon-112-5430fd1a.webp",
+        "bytes": 6098,
+        "width": 112,
+        "height": 112
+      },
+      "144": {
+        "url": "/media/h/octoshot-icon-144-83a8e4f3.webp",
+        "bytes": 7998,
+        "width": 144,
+        "height": 144
+      },
+      "168": {
+        "url": "/media/h/octoshot-icon-168-e49207aa.webp",
+        "bytes": 9276,
+        "width": 168,
+        "height": 168
+      },
+      "176": {
+        "url": "/media/h/octoshot-icon-176-d599e807.webp",
+        "bytes": 9916,
+        "width": 176,
+        "height": 176
+      },
+      "336": {
+        "url": "/media/h/octoshot-icon-336-325d6a1c.webp",
+        "bytes": 20032,
+        "width": 336,
+        "height": 336
+      }
+    },
+    "beastry-mark": {
+      "28": {
+        "url": "/media/h/beastry-mark-28-53f4390d.webp",
+        "bytes": 506,
+        "width": 28,
+        "height": 28
+      },
+      "56": {
+        "url": "/media/h/beastry-mark-56-c18c3f96.webp",
+        "bytes": 1218,
+        "width": 56,
+        "height": 56
+      }
+    }
+  },
+  "stowOneX": {
+    "grid": [
+      {
+        "url": "/media/h/stow-grid-light-1120-484612b2.webp",
+        "bytes": 43460,
+        "width": 1120,
+        "height": 724
+      },
+      {
+        "url": "/media/h/stow-grid-dark-1120-5715d0e5.webp",
+        "bytes": 45184,
+        "width": 1120,
+        "height": 724
+      }
+    ],
+    "steps": [
+      {
+        "url": "/media/h/stow-steps-light-1120-55ae792e.webp",
+        "bytes": 43484,
+        "width": 1120,
+        "height": 729
+      },
+      {
+        "url": "/media/h/stow-steps-dark-1120-158f1c6a.webp",
+        "bytes": 45352,
+        "width": 1120,
+        "height": 729
+      }
+    ],
+    "editing": [
+      {
+        "url": "/media/h/stow-editing-light-1120-224722ce.webp",
+        "bytes": 67670,
+        "width": 1120,
+        "height": 729
+      },
+      {
+        "url": "/media/h/stow-editing-dark-1120-163d8c7d.webp",
+        "bytes": 69336,
+        "width": 1120,
+        "height": 729
+      }
+    ],
+    "tour-install-1": [
+      {
+        "url": "/media/h/stow-tour-install-1-light-1000-f9e596fe.webp",
+        "bytes": 38896,
+        "width": 1000,
+        "height": 751
+      },
+      {
+        "url": "/media/h/stow-tour-install-1-dark-1000-32c74a64.webp",
+        "bytes": 42090,
+        "width": 1000,
+        "height": 751
+      }
+    ],
+    "tour-install-2": [
+      {
+        "url": "/media/h/stow-tour-install-2-light-1000-b17660d7.webp",
+        "bytes": 42204,
+        "width": 1000,
+        "height": 751
+      },
+      {
+        "url": "/media/h/stow-tour-install-2-dark-1000-098d1ea0.webp",
+        "bytes": 45424,
+        "width": 1000,
+        "height": 751
+      }
+    ],
+    "tour-install-3": [
+      {
+        "url": "/media/h/stow-tour-install-3-light-1000-1fe33400.webp",
+        "bytes": 42870,
+        "width": 1000,
+        "height": 751
+      },
+      {
+        "url": "/media/h/stow-tour-install-3-dark-1000-9d8a6f70.webp",
+        "bytes": 45340,
+        "width": 1000,
+        "height": 751
+      }
+    ],
+    "tour-install-4": [
+      {
+        "url": "/media/h/stow-tour-install-4-light-1000-354ed964.webp",
+        "bytes": 39928,
+        "width": 1000,
+        "height": 751
+      },
+      {
+        "url": "/media/h/stow-tour-install-4-dark-1000-aaf114bd.webp",
+        "bytes": 42260,
+        "width": 1000,
+        "height": 751
+      }
+    ],
+    "tour-install-5": [
+      {
+        "url": "/media/h/stow-tour-install-5-light-1000-009bdb31.webp",
+        "bytes": 41962,
+        "width": 1000,
+        "height": 751
+      },
+      {
+        "url": "/media/h/stow-tour-install-5-dark-1000-3a072798.webp",
+        "bytes": 45332,
+        "width": 1000,
+        "height": 751
+      }
+    ],
+    "tour-pack-1": [
+      {
+        "url": "/media/h/stow-tour-pack-1-light-1000-f8d54a9a.webp",
+        "bytes": 60316,
+        "width": 1000,
+        "height": 989
+      },
+      {
+        "url": "/media/h/stow-tour-pack-1-dark-1000-90e58b47.webp",
+        "bytes": 62686,
+        "width": 1000,
+        "height": 989
+      }
+    ],
+    "tour-pack-2": [
+      {
+        "url": "/media/h/stow-tour-pack-2-light-1000-24002039.webp",
+        "bytes": 58186,
+        "width": 1000,
+        "height": 989
+      },
+      {
+        "url": "/media/h/stow-tour-pack-2-dark-1000-28f98034.webp",
+        "bytes": 61326,
+        "width": 1000,
+        "height": 989
+      }
+    ],
+    "tour-pack-3": [
+      {
+        "url": "/media/h/stow-tour-pack-3-light-1000-bf9a5481.webp",
+        "bytes": 62362,
+        "width": 1000,
+        "height": 989
+      },
+      {
+        "url": "/media/h/stow-tour-pack-3-dark-1000-5fc47e2e.webp",
+        "bytes": 64996,
+        "width": 1000,
+        "height": 989
+      }
+    ],
+    "tour-pack-4": [
+      {
+        "url": "/media/h/stow-tour-pack-4-light-1000-b6e35e97.webp",
+        "bytes": 47756,
+        "width": 1000,
+        "height": 989
+      },
+      {
+        "url": "/media/h/stow-tour-pack-4-dark-1000-caa526fb.webp",
+        "bytes": 50436,
+        "width": 1000,
+        "height": 989
+      }
+    ],
+    "tour-pack-5": [
+      {
+        "url": "/media/h/stow-tour-pack-5-light-1000-f54acc77.webp",
+        "bytes": 48138,
+        "width": 1000,
+        "height": 989
+      },
+      {
+        "url": "/media/h/stow-tour-pack-5-dark-1000-a094935a.webp",
+        "bytes": 50812,
+        "width": 1000,
+        "height": 989
+      }
+    ],
+    "tray": [
+      {
+        "url": "/media/h/stow-tray-light-330-6efb2bf5.webp",
+        "bytes": 11994,
+        "width": 330,
+        "height": 463
+      },
+      {
+        "url": "/media/h/stow-tray-dark-330-b4d678c7.webp",
+        "bytes": 12500,
+        "width": 330,
+        "height": 463
+      }
+    ]
+  },
+  "stowBoth": {
+    "glance": {
+      "light": [
+        {
+          "url": "/media/h/stow-glance-light-400-5aa95413.webp",
+          "bytes": 10554,
+          "width": 400,
+          "height": 443
+        },
+        {
+          "url": "/media/h/stow-glance-light-800-64f1c1f0.webp",
+          "bytes": 26380,
+          "width": 800,
+          "height": 887
+        }
+      ],
+      "dark": [
+        {
+          "url": "/media/h/stow-glance-dark-400-62827403.webp",
+          "bytes": 10952,
+          "width": 400,
+          "height": 443
+        },
+        {
+          "url": "/media/h/stow-glance-dark-800-eeb49076.webp",
+          "bytes": 27598,
+          "width": 800,
+          "height": 887
+        }
+      ]
+    },
+    "recents": {
+      "light": [
+        {
+          "url": "/media/h/stow-recents-light-560-80b33e4d.webp",
+          "bytes": 19510,
+          "width": 560,
+          "height": 554
+        },
+        {
+          "url": "/media/h/stow-recents-light-1120-43f8cd8c.webp",
+          "bytes": 70672,
+          "width": 1120,
+          "height": 1108
+        }
+      ],
+      "dark": [
+        {
+          "url": "/media/h/stow-recents-dark-560-003c32bc.webp",
+          "bytes": 20358,
+          "width": 560,
+          "height": 554
+        },
+        {
+          "url": "/media/h/stow-recents-dark-1120-6fc1a99e.webp",
+          "bytes": 72690,
+          "width": 1120,
+          "height": 1108
+        }
+      ]
+    },
+    "quicklook": {
+      "light": [
+        {
+          "url": "/media/h/stow-quicklook-light-560-1bdb40bb.webp",
+          "bytes": 18908,
+          "width": 560,
+          "height": 465
+        },
+        {
+          "url": "/media/h/stow-quicklook-light-1120-6edf4586.webp",
+          "bytes": 70834,
+          "width": 1120,
+          "height": 929
+        }
+      ],
+      "dark": [
+        {
+          "url": "/media/h/stow-quicklook-dark-560-8ea91eef.webp",
+          "bytes": 19140,
+          "width": 560,
+          "height": 465
+        },
+        {
+          "url": "/media/h/stow-quicklook-dark-1120-85db537a.webp",
+          "bytes": 73220,
+          "width": 1120,
+          "height": 929
+        }
+      ]
+    }
+  },
+  "demo": {
+    "lighthouse": {
+      "20": {
+        "url": "/media/h/stow-demo-lighthouse-20-6f812bba.webp",
+        "bytes": 192,
+        "width": 20,
+        "height": 13
+      },
+      "40": {
+        "url": "/media/h/stow-demo-lighthouse-40-2cd9a12c.webp",
+        "bytes": 424,
+        "width": 40,
+        "height": 27
+      },
+      "210": {
+        "url": "/media/h/stow-demo-lighthouse-210-6485e23e.webp",
+        "bytes": 4486,
+        "width": 210,
+        "height": 140
+      },
+      "420": {
+        "url": "/media/h/stow-demo-lighthouse-420-161753fb.webp",
+        "bytes": 13022,
+        "width": 420,
+        "height": 280
+      }
+    },
+    "pier": {
+      "20": {
+        "url": "/media/h/stow-demo-pier-20-2465b18f.webp",
+        "bytes": 176,
+        "width": 20,
+        "height": 13
+      },
+      "40": {
+        "url": "/media/h/stow-demo-pier-40-dbe13dff.webp",
+        "bytes": 418,
+        "width": 40,
+        "height": 27
+      },
+      "210": {
+        "url": "/media/h/stow-demo-pier-210-3aae5635.webp",
+        "bytes": 3548,
+        "width": 210,
+        "height": 140
+      },
+      "420": {
+        "url": "/media/h/stow-demo-pier-420-38ecbeae.webp",
+        "bytes": 9528,
+        "width": 420,
+        "height": 280
+      }
+    },
+    "night": {
+      "20": {
+        "url": "/media/h/stow-demo-night-20-69c76cfb.webp",
+        "bytes": 188,
+        "width": 20,
+        "height": 13
+      },
+      "40": {
+        "url": "/media/h/stow-demo-night-40-9f098cd3.webp",
+        "bytes": 438,
+        "width": 40,
+        "height": 27
+      },
+      "210": {
+        "url": "/media/h/stow-demo-night-210-86261008.webp",
+        "bytes": 5542,
+        "width": 210,
+        "height": 140
+      },
+      "420": {
+        "url": "/media/h/stow-demo-night-420-f6ab48f4.webp",
+        "bytes": 16538,
+        "width": 420,
+        "height": 280
+      }
+    },
+    "rope": {
+      "20": {
+        "url": "/media/h/stow-demo-rope-20-5dc49582.webp",
+        "bytes": 216,
+        "width": 20,
+        "height": 13
+      },
+      "40": {
+        "url": "/media/h/stow-demo-rope-40-dc094c7c.webp",
+        "bytes": 648,
+        "width": 40,
+        "height": 27
+      },
+      "210": {
+        "url": "/media/h/stow-demo-rope-210-4c5e2917.webp",
+        "bytes": 7242,
+        "width": 210,
+        "height": 140
+      },
+      "420": {
+        "url": "/media/h/stow-demo-rope-420-81b6a693.webp",
+        "bytes": 23292,
+        "width": 420,
+        "height": 280
+      }
+    },
+    "doc": {
+      "20": {
+        "url": "/media/h/stow-demo-doc-20-1a14c9c6.webp",
+        "bytes": 178,
+        "width": 20,
+        "height": 13
+      },
+      "40": {
+        "url": "/media/h/stow-demo-doc-40-77b739f0.webp",
+        "bytes": 418,
+        "width": 40,
+        "height": 27
+      },
+      "210": {
+        "url": "/media/h/stow-demo-doc-210-949ac621.webp",
+        "bytes": 3952,
+        "width": 210,
+        "height": 140
+      },
+      "420": {
+        "url": "/media/h/stow-demo-doc-420-49ad8443.webp",
+        "bytes": 11214,
+        "width": 420,
+        "height": 280
+      }
+    }
+  },
+  "shot": {
+    "en": {
+      "hero": [
+        {
+          "url": "/media/h/octoshot-en-hero-920-0c40e4eb.webp",
+          "bytes": 16616,
+          "width": 920,
+          "height": 575
+        },
+        {
+          "url": "/media/h/octoshot-en-hero-1840-8bde563d.webp",
+          "bytes": 41782,
+          "width": 1840,
+          "height": 1150
+        }
+      ],
+      "capture-modebar": [
+        {
+          "url": "/media/h/octoshot-en-capture-modebar-420-1f8036a4.webp",
+          "bytes": 4130,
+          "width": 420,
+          "height": 262
+        },
+        {
+          "url": "/media/h/octoshot-en-capture-modebar-840-ed19f596.webp",
+          "bytes": 10734,
+          "width": 840,
+          "height": 525
+        }
+      ],
+      "quick-access-stack": [
+        {
+          "url": "/media/h/octoshot-en-quick-access-stack-420-80de5a5f.webp",
+          "bytes": 6106,
+          "width": 420,
+          "height": 262
+        },
+        {
+          "url": "/media/h/octoshot-en-quick-access-stack-840-6d08ab2b.webp",
+          "bytes": 15692,
+          "width": 840,
+          "height": 525
+        }
+      ],
+      "annotate": [
+        {
+          "url": "/media/h/octoshot-en-annotate-420-996b53e0.webp",
+          "bytes": 4456,
+          "width": 420,
+          "height": 262
+        },
+        {
+          "url": "/media/h/octoshot-en-annotate-840-34fdb035.webp",
+          "bytes": 10222,
+          "width": 840,
+          "height": 525
+        }
+      ],
+      "settings-shortcuts": [
+        {
+          "url": "/media/h/octoshot-en-settings-shortcuts-420-ad8ecc0b.webp",
+          "bytes": 3314,
+          "width": 420,
+          "height": 262
+        },
+        {
+          "url": "/media/h/octoshot-en-settings-shortcuts-840-79bdaac0.webp",
+          "bytes": 9186,
+          "width": 840,
+          "height": 525
+        }
+      ],
+      "ocr": [
+        {
+          "url": "/media/h/octoshot-en-ocr-420-cc0a9d29.webp",
+          "bytes": 3742,
+          "width": 420,
+          "height": 262
+        },
+        {
+          "url": "/media/h/octoshot-en-ocr-840-7b53f713.webp",
+          "bytes": 9424,
+          "width": 840,
+          "height": 525
+        }
+      ]
+    },
+    "zh": {
+      "hero": [
+        {
+          "url": "/media/h/octoshot-zh-hero-920-9bc74a5a.webp",
+          "bytes": 15618,
+          "width": 920,
+          "height": 575
+        },
+        {
+          "url": "/media/h/octoshot-zh-hero-1840-0793ab62.webp",
+          "bytes": 38946,
+          "width": 1840,
+          "height": 1150
+        }
+      ],
+      "capture-modebar": [
+        {
+          "url": "/media/h/octoshot-zh-capture-modebar-420-39e55545.webp",
+          "bytes": 4188,
+          "width": 420,
+          "height": 262
+        },
+        {
+          "url": "/media/h/octoshot-zh-capture-modebar-840-a0c909ca.webp",
+          "bytes": 10712,
+          "width": 840,
+          "height": 525
+        }
+      ],
+      "quick-access-stack": [
+        {
+          "url": "/media/h/octoshot-zh-quick-access-stack-420-b59732dd.webp",
+          "bytes": 6210,
+          "width": 420,
+          "height": 262
+        },
+        {
+          "url": "/media/h/octoshot-zh-quick-access-stack-840-902944a6.webp",
+          "bytes": 15612,
+          "width": 840,
+          "height": 525
+        }
+      ],
+      "annotate": [
+        {
+          "url": "/media/h/octoshot-zh-annotate-420-c7711f71.webp",
+          "bytes": 4408,
+          "width": 420,
+          "height": 262
+        },
+        {
+          "url": "/media/h/octoshot-zh-annotate-840-328f3d46.webp",
+          "bytes": 10146,
+          "width": 840,
+          "height": 525
+        }
+      ],
+      "settings-shortcuts": [
+        {
+          "url": "/media/h/octoshot-zh-settings-shortcuts-420-6b6dd734.webp",
+          "bytes": 3262,
+          "width": 420,
+          "height": 262
+        },
+        {
+          "url": "/media/h/octoshot-zh-settings-shortcuts-840-e87148cd.webp",
+          "bytes": 8512,
+          "width": 840,
+          "height": 525
+        }
+      ],
+      "ocr": [
+        {
+          "url": "/media/h/octoshot-zh-ocr-420-f0cde005.webp",
+          "bytes": 3788,
+          "width": 420,
+          "height": 262
+        },
+        {
+          "url": "/media/h/octoshot-zh-ocr-840-5fc0b2fc.webp",
+          "bytes": 9194,
+          "width": 840,
+          "height": 525
+        }
+      ]
+    }
+  },
+  "homeHero": {
+    "en": [
+      {
+        "url": "/media/h/octoshot-en-hero-home-640-6f423218.webp",
+        "bytes": 10000,
+        "width": 640,
+        "height": 400
+      },
+      {
+        "url": "/media/h/octoshot-en-hero-home-1280-641f17c3.webp",
+        "bytes": 25664,
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "zh": [
+      {
+        "url": "/media/h/octoshot-zh-hero-home-640-cab055ec.webp",
+        "bytes": 9204,
+        "width": 640,
+        "height": 400
+      },
+      {
+        "url": "/media/h/octoshot-zh-hero-home-1280-f62e2ed1.webp",
+        "bytes": 24510,
+        "width": 1280,
+        "height": 800
+      }
+    ]
+  },
+  "redirects": [
+    "/media/agentkey-icon.png /media/h/agentkey-icon-224-5cfb9e52.webp 301",
+    "/media/splatty-icon.png /media/h/splatty-icon-224-2155feea.webp 301",
+    "/media/letterbee-icon.png /media/h/letterbee-icon-224-e62e0e43.webp 301",
+    "/media/clipboard-icon.png /media/h/clipboard-icon-224-8ca77894.webp 301",
+    "/media/pdf-reader-icon.png /media/h/pdf-reader-icon-224-d639de49.webp 301",
+    "/media/jiyi-icon.png /media/h/jiyi-icon-224-0b1f6f6f.webp 301",
+    "/media/agentkey-owl.png /media/h/agentkey-owl-296-41c509b2.webp 301",
+    "/media/splatty-chameleon.png /media/h/splatty-chameleon-296-d5e2363e.webp 301",
+    "/media/letterbee.png /media/h/letterbee-296-590b11ab.webp 301",
+    "/media/clipboard-kangaroo.png /media/h/clipboard-kangaroo-296-cc7defdc.webp 301",
+    "/media/pdf-reader-bookworm.png /media/h/pdf-reader-bookworm-296-b1537d64.webp 301",
+    "/media/jiyi-elephant.png /media/h/jiyi-elephant-296-d2c5a0a7.webp 301",
+    "/stow/assets/beastry-mark.jpg /media/h/beastry-mark-56-c18c3f96.webp 301",
+    "/octoshot/brand/icon-512.png /media/h/octoshot-icon-336-325d6a1c.webp 301",
+    "/stow/assets/glance-light.webp /media/h/stow-glance-light-800-64f1c1f0.webp 301",
+    "/stow/assets/glance-dark.webp /media/h/stow-glance-dark-800-eeb49076.webp 301",
+    "/stow/assets/recents-light.webp /media/h/stow-recents-light-1120-43f8cd8c.webp 301",
+    "/stow/assets/recents-dark.webp /media/h/stow-recents-dark-1120-6fc1a99e.webp 301",
+    "/stow/assets/quicklook-light.webp /media/h/stow-quicklook-light-1120-6edf4586.webp 301",
+    "/stow/assets/quicklook-dark.webp /media/h/stow-quicklook-dark-1120-85db537a.webp 301",
+    "/stow/assets/demo/lighthouse.webp /media/h/stow-demo-lighthouse-420-161753fb.webp 301",
+    "/stow/assets/demo/pier.webp /media/h/stow-demo-pier-420-38ecbeae.webp 301",
+    "/stow/assets/demo/night.webp /media/h/stow-demo-night-420-f6ab48f4.webp 301",
+    "/stow/assets/demo/rope.webp /media/h/stow-demo-rope-420-81b6a693.webp 301",
+    "/stow/assets/demo/doc.webp /media/h/stow-demo-doc-420-49ad8443.webp 301",
+    "/octoshot/screenshots/en/hero-web.webp /media/h/octoshot-en-hero-920-0c40e4eb.webp 301",
+    "/octoshot/screenshots/en/hero.webp /media/h/octoshot-en-hero-1840-8bde563d.webp 301",
+    "/octoshot/screenshots/en/capture-modebar-web.webp /media/h/octoshot-en-capture-modebar-420-1f8036a4.webp 301",
+    "/octoshot/screenshots/en/capture-modebar.webp /media/h/octoshot-en-capture-modebar-840-ed19f596.webp 301",
+    "/octoshot/screenshots/en/quick-access-stack-web.webp /media/h/octoshot-en-quick-access-stack-420-80de5a5f.webp 301",
+    "/octoshot/screenshots/en/quick-access-stack.webp /media/h/octoshot-en-quick-access-stack-840-6d08ab2b.webp 301",
+    "/octoshot/screenshots/en/annotate-web.webp /media/h/octoshot-en-annotate-420-996b53e0.webp 301",
+    "/octoshot/screenshots/en/annotate.webp /media/h/octoshot-en-annotate-840-34fdb035.webp 301",
+    "/octoshot/screenshots/en/settings-shortcuts-web.webp /media/h/octoshot-en-settings-shortcuts-420-ad8ecc0b.webp 301",
+    "/octoshot/screenshots/en/settings-shortcuts.webp /media/h/octoshot-en-settings-shortcuts-840-79bdaac0.webp 301",
+    "/octoshot/screenshots/en/ocr-web.webp /media/h/octoshot-en-ocr-420-cc0a9d29.webp 301",
+    "/octoshot/screenshots/en/ocr.webp /media/h/octoshot-en-ocr-840-7b53f713.webp 301",
+    "/octoshot/screenshots/zh/hero-web.webp /media/h/octoshot-zh-hero-920-9bc74a5a.webp 301",
+    "/octoshot/screenshots/zh/hero.webp /media/h/octoshot-zh-hero-1840-0793ab62.webp 301",
+    "/octoshot/screenshots/zh/capture-modebar-web.webp /media/h/octoshot-zh-capture-modebar-420-39e55545.webp 301",
+    "/octoshot/screenshots/zh/capture-modebar.webp /media/h/octoshot-zh-capture-modebar-840-a0c909ca.webp 301",
+    "/octoshot/screenshots/zh/quick-access-stack-web.webp /media/h/octoshot-zh-quick-access-stack-420-b59732dd.webp 301",
+    "/octoshot/screenshots/zh/quick-access-stack.webp /media/h/octoshot-zh-quick-access-stack-840-902944a6.webp 301",
+    "/octoshot/screenshots/zh/annotate-web.webp /media/h/octoshot-zh-annotate-420-c7711f71.webp 301",
+    "/octoshot/screenshots/zh/annotate.webp /media/h/octoshot-zh-annotate-840-328f3d46.webp 301",
+    "/octoshot/screenshots/zh/settings-shortcuts-web.webp /media/h/octoshot-zh-settings-shortcuts-420-6b6dd734.webp 301",
+    "/octoshot/screenshots/zh/settings-shortcuts.webp /media/h/octoshot-zh-settings-shortcuts-840-e87148cd.webp 301",
+    "/octoshot/screenshots/zh/ocr-web.webp /media/h/octoshot-zh-ocr-420-f0cde005.webp 301",
+    "/octoshot/screenshots/zh/ocr.webp /media/h/octoshot-zh-ocr-840-5fc0b2fc.webp 301"
+  ]
+}
