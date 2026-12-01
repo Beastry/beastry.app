@@ -76,8 +76,14 @@ test('homepage is the approved welcome and a manual product stage', () => {
   assert.match(read('public/mijiabar/index.html'), /Home stuff—tap me\./);
   assert.match(read('public/mijiabar/index.html'), /blue house icon/);
   assert.match(read('public/mijiabar/zh-CN.html'), /蓝色小屋图标/);
-  assert.doesNotMatch(read('public/mijiabar/index.html'), /assets\/icon\.png/);
-  assert.doesNotMatch(read('public/mijiabar/zh-CN.html'), /assets\/icon\.png/);
+  assert.match(read('public/mijiabar/index.html'), /assets\/icon\.png/);
+  assert.match(read('public/mijiabar/zh-CN.html'), /assets\/icon\.png/);
+  assert.doesNotMatch(read('public/mijiabar/index.html'), /mijiabar-swallow-icon/);
+  assert.doesNotMatch(read('public/mijiabar/zh-CN.html'), /mijiabar-swallow-icon/);
+  assert.doesNotMatch(read('src/data/site.ts'), /mijiabar-swallow-icon/);
+  assert.match(read('public/letterbee/index.html'), /letterbee-icon\.svg/);
+  assert.match(read('public/letterbee/index.html'), /\/media\/letterbee\.svg/);
+  assert.notEqual(read('public/media/letterbee-icon.svg'), read('public/media/letterbee.svg'));
   assert.match(read('public/stow/favicon.svg'), /<svg/);
   for (const file of ['stow-squirrel.png', 'mijiabar-swallow.png', 'octoshot-yijiang.png']) {
     const bytes = readFileSync(new URL(`../public/media/${file}`, import.meta.url));
