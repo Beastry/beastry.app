@@ -33,7 +33,8 @@ test('homepage is the approved welcome and a manual product stage', () => {
   assert.match(stage, /mijiabarSwallow\.webp380/);
   assert.match(mascots, /\/media\/h\/stow-squirrel-5020f357\.png/);
   assert.match(mascots, /\/media\/h\/stow-squirrel-220-d01b53e4\.webp/);
-  assert.match(mascots, /\/media\/stow-squirrel-440\.webp/);
+  assert.match(mascots, /\/media\/h\/stow-squirrel-440-125af271\.webp/);
+  assert.doesNotMatch(mascots, /webp440: '\/media\/stow-squirrel-440\.webp'/);
   assert.match(mascots, /\/media\/h\/mijiabar-swallow-e2a2c5ca\.png/);
   assert.match(mascots, /\/media\/h\/mijiabar-swallow-190-17e8a13dc3b5\.webp/);
   assert.match(mascots, /\/media\/mijiabar-swallow-380\.webp/);
@@ -43,8 +44,8 @@ test('homepage is the approved welcome and a manual product stage', () => {
   for (const file of [
     '/stow/assets/grid-light.webp',
     '/media/mijiabar-list-light.webp',
-    '/octoshot/screenshots/zh/hero-web.webp',
-    '/octoshot/screenshots/en/hero-web.webp',
+    '/media/h/octoshot-zh-hero-home-640-cab055ec.webp',
+    '/media/h/octoshot-en-hero-home-640-6f423218.webp',
     'Stow-0.1.13.dmg',
     'MijiaBar-0.1.16.dmg',
     'Octoshot-v0.3.3-macOS.dmg',
@@ -88,11 +89,16 @@ test('homepage is the approved welcome and a manual product stage', () => {
   assert.match(read('public/mijiabar/zh-CN.html'), /蓝色小屋图标/);
   assert.match(read('public/mijiabar/index.html'), /assets\/icon\.png/);
   assert.match(read('public/mijiabar/zh-CN.html'), /assets\/icon\.png/);
+  assert.match(read('public/mijiabar/index.html'), /rel="icon"[^>]*href="\/mijiabar\/assets\/icon\.png"/);
+  assert.match(data, /octoshot-zh-hero-home-640-/);
+  assert.match(data, /octoshot-en-hero-home-640-/);
+  assert.match(data, /srcsetEn:/);
   assert.doesNotMatch(read('public/mijiabar/index.html'), /mijiabar-swallow-icon/);
   assert.doesNotMatch(read('public/mijiabar/zh-CN.html'), /mijiabar-swallow-icon/);
   assert.doesNotMatch(read('src/data/site.ts'), /mijiabar-swallow-icon/);
-  assert.match(read('public/letterbee/index.html'), /letterbee-icon\.png/);
-  assert.match(read('public/letterbee/index.html'), /\/media\/letterbee\.png/);
+  assert.match(read('public/letterbee/index.html'), /\/media\/h\/letterbee-icon-28-/);
+  assert.match(read('public/letterbee/index.html'), /\/media\/h\/letterbee-148-/);
+  assert.doesNotMatch(read('public/letterbee/index.html'), /src="\/media\/letterbee-icon\.png"|src="\/media\/letterbee\.png"/);
   assert.notEqual(
     readFileSync(new URL('../public/media/letterbee-icon.png', import.meta.url)).toString('hex'),
     readFileSync(new URL('../public/media/letterbee.png', import.meta.url)).toString('hex'),
@@ -108,6 +114,7 @@ test('homepage is the approved welcome and a manual product stage', () => {
     'brand/mark-440.webp',
     'media/stow-squirrel-220.webp',
     'media/stow-squirrel-440.webp',
+    'media/h/stow-squirrel-440-125af271.webp',
     'media/mijiabar-swallow-190.webp',
     'media/mijiabar-swallow-380.webp',
     'media/octoshot-yijiang-220.webp',

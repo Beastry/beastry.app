@@ -81,7 +81,62 @@
 /media/stow-squirrel.svg /media/h/stow-squirrel-5020f357.png 301
 /media/stow-squirrel.png /media/h/stow-squirrel-5020f357.png 301
 /media/stow-squirrel-220.webp /media/h/stow-squirrel-220-d01b53e4.webp 301
+/media/stow-squirrel-440.webp /media/h/stow-squirrel-440-125af271.webp 301
 /media/mijiabar-swallow.svg /media/h/mijiabar-swallow-e2a2c5ca.png 301
 /media/mijiabar-swallow.png /media/h/mijiabar-swallow-e2a2c5ca.png 301
 /media/mijiabar-swallow-190.webp /media/h/mijiabar-swallow-190-17e8a13dc3b5.webp 301
 # END MASCOT REDIRECTS
+
+# Display-sized copies. scripts/size-page-images.mjs rewrites this block.
+# The previous URL 301s at the origin. The file stays on disk, so a missed redirect is not a 404.
+# BEGIN SIZED REDIRECTS
+/media/agentkey-icon.png /media/h/agentkey-icon-224-5cfb9e52.webp 301
+/media/splatty-icon.png /media/h/splatty-icon-224-2155feea.webp 301
+/media/letterbee-icon.png /media/h/letterbee-icon-224-e62e0e43.webp 301
+/media/clipboard-icon.png /media/h/clipboard-icon-224-8ca77894.webp 301
+/media/pdf-reader-icon.png /media/h/pdf-reader-icon-224-d639de49.webp 301
+/media/jiyi-icon.png /media/h/jiyi-icon-224-0b1f6f6f.webp 301
+/media/agentkey-owl.png /media/h/agentkey-owl-296-41c509b2.webp 301
+/media/splatty-chameleon.png /media/h/splatty-chameleon-296-d5e2363e.webp 301
+/media/letterbee.png /media/h/letterbee-296-590b11ab.webp 301
+/media/clipboard-kangaroo.png /media/h/clipboard-kangaroo-296-cc7defdc.webp 301
+/media/pdf-reader-bookworm.png /media/h/pdf-reader-bookworm-296-b1537d64.webp 301
+/media/jiyi-elephant.png /media/h/jiyi-elephant-296-d2c5a0a7.webp 301
+/stow/assets/beastry-mark.jpg /media/h/beastry-mark-56-c18c3f96.webp 301
+/octoshot/brand/icon-512.png /media/h/octoshot-icon-336-325d6a1c.webp 301
+/stow/assets/glance-light.webp /media/h/stow-glance-light-800-64f1c1f0.webp 301
+/stow/assets/glance-dark.webp /media/h/stow-glance-dark-800-eeb49076.webp 301
+/stow/assets/recents-light.webp /media/h/stow-recents-light-1120-43f8cd8c.webp 301
+/stow/assets/recents-dark.webp /media/h/stow-recents-dark-1120-6fc1a99e.webp 301
+/stow/assets/quicklook-light.webp /media/h/stow-quicklook-light-1120-6edf4586.webp 301
+/stow/assets/quicklook-dark.webp /media/h/stow-quicklook-dark-1120-85db537a.webp 301
+/stow/assets/demo/lighthouse.webp /media/h/stow-demo-lighthouse-420-161753fb.webp 301
+/stow/assets/demo/pier.webp /media/h/stow-demo-pier-420-38ecbeae.webp 301
+/stow/assets/demo/night.webp /media/h/stow-demo-night-420-f6ab48f4.webp 301
+/stow/assets/demo/rope.webp /media/h/stow-demo-rope-420-81b6a693.webp 301
+/stow/assets/demo/doc.webp /media/h/stow-demo-doc-420-49ad8443.webp 301
+/octoshot/screenshots/en/hero-web.webp /media/h/octoshot-en-hero-920-0c40e4eb.webp 301
+/octoshot/screenshots/en/hero.webp /media/h/octoshot-en-hero-1840-8bde563d.webp 301
+/octoshot/screenshots/en/capture-modebar-web.webp /media/h/octoshot-en-capture-modebar-420-1f8036a4.webp 301
+/octoshot/screenshots/en/capture-modebar.webp /media/h/octoshot-en-capture-modebar-840-ed19f596.webp 301
+/octoshot/screenshots/en/quick-access-stack-web.webp /media/h/octoshot-en-quick-access-stack-420-80de5a5f.webp 301
+/octoshot/screenshots/en/quick-access-stack.webp /media/h/octoshot-en-quick-access-stack-840-6d08ab2b.webp 301
+/octoshot/screenshots/en/annotate-web.webp /media/h/octoshot-en-annotate-420-996b53e0.webp 301
+/octoshot/screenshots/en/annotate.webp /media/h/octoshot-en-annotate-840-34fdb035.webp 301
+/octoshot/screenshots/en/settings-shortcuts-web.webp /media/h/octoshot-en-settings-shortcuts-420-ad8ecc0b.webp 301
+/octoshot/screenshots/en/settings-shortcuts.webp /media/h/octoshot-en-settings-shortcuts-840-79bdaac0.webp 301
+/octoshot/screenshots/en/ocr-web.webp /media/h/octoshot-en-ocr-420-cc0a9d29.webp 301
+/octoshot/screenshots/en/ocr.webp /media/h/octoshot-en-ocr-840-7b53f713.webp 301
+/octoshot/screenshots/zh/hero-web.webp /media/h/octoshot-zh-hero-920-9bc74a5a.webp 301
+/octoshot/screenshots/zh/hero.webp /media/h/octoshot-zh-hero-1840-0793ab62.webp 301
+/octoshot/screenshots/zh/capture-modebar-web.webp /media/h/octoshot-zh-capture-modebar-420-39e55545.webp 301
+/octoshot/screenshots/zh/capture-modebar.webp /media/h/octoshot-zh-capture-modebar-840-a0c909ca.webp 301
+/octoshot/screenshots/zh/quick-access-stack-web.webp /media/h/octoshot-zh-quick-access-stack-420-b59732dd.webp 301
+/octoshot/screenshots/zh/quick-access-stack.webp /media/h/octoshot-zh-quick-access-stack-840-902944a6.webp 301
+/octoshot/screenshots/zh/annotate-web.webp /media/h/octoshot-zh-annotate-420-c7711f71.webp 301
+/octoshot/screenshots/zh/annotate.webp /media/h/octoshot-zh-annotate-840-328f3d46.webp 301
+/octoshot/screenshots/zh/settings-shortcuts-web.webp /media/h/octoshot-zh-settings-shortcuts-420-6b6dd734.webp 301
+/octoshot/screenshots/zh/settings-shortcuts.webp /media/h/octoshot-zh-settings-shortcuts-840-e87148cd.webp 301
+/octoshot/screenshots/zh/ocr-web.webp /media/h/octoshot-zh-ocr-420-f0cde005.webp 301
+/octoshot/screenshots/zh/ocr.webp /media/h/octoshot-zh-ocr-840-5fc0b2fc.webp 301
+# END SIZED REDIRECTS

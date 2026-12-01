@@ -49,6 +49,8 @@ export interface ProductShot {
   noteEn?: string;
   /** Responsive copies made by scripts/optimize-images.mjs, used on pages. */
   srcset?: string;
+  /** English-page srcset, when the screenshot differs by language. */
+  srcsetEn?: string;
 }
 
 export type ReleasePattern = 'stow' | 'mijiabar' | 'octoshot';
@@ -323,8 +325,10 @@ export const products: Product[] = [
       source: 'https://github.com/Beastry/Octoshot/blob/main/website/public/brand/logo.svg',
     },
     shot: {
-      src: '/octoshot/screenshots/zh/hero-web.webp',
-      srcEn: '/octoshot/screenshots/en/hero-web.webp',
+      src: '/media/h/octoshot-zh-hero-home-640-cab055ec.webp',
+      srcEn: '/media/h/octoshot-en-hero-home-640-6f423218.webp',
+      srcset: '/media/h/octoshot-zh-hero-home-640-cab055ec.webp 1x, /media/h/octoshot-zh-hero-home-1280-f62e2ed1.webp 2x',
+      srcsetEn: '/media/h/octoshot-en-hero-home-640-6f423218.webp 1x, /media/h/octoshot-en-hero-home-1280-641f17c3.webp 2x',
       width: 1440,
       height: 900,
       altZh: 'Octoshot 官网的捕获界面画面',

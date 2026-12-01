@@ -39,7 +39,7 @@ test('pages request the approved squirrel and swallow bytes under new names', ()
   const expected = {
     stowPng: ['/media/h/stow-squirrel-5020f357.png', '5020f357'],
     stow220: ['/media/h/stow-squirrel-220-d01b53e4.webp', 'd01b53e4'],
-    stow440: ['/media/stow-squirrel-440.webp', '125af271'],
+    stow440: ['/media/h/stow-squirrel-440-125af271.webp', '125af271'],
     swallowPng: ['/media/h/mijiabar-swallow-e2a2c5ca.png', 'e2a2c5ca'],
     swallow190: ['/media/h/mijiabar-swallow-190-17e8a13dc3b5.webp', '17e8a13dc3b5'],
     swallow380: ['/media/mijiabar-swallow-380.webp', '4120eb91'],
@@ -53,6 +53,7 @@ test('pages request the approved squirrel and swallow bytes under new names', ()
   for (const file of [
     'public/media/stow-squirrel.png',
     'public/media/stow-squirrel-220.webp',
+    'public/media/stow-squirrel-440.webp',
     'public/media/mijiabar-swallow.png',
     'public/media/mijiabar-swallow-190.webp',
   ]) {
@@ -63,6 +64,7 @@ test('pages request the approved squirrel and swallow bytes under new names', ()
     ['/media/stow-squirrel.svg', urls.stowPng],
     ['/media/stow-squirrel.png', urls.stowPng],
     ['/media/stow-squirrel-220.webp', urls.stow220],
+    ['/media/stow-squirrel-440.webp', urls.stow440],
     ['/media/mijiabar-swallow.svg', urls.swallowPng],
     ['/media/mijiabar-swallow.png', urls.swallowPng],
     ['/media/mijiabar-swallow-190.webp', urls.swallow190],
@@ -75,8 +77,19 @@ test('pages request the approved squirrel and swallow bytes under new names', ()
     assert.doesNotMatch(html, /src="\/media\/mijiabar-swallow\.png"|src="\/media\/mijiabar-swallow-190\.webp"/, page);
     assert.doesNotMatch(html, /扁平几何|Flat geometric/, page);
   }
-  assert.match(text('public/stow/index.html'), new RegExp(urls.stowPng.replaceAll('/', '\\/')));
-  assert.match(text('public/mijiabar/index.html'), new RegExp(urls.swallowPng.replaceAll('/', '\\/')));
-  assert.match(text('public/mijiabar/zh-CN.html'), new RegExp(urls.swallowPng.replaceAll('/', '\\/')));
+  assert.match(text('public/stow/index.html'), /\/media\/h\/stow-squirrel-148-/);
+  assert.match(text('public/stow/index.html'), /\/media\/h\/stow-squirrel-296-/);
+  assert.doesNotMatch(text('public/stow/index.html'), new RegExp(`src="${urls.stowPng.replaceAll('/', '\\/')}"`));
+  assert.match(text('public/mijiabar/index.html'), /\/media\/h\/mijiabar-swallow-148-/);
+  assert.match(text('public/mijiabar/zh-CN.html'), /\/media\/h\/mijiabar-swallow-148-/);
+  assert.doesNotMatch(text('public/mijiabar/index.html'), new RegExp(`src="${urls.swallowPng.replaceAll('/', '\\/')}"`));
+  assert.doesNotMatch(text('public/mijiabar/zh-CN.html'), new RegExp(`src="${urls.swallowPng.replaceAll('/', '\\/')}"`));
   assert.match(text('public/_headers'), /\/media\/h\/\*[\s\S]*immutable/);
+  const stable440 = createHash('sha256').update(read('public/media/stow-squirrel-440.webp')).digest('hex');
+  const published440 = createHash('sha256').update(read(`public${urls.stow440}`)).digest('hex');
+  assert.equal(published440, '125af27165575f60b32c364a2f68e439ad94f09fe5e3b7ae6f186af8e46b3d30');
+  assert.equal(stable440, published440);
+  assert.doesNotMatch(text('src/data/mascot-urls.ts'), /webp440: '\/media\/stow-squirrel-440\.webp'/);
+  assert.doesNotMatch(text('src/components/ProductStage.astro'), /\/media\/stow-squirrel-440\.webp/);
+  assert.doesNotMatch(text('public/stow/index.html'), /\/media\/stow-squirrel-440\.webp|\/media\/stow-squirrel-220\.webp|\/media\/stow-squirrel\.png/);
 });
