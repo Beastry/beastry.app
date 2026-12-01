@@ -21,7 +21,7 @@ test('Stow page keeps the direct DMG and the latest-release refresh', () => {
   assert.match(html, /Signed and notarized/);
   assert.doesNotMatch(html, /\{\{REPO_URL\}\}/);
   assert.doesNotMatch(html, /docs\/developing\.html/);
-  assert.match(read('public/stow/favicon.svg'), /#F2A057/);
+  assert.match(read('public/stow/favicon.svg'), /#F2A35C/);
   assert.doesNotMatch(read('public/stow/favicon.svg'), /logo-lid/);
 });
 
