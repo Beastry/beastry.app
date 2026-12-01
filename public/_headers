@@ -11,8 +11,15 @@
 /octoshot/_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Images keep their names when replaced, so cache for a week.
+# Names that can be replaced in place stay cacheable for a week, not a year.
+# Do not point a page at one of these and then replace the bytes: the custom-domain
+# CDN will keep the old response until this age expires. Publish a new name instead.
 /brand/*
   Cache-Control: public, max-age=604800
 /media/*
   Cache-Control: public, max-age=604800
+
+# Content-addressed mascot files. The name changes with the bytes, so this can be immutable.
+# Listed after /media/* so this header wins for /media/h/*.
+/media/h/*
+  Cache-Control: public, max-age=31536000, immutable

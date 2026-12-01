@@ -38,10 +38,8 @@
 /octoshot/zh-cn /octoshot/zh/ 301
 /octoshot/zh-cn/ /octoshot/zh/ 301
 # Bilingual intro pages. A language guess lands on the same page. The live URLs are not listed.
-/zh/letterbee /letterbee/ 301
-/zh/letterbee/ /letterbee/ 301
-/en/letterbee /letterbee/ 301
-/en/letterbee/ /letterbee/ 301
+# /zh/letterbee and /en/letterbee are the website intro. They must not 301 to /letterbee/:
+# the Cloudflare zone Worker owns /letterbee and /letterbee/* on the custom domain.
 /zh/agentkey /agentkey/ 301
 /zh/agentkey/ /agentkey/ 301
 /en/agentkey /agentkey/ 301
@@ -64,8 +62,6 @@
 /en/jiyi-mianbao/ /jiyi-mianbao/ 301
 
 # Older preview drawings. The address still resolves and now serves the approved PNG.
-/media/stow-squirrel.svg /media/stow-squirrel.png 301
-/media/mijiabar-swallow.svg /media/mijiabar-swallow.png 301
 /media/letterbee.svg /media/letterbee.png 301
 /media/agentkey-owl.svg /media/agentkey-owl.png 301
 /media/splatty-chameleon.svg /media/splatty-chameleon.png 301
@@ -78,3 +74,14 @@
 /media/clipboard-icon.svg /media/clipboard-icon.png 301
 /media/pdf-reader-icon.svg /media/pdf-reader-icon.png 301
 /media/jiyi-icon.svg /media/jiyi-icon.png 301
+
+# Content-addressed squirrel and swallow files. scripts/optimize-images.mjs rewrites this block.
+# A bookmarked or cached name 301s to the file pages use. It must not 404.
+# BEGIN MASCOT REDIRECTS
+/media/stow-squirrel.svg /media/h/stow-squirrel-5020f357.png 301
+/media/stow-squirrel.png /media/h/stow-squirrel-5020f357.png 301
+/media/stow-squirrel-220.webp /media/h/stow-squirrel-220-d01b53e4.webp 301
+/media/mijiabar-swallow.svg /media/h/mijiabar-swallow-e2a2c5ca.png 301
+/media/mijiabar-swallow.png /media/h/mijiabar-swallow-e2a2c5ca.png 301
+/media/mijiabar-swallow-190.webp /media/h/mijiabar-swallow-190-17e8a13dc3b5.webp 301
+# END MASCOT REDIRECTS

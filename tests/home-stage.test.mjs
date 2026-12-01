@@ -26,9 +26,19 @@ test('homepage is the approved welcome and a manual product stage', () => {
   assert.match(stage, /stopPropagation/);
   assert.match(css, /touch-action:\s*pan-y/);
   assert.match(css, /prefers-reduced-motion[\s\S]*\.stage-track/);
-  for (const file of ['/media/stow-squirrel.png', '/media/mijiabar-swallow.png', '/media/octoshot-yijiang.png']) {
-    assert.match(stage, new RegExp(file.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-  }
+  const mascots = read('src/data/mascot-urls.ts');
+  assert.match(stage, /stowSquirrel\.webp220/);
+  assert.match(stage, /stowSquirrel\.webp440/);
+  assert.match(stage, /mijiabarSwallow\.webp190/);
+  assert.match(stage, /mijiabarSwallow\.webp380/);
+  assert.match(mascots, /\/media\/h\/stow-squirrel-5020f357\.png/);
+  assert.match(mascots, /\/media\/h\/stow-squirrel-220-d01b53e4\.webp/);
+  assert.match(mascots, /\/media\/stow-squirrel-440\.webp/);
+  assert.match(mascots, /\/media\/h\/mijiabar-swallow-e2a2c5ca\.png/);
+  assert.match(mascots, /\/media\/h\/mijiabar-swallow-190-17e8a13dc3b5\.webp/);
+  assert.match(mascots, /\/media\/mijiabar-swallow-380\.webp/);
+  assert.match(stage, /\/media\/octoshot-yijiang\.png/);
+  assert.doesNotMatch(stage, /扁平几何|Flat geometric/);
   const data = read('src/data/site.ts');
   for (const file of [
     '/stow/assets/grid-light.webp',
@@ -111,6 +121,8 @@ test('homepage is the approved welcome and a manual product stage', () => {
 test('developing and on-hold intros keep Neil’s lines and do not invent a download', () => {
   const pages = {
     'public/letterbee/index.html': ['信会到的，慢慢等', 'It’ll arrive. Take the slow way.', '开发中'],
+    'public/zh/letterbee/index.html': ['信会到的，慢慢等', 'It’ll arrive. Take the slow way.', '开发中'],
+    'public/en/letterbee/index.html': ['信会到的，慢慢等', 'It’ll arrive. Take the slow way.', '开发中'],
     'public/agentkey/index.html': ['钥匙在这。先过你这一关。', 'Keys stay here. You approve first.', '尚未安全审计'],
     'public/splatty/index.html': ['转一圈，我记住它。', 'Spin it once—I’ll keep the shape.', '早期脚手架'],
     'public/clipboard/index.html': ['先存着，用的时候再拿。', 'Stash it first. Grab it when you need it.', '暂定名'],
@@ -130,7 +142,10 @@ test('developing and on-hold intros keep Neil’s lines and do not invent a down
   assert.match(read('public/stow/index.html'), /src="favicon\.svg"|\/stow\/favicon\.svg/);
   assert.doesNotMatch(read('public/octoshot/zh/index.html'), /先看清楚再解|家里的，点我就行/);
   const data = read('src/data/site.ts');
-  for (const href of ['/letterbee/', '/agentkey/', '/splatty/', '/clipboard/', '/pdf-reader/', '/jiyi-mianbao/']) {
+  assert.match(data, /href: '\/zh\/letterbee\/'/);
+  assert.match(data, /hrefEn: '\/en\/letterbee\/'/);
+  assert.doesNotMatch(data, /href: '\/letterbee\/'/);
+  for (const href of ['/agentkey/', '/splatty/', '/clipboard/', '/pdf-reader/', '/jiyi-mianbao/']) {
     assert.match(data, new RegExp(`href: '${href.replaceAll('/', '\\/')}'`));
   }
   assert.match(data, /Stow-0\.1\.13\.dmg/);
