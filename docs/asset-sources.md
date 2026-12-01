@@ -57,8 +57,8 @@ Added 2026-11-24 for the approved homepage. These pictures sit beside the three 
 
 | File | Scope |
 | --- | --- |
-| `public/media/stow-squirrel.svg` | Preview drawing of Stow’s squirrel, in the flat geometric style of 一酱. Raster copies are `stow-squirrel.png` and the WebP files below. Only on this website. The app icon stays `public/stow/favicon.svg`. |
-| `public/media/mijiabar-swallow.svg` | Preview drawing of MijiaBar’s barn swallow, same style. Raster copies are `mijiabar-swallow.png` and the WebP files below. It is an illustration beside the copy, not the app icon. |
+| `public/media/stow-squirrel.png` | Preview drawing of Stow’s squirrel, in the flat geometric style of 一酱. Raster copies are `stow-squirrel.png` and the WebP files below. Only on this website. The app icon stays `public/stow/favicon.svg`. |
+| `public/media/mijiabar-swallow.png` | Preview drawing of MijiaBar’s barn swallow, same style. Raster copies are `mijiabar-swallow.png` and the WebP files below. It is an illustration beside the copy, not the app icon. |
 | `public/media/octoshot-yijiang.png` | 一酱, Octoshot’s existing octopus, placed on the Octoshot card. The app mark is still `public/octoshot/brand/logo.svg`. The character design was not redrawn. |
 
 The book, pink rabbit, blue cat, and yellow bear stay the mother brand in `public/brand/mark.jpg`. They are not these three drawings.
@@ -85,26 +85,28 @@ These files were drawn for beastry.app. They were not copied from, and were not 
 
 | Role | File | What it is | Where it is used |
 | --- | --- | --- | --- |
-| Mascot | `public/media/stow-squirrel.svg` | Squirrel leaning over an open archive box. Preview drawing. | Homepage stage and the Stow card. |
+| Mascot | `public/media/stow-squirrel.png` | Squirrel leaning over an open archive box. Preview drawing. | Homepage stage and the Stow card. |
 | App icon | `public/stow/favicon.svg` | Existing box-with-squirrel mark. Unchanged. | Stow page, works rail, works stage, favicon. |
-| Mascot | `public/media/mijiabar-swallow.svg` | Barn swallow in flight. Dark blue back, rust-red throat, cream belly, forked tail. | Homepage stage and the MijiaBar card, beside the copy. |
+| Mascot | `public/media/mijiabar-swallow.png` | Barn swallow in flight. Dark blue back, rust-red throat, cream belly, forked tail. | Homepage stage and the MijiaBar card, beside the copy. |
 | App icon | `public/mijiabar/assets/icon.png` | The original blue house. Unchanged. | Works stage icon, works rail, MijiaBar page icon, favicon, and the download. |
-| App icon | `public/media/letterbee-icon.svg` | Sealed envelope. | `/letterbee/` hero, works list, favicon. |
-| Mascot | `public/media/letterbee.svg` | Bee carrying a letter. | The LetterBee card, beside the copy. |
-| App icon | `public/media/agentkey-icon.svg` | A key. | `/agentkey/` hero, works list, favicon. |
-| Mascot | `public/media/agentkey-owl.svg` | Owl with a facial disk and hooked beak, holding a key. | The AgentKey card, beside the copy. |
-| App icon | `public/media/splatty-icon.svg` | Overlapping splat inside a scan frame. | `/splatty/` hero, works list, favicon. |
-| Mascot | `public/media/splatty-chameleon.svg` | Chameleon with turreted eyes and a curled tail, gripping a block. | The Splatty card, beside the copy. |
-| App icon | `public/media/clipboard-icon.svg` | A clipboard. | `/clipboard/` hero and the works list. |
-| Mascot | `public/media/clipboard-kangaroo.svg` | Kangaroo, upright, tail on the ground, pouch with a scrap. Not a hamster, and not Stow’s squirrel. | The clipboard card, beside the copy. |
-| App icon | `public/media/pdf-reader-icon.svg` | A document with a folded corner. | `/pdf-reader/` hero and the works list. |
-| Mascot | `public/media/pdf-reader-bookworm.svg` | Long green caterpillar turning a page. No stripes and no wings, so it is not LetterBee’s bee. | The pdf-reader card, beside the copy. |
-| App icon | `public/media/jiyi-icon.svg` | A stack of study cards. | `/jiyi-mianbao/` hero and the works list. |
-| Mascot | `public/media/jiyi-elephant.svg` | Elephant, side ears and a trunk holding a card. Not a parrot, and not the mother-brand rabbit. | The 记忆面包 card, beside the copy. |
+| App icon | `public/media/letterbee-icon.png` | Sealed envelope. | `/letterbee/` hero, works list, favicon. |
+| Mascot | `public/media/letterbee.png` | Bee carrying a letter. | The LetterBee card, beside the copy. |
+| App icon | `public/media/agentkey-icon.png` | A key. | `/agentkey/` hero, works list, favicon. |
+| Mascot | `public/media/agentkey-owl.png` | Owl with a facial disk and hooked beak, holding a key. | The AgentKey card, beside the copy. |
+| App icon | `public/media/splatty-icon.png` | Overlapping splat inside a scan frame. | `/splatty/` hero, works list, favicon. |
+| Mascot | `public/media/splatty-chameleon.png` | Chameleon with turreted eyes and a curled tail, gripping a block. | The Splatty card, beside the copy. |
+| App icon | `public/media/clipboard-icon.png` | A clipboard. | `/clipboard/` hero and the works list. |
+| Mascot | `public/media/clipboard-kangaroo.png` | Kangaroo, upright, tail on the ground, pouch with a scrap. Not a hamster, and not Stow’s squirrel. | The clipboard card, beside the copy. |
+| App icon | `public/media/pdf-reader-icon.png` | A document with a folded corner. | `/pdf-reader/` hero and the works list. |
+| Mascot | `public/media/pdf-reader-bookworm.png` | Long green caterpillar turning a page. No stripes and no wings, so it is not LetterBee’s bee. | The pdf-reader card, beside the copy. |
+| App icon | `public/media/jiyi-icon.png` | A stack of study cards. | `/jiyi-mianbao/` hero and the works list. |
+| Mascot | `public/media/jiyi-elephant.png` | Elephant, side ears and a trunk holding a card. Not a parrot, and not the mother-brand rabbit. | The 记忆面包 card, beside the copy. |
 | Mascot | `public/media/octoshot-yijiang.png` | 一酱, unchanged. | Homepage stage only. |
 | App icon | `public/octoshot/brand/logo.svg` | Existing 一酱 mark. Unchanged. | Octoshot page, works rail, and works stage. |
 
 `public/mijiabar/assets/icon.png` is still the blue house. It is the app icon on this website and in the download. The swallow is an illustration beside the copy.
+
+The mascot and six tool-icon files in the table are the approved PNGs. Pages show those PNGs and the WebP copies made from them. The older SVG paths redirect to the matching PNGs: `stow-squirrel.svg`, `mijiabar-swallow.svg`, `letterbee.svg`, `letterbee-icon.svg`, `agentkey-owl.svg`, `agentkey-icon.svg`, `splatty-chameleon.svg`, `splatty-icon.svg`, `clipboard-kangaroo.svg`, `clipboard-icon.svg`, `pdf-reader-bookworm.svg`, `pdf-reader-icon.svg`, `jiyi-elephant.svg`, and `jiyi-icon.svg`.
 
 Personality lines used on the cards, in the mascot’s voice:
 

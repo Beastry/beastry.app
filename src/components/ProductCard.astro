@@ -22,7 +22,7 @@ const external = product.href.startsWith('http');
       {
         product.logo && (
           <img
-            class="logo-mark"
+            class:list={['logo-mark', product.logo.src.endsWith('-icon.png') && 'logo-mark-plain']}
             src={product.logo.src}
             width="68"
             height="68"

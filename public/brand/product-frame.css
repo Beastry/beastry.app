@@ -143,6 +143,13 @@ body.beastry-with-rail {
   box-shadow: 0 0 0 0.5px color-mix(in srgb, CanvasText 14%, transparent);
 }
 
+.beastry-rail nav a img.beastry-tool-icon {
+  border-radius: 0;
+  object-fit: contain;
+  box-shadow: none;
+  background: transparent;
+}
+
 .beastry-rail nav a[aria-current="page"] {
   background: none;
   box-shadow: none;
@@ -225,6 +232,12 @@ body.beastry-with-rail {
   margin: 0 auto 0.35rem;
   border-radius: 26px;
   object-fit: cover;
+}
+
+.beastry-identity .beastry-icon.beastry-tool-icon {
+  border-radius: 0;
+  object-fit: contain;
+  background: transparent;
 }
 
 .beastry-name {

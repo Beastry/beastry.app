@@ -64,7 +64,7 @@ test('homepage is the approved welcome and a manual product stage', () => {
   assert.doesNotMatch(stage, /stage-hint|左右滑动|不锁定页面滚动/);
   assert.match(stage, /fetchpriority/);
   assert.match(read('docs/asset-sources.md'), /this website only/);
-  assert.match(read('docs/asset-sources.md'), /stow-squirrel\.svg/);
+  assert.match(read('docs/asset-sources.md'), /stow-squirrel\.png/);
   assert.match(read('docs/asset-sources.md'), /Preview drawing/);
   assert.match(read('docs/asset-sources.md'), /still the blue house/);
   assert.match(read('public/stow/index.html'), /beastry-mascot-card/);
@@ -81,9 +81,12 @@ test('homepage is the approved welcome and a manual product stage', () => {
   assert.doesNotMatch(read('public/mijiabar/index.html'), /mijiabar-swallow-icon/);
   assert.doesNotMatch(read('public/mijiabar/zh-CN.html'), /mijiabar-swallow-icon/);
   assert.doesNotMatch(read('src/data/site.ts'), /mijiabar-swallow-icon/);
-  assert.match(read('public/letterbee/index.html'), /letterbee-icon\.svg/);
-  assert.match(read('public/letterbee/index.html'), /\/media\/letterbee\.svg/);
-  assert.notEqual(read('public/media/letterbee-icon.svg'), read('public/media/letterbee.svg'));
+  assert.match(read('public/letterbee/index.html'), /letterbee-icon\.png/);
+  assert.match(read('public/letterbee/index.html'), /\/media\/letterbee\.png/);
+  assert.notEqual(
+    readFileSync(new URL('../public/media/letterbee-icon.png', import.meta.url)).toString('hex'),
+    readFileSync(new URL('../public/media/letterbee.png', import.meta.url)).toString('hex'),
+  );
   assert.match(read('public/stow/favicon.svg'), /<svg/);
   for (const file of ['stow-squirrel.png', 'mijiabar-swallow.png', 'octoshot-yijiang.png']) {
     const bytes = readFileSync(new URL(`../public/media/${file}`, import.meta.url));
