@@ -81,7 +81,10 @@ const mascots = [
     hashLen: 8,
     group: 'stow',
     field: 'webp440',
-    legacies: [],
+    // Origin already had the approved 440 art, but /media/stow-squirrel-440.webp
+    // stayed cached as the older sitting squirrel on some Cloudflare POPs.
+    // Keep the stable file and 301 it, the same way as the 220 WebP.
+    legacies: ['/media/stow-squirrel-440.webp'],
   },
   {
     id: 'swallowPng',
@@ -166,7 +169,8 @@ for (const item of mascots) {
 const module = `/** Public URLs for the squirrel and swallow files pages request.
  *  The hash is a sha256 prefix of the file. scripts/optimize-images.mjs
  *  publishes a new name when those bytes change. It does not reuse the old URL.
- *  The 440 and 380 WebP files stay at their current names until their bytes change.
+ *  Legacy names in public/_redirects 301 here. The 380px swallow WebP stays
+ *  at its current name until those bytes change.
  */
 export const stowSquirrel = {
   png: '${next.stowPng}',

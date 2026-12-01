@@ -33,7 +33,8 @@ test('homepage is the approved welcome and a manual product stage', () => {
   assert.match(stage, /mijiabarSwallow\.webp380/);
   assert.match(mascots, /\/media\/h\/stow-squirrel-5020f357\.png/);
   assert.match(mascots, /\/media\/h\/stow-squirrel-220-d01b53e4\.webp/);
-  assert.match(mascots, /\/media\/stow-squirrel-440\.webp/);
+  assert.match(mascots, /\/media\/h\/stow-squirrel-440-125af271\.webp/);
+  assert.doesNotMatch(mascots, /webp440: '\/media\/stow-squirrel-440\.webp'/);
   assert.match(mascots, /\/media\/h\/mijiabar-swallow-e2a2c5ca\.png/);
   assert.match(mascots, /\/media\/h\/mijiabar-swallow-190-17e8a13dc3b5\.webp/);
   assert.match(mascots, /\/media\/mijiabar-swallow-380\.webp/);
@@ -108,6 +109,7 @@ test('homepage is the approved welcome and a manual product stage', () => {
     'brand/mark-440.webp',
     'media/stow-squirrel-220.webp',
     'media/stow-squirrel-440.webp',
+    'media/h/stow-squirrel-440-125af271.webp',
     'media/mijiabar-swallow-190.webp',
     'media/mijiabar-swallow-380.webp',
     'media/octoshot-yijiang-220.webp',
