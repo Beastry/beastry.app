@@ -34,6 +34,7 @@ test('homepage is the approved welcome and a manual product stage', () => {
     '/stow/assets/grid-light.webp',
     '/media/mijiabar-list-light.webp',
     '/octoshot/screenshots/zh/hero-web.webp',
+    '/octoshot/screenshots/en/hero-web.webp',
     'Stow-0.1.13.dmg',
     'MijiaBar-0.1.16.dmg',
     'Octoshot-v0.3.3-macOS.dmg',
@@ -41,6 +42,8 @@ test('homepage is the approved welcome and a manual product stage', () => {
     assert.match(data, new RegExp(file.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   }
   assert.match(stage, /product\.shot/);
+  assert.match(stage, /shot\.srcEn/);
+  assert.match(stage, /lang === 'en' && shot\.srcEn \? shot\.srcEn : shot\.src/);
   assert.match(stage, /file\.href/);
   assert.match(stage, /data-pinned=/);
   assert.match(stage, /data-release/);
@@ -49,12 +52,42 @@ test('homepage is the approved welcome and a manual product stage', () => {
   assert.match(stage, /file\.osZh/);
   assert.match(stage, /file\.chipZh/);
   assert.match(css, /stage-slide:not\(\.is-active\) \.stage-download/);
+  assert.match(css, /data-moving\] \.stage-download/);
+  assert.match(css, /translate: 0 -2px/);
+  assert.match(css, /scale: 1\.025/);
+  assert.match(css, /cubic-bezier\(0\.4, 0, 0\.2, 1\)/);
+  assert.match(css, /stage-slide\.is-active:hover \{\s*translate: 0 0 !important/);
+  assert.match(css, /card:hover \.mark \{\s*scale: 1 !important/);
+  assert.match(stage, /dataset\.moving/);
   assert.match(data, /macOS 26 或更高/);
   assert.match(data, /正式版仅 Apple 芯片/);
   assert.doesNotMatch(stage, /stage-hint|左右滑动|不锁定页面滚动/);
   assert.match(stage, /fetchpriority/);
   assert.match(read('docs/asset-sources.md'), /this website only/);
   assert.match(read('docs/asset-sources.md'), /stow-squirrel\.png/);
+  assert.match(read('docs/asset-sources.md'), /Preview drawing/);
+  assert.match(read('docs/asset-sources.md'), /still the blue house/);
+  assert.match(read('public/stow/index.html'), /beastry-mascot-card/);
+  assert.match(read('public/stow/index.html'), /Squirrel/);
+  assert.match(read('public/stow/index.html'), /Peek first\. Unpack when you’re sure\./);
+  assert.match(read('public/stow/index.html'), /先看清楚再解/);
+  assert.match(read('public/stow/index.html'), /favicon\.svg/);
+  assert.match(read('public/mijiabar/index.html'), /beastry-mascot-card/);
+  assert.match(read('public/mijiabar/index.html'), /Home stuff—tap me\./);
+  assert.match(read('public/mijiabar/index.html'), /blue house icon/);
+  assert.match(read('public/mijiabar/zh-CN.html'), /蓝色小屋图标/);
+  assert.match(read('public/mijiabar/index.html'), /assets\/icon\.png/);
+  assert.match(read('public/mijiabar/zh-CN.html'), /assets\/icon\.png/);
+  assert.doesNotMatch(read('public/mijiabar/index.html'), /mijiabar-swallow-icon/);
+  assert.doesNotMatch(read('public/mijiabar/zh-CN.html'), /mijiabar-swallow-icon/);
+  assert.doesNotMatch(read('src/data/site.ts'), /mijiabar-swallow-icon/);
+  assert.match(read('public/letterbee/index.html'), /letterbee-icon\.png/);
+  assert.match(read('public/letterbee/index.html'), /\/media\/letterbee\.png/);
+  assert.notEqual(
+    readFileSync(new URL('../public/media/letterbee-icon.png', import.meta.url)).toString('hex'),
+    readFileSync(new URL('../public/media/letterbee.png', import.meta.url)).toString('hex'),
+  );
+  assert.match(read('public/stow/favicon.svg'), /<svg/);
   for (const file of ['stow-squirrel.png', 'mijiabar-swallow.png', 'octoshot-yijiang.png']) {
     const bytes = readFileSync(new URL(`../public/media/${file}`, import.meta.url));
     assert.equal(bytes.subarray(1, 4).toString(), 'PNG');
@@ -73,6 +106,36 @@ test('homepage is the approved welcome and a manual product stage', () => {
     const bytes = readFileSync(new URL(`../public/${file}`, import.meta.url));
     assert.equal(bytes.subarray(8, 12).toString(), 'WEBP', file);
   }
+});
+
+test('developing and on-hold intros keep Neil’s lines and do not invent a download', () => {
+  const pages = {
+    'public/letterbee/index.html': ['信会到的，慢慢等', 'It’ll arrive. Take the slow way.', '开发中'],
+    'public/agentkey/index.html': ['钥匙在这。先过你这一关。', 'Keys stay here. You approve first.', '尚未安全审计'],
+    'public/splatty/index.html': ['转一圈，我记住它。', 'Spin it once—I’ll keep the shape.', '早期脚手架'],
+    'public/clipboard/index.html': ['先存着，用的时候再拿。', 'Stash it first. Grab it when you need it.', '暂定名'],
+    'public/pdf-reader/index.html': ['文件在这，我帮你翻。', 'The file’s here. I’ll turn the page.', '暂定名'],
+    'public/jiyi-mianbao/index.html': ['我听完，写成卡片。', 'I listened. Here are your cards.', '搁置'],
+  };
+  for (const [path, lines] of Object.entries(pages)) {
+    const html = read(path);
+    for (const line of lines) assert.match(html, new RegExp(line.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), path);
+    assert.match(html, /Personality|性格/, path);
+    assert.match(html, /Catchphrase|口头禅/, path);
+    assert.match(html, /Role|角色/, path);
+    assert.doesNotMatch(html, /\.dmg|releases\/download/i, path);
+    assert.doesNotMatch(html, /<h1>[^<]*Clipboard/, path);
+  }
+  assert.doesNotMatch(read('public/jiyi-mianbao/index.html'), /开发中/);
+  assert.match(read('public/stow/index.html'), /src="favicon\.svg"|\/stow\/favicon\.svg/);
+  assert.doesNotMatch(read('public/octoshot/zh/index.html'), /先看清楚再解|家里的，点我就行/);
+  const data = read('src/data/site.ts');
+  for (const href of ['/letterbee/', '/agentkey/', '/splatty/', '/clipboard/', '/pdf-reader/', '/jiyi-mianbao/']) {
+    assert.match(data, new RegExp(`href: '${href.replaceAll('/', '\\/')}'`));
+  }
+  assert.match(data, /Stow-0\.1\.13\.dmg/);
+  assert.match(data, /MijiaBar-0\.1\.16\.dmg/);
+  assert.match(data, /Octoshot-v0\.3\.3-macOS\.dmg/);
 });
 
 test('Chinese UI shares one system sans and English keeps its own Latin faces', () => {

@@ -997,6 +997,13 @@ html[data-lang='en'] [lang='zh-Hans']:not([data-keep-lang]) {
   height: 3.6rem;
 }
 
+.logo-mark.logo-mark-plain {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  object-fit: contain;
+}
+
 .shot {
   margin: 0.9rem 0 0;
 }
@@ -2355,22 +2362,29 @@ html.stage-js .stage-slide:not(.is-active) button {
 .help-page .help-list > li,
 .participate .card,
 .participate .repo-chips a,
-.participate .merge-list a {
+.participate .merge-list a,
+.card {
   transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease,
-    box-shadow 220ms ease,
-    transform 220ms var(--ease-out);
+    background-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
+    color 250ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 250ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 180ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .button:hover,
 .stage-download:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 8px 18px light-dark(rgba(42, 36, 33, 0.12), rgba(0, 0, 0, 0.35));
 }
 
 .button.primary:hover {
-  box-shadow: 0 10px 24px rgba(194, 65, 45, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 10px 22px rgba(194, 65, 45, 0.28);
 }
 
 .button:active,
@@ -2384,8 +2398,10 @@ html.stage-js .stage-slide:not(.is-active) button {
 }
 
 .stage-arrow:hover {
-  transform: scale(1.06);
-  box-shadow: 0 8px 22px light-dark(rgba(42, 36, 33, 0.14), rgba(0, 0, 0, 0.4));
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 8px 18px light-dark(rgba(42, 36, 33, 0.12), rgba(0, 0, 0, 0.35));
 }
 
 .stage-tab:hover {
@@ -2414,7 +2430,7 @@ html.stage-js .stage-slide:not(.is-active) button {
 
 .text-link:hover [aria-hidden='true'],
 .stage-more a:hover [aria-hidden='true'] {
-  translate: 3px 0;
+  translate: 2px 0;
 }
 
 /* Inline links: a quiet underline that firms up on hover. */
@@ -2437,15 +2453,23 @@ html.stage-js .stage-slide:not(.is-active) button {
   text-decoration-color: currentColor;
 }
 
-/* Cards lift a little under the pointer. */
-@media (hover: hover) {
-  .download-card:hover,
-  .help-page .help-list > li:hover,
-  .participate a.card:hover {
-    transform: translateY(-2px);
-    border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
-    box-shadow: 0 12px 30px light-dark(rgba(42, 36, 33, 0.08), rgba(0, 0, 0, 0.3));
-  }
+/* Cards lift a little under the pointer. The icon grows by a hair. */
+.card .mark,
+.stage-icon {
+  transition: scale 400ms cubic-bezier(0.4, 0, 0.2, 1), transform 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.download-card:hover,
+.help-page .help-list > li:hover,
+.participate a.card:hover,
+.card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+  box-shadow: 0 12px 28px light-dark(rgba(42, 36, 33, 0.1), rgba(0, 0, 0, 0.32));
+}
+
+.card:hover .mark {
+  scale: 1.025;
 }
 
 /* Homepage welcome: copy rises in, the mark pops in. */
@@ -2505,12 +2529,14 @@ html.stage-js .stage-slide:not(.is-active) button {
   scale: 1.04;
 }
 
-/* Product stage: the active card is in focus, the peek recedes, and the mascot hops in. */
+/* Product stage: the active card is in focus, the peek recedes, and a hover lifts it. */
 html.stage-js .stage-slide {
   transform-origin: left center;
   transition:
-    opacity 450ms ease,
-    scale 450ms var(--ease-out);
+    opacity 400ms cubic-bezier(0.4, 0, 0.2, 1),
+    scale 400ms cubic-bezier(0.4, 0, 0.2, 1),
+    translate 400ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 400ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 html.stage-js .stage-slide:not(.is-active) {
@@ -2518,27 +2544,43 @@ html.stage-js .stage-slide:not(.is-active) {
   scale: 0.965;
 }
 
+html.stage-js [data-stage][data-moving] .stage-download {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+
 html.stage-js .stage-mascot {
   transition:
-    translate 650ms var(--ease-spring) 120ms,
-    rotate 650ms var(--ease-spring) 120ms,
-    opacity 300ms ease 120ms;
+    opacity 400ms cubic-bezier(0.4, 0, 0.2, 1),
+    translate 400ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 html.stage-js .stage-slide:not(.is-active) .stage-mascot {
   opacity: 0;
-  translate: 0 18px;
-  rotate: -6deg;
+  translate: 0 8px;
 }
 
 .stage-shot {
-  transition: translate 400ms var(--ease-out), box-shadow 400ms ease;
+  transform-origin: left center;
+  transition:
+    scale 400ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 400ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@media (hover: hover) {
-  .stage-slide.is-active:hover .stage-shot {
-    translate: 0 -3px;
-  }
+html.stage-js .stage-slide.is-active:hover {
+  translate: 0 -2px;
+  box-shadow:
+    inset 0 0 0 1px light-dark(transparent, rgba(255, 255, 255, 0.06)),
+    0 14px 32px light-dark(rgba(42, 36, 33, 0.1), rgba(0, 0, 0, 0.35));
+}
+
+html.stage-js .stage-slide.is-active:hover .stage-icon {
+  scale: 1.025;
+}
+
+.stage-slide.is-active:hover .stage-shot {
+  scale: 1.02;
 }
 
 /* Sections fade up as they scroll into view (where scroll-driven animations exist). */
@@ -2639,8 +2681,43 @@ html.stage-js .stage-slide:not(.is-active) .stage-mascot {
     rotate: none;
   }
 
+  .welcome-mark:hover,
+  .button:hover,
+  .button:active,
+  .stage-download:hover,
+  .stage-download:active,
+  .stage-arrow:hover,
+  .stage-arrow:active,
+  .card:hover {
+    transform: none !important;
+  }
+
+  /* Keep these on their own properties. A combined transform reset does not
+     override a separate translate or scale. */
+  html.stage-js .stage-slide.is-active:hover {
+    translate: 0 0 !important;
+  }
+
+  html.stage-js .stage-slide.is-active:hover .stage-icon,
+  .stage-slide.is-active:hover .stage-shot,
+  .card:hover .mark {
+    scale: 1 !important;
+  }
+
+  .text-link:hover [aria-hidden='true'],
+  .stage-more a:hover [aria-hidden='true'] {
+    translate: none !important;
+  }
+
   .welcome-mark:hover {
-    rotate: none;
-    scale: none;
+    rotate: none !important;
+  }
+
+  .welcome-mark:hover {
+    scale: none !important;
+  }
+
+  .theme-btn:hover svg {
+    rotate: none !important;
   }
 }

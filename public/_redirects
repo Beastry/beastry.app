@@ -37,3 +37,44 @@
 /octoshot/zh-CN/ /octoshot/zh/ 301
 /octoshot/zh-cn /octoshot/zh/ 301
 /octoshot/zh-cn/ /octoshot/zh/ 301
+# Bilingual intro pages. A language guess lands on the same page. The live URLs are not listed.
+/zh/letterbee /letterbee/ 301
+/zh/letterbee/ /letterbee/ 301
+/en/letterbee /letterbee/ 301
+/en/letterbee/ /letterbee/ 301
+/zh/agentkey /agentkey/ 301
+/zh/agentkey/ /agentkey/ 301
+/en/agentkey /agentkey/ 301
+/en/agentkey/ /agentkey/ 301
+/zh/splatty /splatty/ 301
+/zh/splatty/ /splatty/ 301
+/en/splatty /splatty/ 301
+/en/splatty/ /splatty/ 301
+/zh/clipboard /clipboard/ 301
+/zh/clipboard/ /clipboard/ 301
+/en/clipboard /clipboard/ 301
+/en/clipboard/ /clipboard/ 301
+/zh/pdf-reader /pdf-reader/ 301
+/zh/pdf-reader/ /pdf-reader/ 301
+/en/pdf-reader /pdf-reader/ 301
+/en/pdf-reader/ /pdf-reader/ 301
+/zh/jiyi-mianbao /jiyi-mianbao/ 301
+/zh/jiyi-mianbao/ /jiyi-mianbao/ 301
+/en/jiyi-mianbao /jiyi-mianbao/ 301
+/en/jiyi-mianbao/ /jiyi-mianbao/ 301
+
+# Older preview drawings. The address still resolves and now serves the approved PNG.
+/media/stow-squirrel.svg /media/stow-squirrel.png 301
+/media/mijiabar-swallow.svg /media/mijiabar-swallow.png 301
+/media/letterbee.svg /media/letterbee.png 301
+/media/agentkey-owl.svg /media/agentkey-owl.png 301
+/media/splatty-chameleon.svg /media/splatty-chameleon.png 301
+/media/clipboard-kangaroo.svg /media/clipboard-kangaroo.png 301
+/media/pdf-reader-bookworm.svg /media/pdf-reader-bookworm.png 301
+/media/jiyi-elephant.svg /media/jiyi-elephant.png 301
+/media/letterbee-icon.svg /media/letterbee-icon.png 301
+/media/agentkey-icon.svg /media/agentkey-icon.png 301
+/media/splatty-icon.svg /media/splatty-icon.png 301
+/media/clipboard-icon.svg /media/clipboard-icon.png 301
+/media/pdf-reader-icon.svg /media/pdf-reader-icon.png 301
+/media/jiyi-icon.svg /media/jiyi-icon.png 301

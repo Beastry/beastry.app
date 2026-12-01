@@ -44,6 +44,32 @@ export const productAliases: readonly ProductAlias[] = [
   { from: '/octoshot/zh-CN/', to: '/octoshot/zh/' },
   { from: '/octoshot/zh-cn', to: '/octoshot/zh/' },
   { from: '/octoshot/zh-cn/', to: '/octoshot/zh/' },
+
+  // These intros are bilingual, so a language guess lands on the same page.
+  { from: '/zh/letterbee', to: '/letterbee/' },
+  { from: '/zh/letterbee/', to: '/letterbee/' },
+  { from: '/en/letterbee', to: '/letterbee/' },
+  { from: '/en/letterbee/', to: '/letterbee/' },
+  { from: '/zh/agentkey', to: '/agentkey/' },
+  { from: '/zh/agentkey/', to: '/agentkey/' },
+  { from: '/en/agentkey', to: '/agentkey/' },
+  { from: '/en/agentkey/', to: '/agentkey/' },
+  { from: '/zh/splatty', to: '/splatty/' },
+  { from: '/zh/splatty/', to: '/splatty/' },
+  { from: '/en/splatty', to: '/splatty/' },
+  { from: '/en/splatty/', to: '/splatty/' },
+  { from: '/zh/clipboard', to: '/clipboard/' },
+  { from: '/zh/clipboard/', to: '/clipboard/' },
+  { from: '/en/clipboard', to: '/clipboard/' },
+  { from: '/en/clipboard/', to: '/clipboard/' },
+  { from: '/zh/pdf-reader', to: '/pdf-reader/' },
+  { from: '/zh/pdf-reader/', to: '/pdf-reader/' },
+  { from: '/en/pdf-reader', to: '/pdf-reader/' },
+  { from: '/en/pdf-reader/', to: '/pdf-reader/' },
+  { from: '/zh/jiyi-mianbao', to: '/jiyi-mianbao/' },
+  { from: '/zh/jiyi-mianbao/', to: '/jiyi-mianbao/' },
+  { from: '/en/jiyi-mianbao', to: '/jiyi-mianbao/' },
+  { from: '/en/jiyi-mianbao/', to: '/jiyi-mianbao/' },
 ];
 
 const aliasTo = new Map(productAliases.map((alias) => [alias.from, alias.to]));

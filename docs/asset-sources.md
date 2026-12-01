@@ -18,15 +18,16 @@ Same files as [Beastry/brand](https://github.com/Beastry/brand).
 
 | Product | File on this site | Source |
 | --- | --- | --- |
-| Stow | `public/stow/favicon.svg` | [Beastry/stow `website/favicon.svg`](https://github.com/Beastry/stow/blob/main/website/favicon.svg). The product page says this is the same drawing as `Design/AppIcon.svg`. The README’s alt text still says “squirrel”; the file itself is the lidded-box icon. |
+| Stow | `public/stow/favicon.svg` | [Beastry/stow `website/favicon.svg`](https://github.com/Beastry/stow/blob/main/website/favicon.svg), the same drawing as `Design/AppIcon.svg`. Refreshed 2026-11-30. The file is the squirrel app icon. The older lidded box is no longer `website/favicon.svg`. |
 | Stow | `public/stow/assets/grid-light.webp` | [Beastry/stow `website/assets/grid-light.webp`](https://github.com/Beastry/stow/blob/main/website/assets/grid-light.webp) |
 | MijiaBar | `public/mijiabar/assets/icon.png` | Icon already shown by the vendored product page. The app repo also has `Resources/AppIcon.icns`. |
 | MijiaBar | `public/media/mijiabar-list-light.webp` | [files.neardws.com/mijiabar/readme/list-light.webp](https://files.neardws.com/mijiabar/readme/list-light.webp), the light-mode list image linked from the MijiaBar README |
 | Octoshot | `public/octoshot/brand/logo.svg` | [Beastry/Octoshot `website/public/brand/logo.svg`](https://github.com/Beastry/Octoshot/blob/main/website/public/brand/logo.svg). The README describes this red octopus as 一酱. |
-| Octoshot | `public/octoshot/screenshots/zh/hero-web.webp` | [Beastry/Octoshot `website/public/screenshots/zh/hero-web.webp`](https://github.com/Beastry/Octoshot/blob/main/website/public/screenshots/zh/hero-web.webp). `public/octoshot/screenshots/README.md` says these scenes are generated to mirror the UI, not hand-captured screenshots. |
+| Octoshot | `public/octoshot/screenshots/zh/hero-web.webp` | [Beastry/Octoshot `website/public/screenshots/zh/hero-web.webp`](https://github.com/Beastry/Octoshot/blob/main/website/public/screenshots/zh/hero-web.webp). The Chinese homepage uses this file. `public/octoshot/screenshots/README.md` says these scenes are generated to mirror the UI, not hand-captured screenshots. |
+| Octoshot | `public/octoshot/screenshots/en/hero-web.webp` | [Beastry/Octoshot `website/public/screenshots/en/hero-web.webp`](https://github.com/Beastry/Octoshot/blob/main/website/public/screenshots/en/hero-web.webp). The English homepage uses this file. It was already on the site; the English works stage had been pointing at the Chinese file. |
 | Octoshot license label | Landing eyebrows, open-source cards, and the free-of-charge FAQ | Current wording from [Beastry/Octoshot `website/src/i18n/ui.ts`](https://github.com/Beastry/Octoshot/blob/main/website/src/i18n/ui.ts) on 2026-11-23. [Pull request #129](https://github.com/Beastry/Octoshot/pull/129) merged 2026-11-14. The label links to [`LICENSE`](https://github.com/Beastry/Octoshot/blob/main/LICENSE), which is GNU GPL version 3. The earlier MIT notice stays in `LICENSES/MIT-upstream-snapshots.txt`. |
 
-AgentKey, Splatty, LetterBee, and 记忆面包 had no product site and no logo file in the places checked (repo root, docs, Support, Apps, public). No substitute was drawn. LetterBee’s `public/` only has framework SVGs (`next.svg`, `vercel.svg`, and similar); those are not a product mark.
+On 2026-11-23, AgentKey, Splatty, LetterBee, and 记忆面包 had no product site and no logo file in the places checked (repo root, docs, Support, Apps, public). LetterBee’s `public/` only has framework SVGs (`next.svg`, `vercel.svg`, and similar); those are not a product mark. Preview animals drawn later for this website are listed under “Mascot preview” below. They are not files from those repos.
 
 ## Releases used as the pinned download
 
@@ -56,11 +57,72 @@ Added 2026-11-24 for the approved homepage. These pictures sit beside the three 
 
 | File | Scope |
 | --- | --- |
-| `public/media/stow-squirrel.png` | Squirrel drawing on the Stow card. Stow’s app icon is still the lidded box, `public/stow/favicon.svg`. |
-| `public/media/mijiabar-swallow.png` | Swallow drawing on the MijiaBar card. MijiaBar’s app icon is still `public/mijiabar/assets/icon.png`. |
-| `public/media/octoshot-yijiang.png` | 一酱, Octoshot’s existing octopus, placed on the Octoshot card. The app mark is still `public/octoshot/brand/logo.svg`. |
+| `public/media/stow-squirrel.png` | Preview drawing of Stow’s squirrel, in the flat geometric style of 一酱. Raster copies are `stow-squirrel.png` and the WebP files below. Only on this website. The app icon stays `public/stow/favicon.svg`. |
+| `public/media/mijiabar-swallow.png` | Preview drawing of MijiaBar’s barn swallow, same style. Raster copies are `mijiabar-swallow.png` and the WebP files below. It is an illustration beside the copy, not the app icon. |
+| `public/media/octoshot-yijiang.png` | 一酱, Octoshot’s existing octopus, placed on the Octoshot card. The app mark is still `public/octoshot/brand/logo.svg`. The character design was not redrawn. |
 
 The book, pink rabbit, blue cat, and yellow bear stay the mother brand in `public/brand/mark.jpg`. They are not these three drawings.
+
+## Refresh on 2026-11-30
+
+Checked against the default branches of Beastry/stow (`website/`, commit `1bccd7e`), Beastry/MijiaBar (`site/` and `docs/`), and Beastry/Octoshot (`website/`).
+
+Stow’s vendored page and pictures were behind. `public/stow/` now follows `website/`: the squirrel app icon, the current screenshots and walkthrough frames, `assets/beastry-mark.jpg` in the official footer, and release notes through v0.1.13. The page copy is the current English site, including “Around your Mac”, the Homebrew line, and “Signed and notarized”. `{{REPO_URL}}` is `https://github.com/Beastry/stow`. Links that the product build would render as local docs point at the matching GitHub files, because this site does not publish those rendered docs. The works rail, the details block, the language link to the Chinese brand home, and the phone menu stay. There is still no Chinese Stow marketing page.
+
+MijiaBar’s shipping icon file `public/mijiabar/assets/icon.png` still matches `docs/assets/icon.png`. The marketing sentences and the `files.neardws.com` image URLs match `docs/index.html` and `docs/zh-CN.html`. The homepage list image matches `files.neardws.com/mijiabar/readme/list-light.webp`. Newer device-form art in the app repo is not on the marketing site, so it was not added here. The product repo has no swallow mascot file.
+
+Octoshot’s `website/public` brand files and screenshots already matched `public/octoshot/`, and the English and Chinese landing pages already contain the current `website/src/i18n/ui.ts` sentences, including GPL-3.0-only and v0.3.3. The English works stage now uses `/octoshot/screenshots/en/hero-web.webp`. The Chinese works stage still uses the Chinese file. `public/media/octoshot-yijiang.png` stays; the product site’s mascot art is the existing logo, not a newer drawing. `website/public/appcast.xml` is still the 0.3.2 feed and still points at neardws.com. The copy on this site already points that feed at Beastry, and it was left as-is.
+
+Pinned downloads were still the latest non-draft releases that day: Stow 0.1.13, MijiaBar 0.1.16, Octoshot 0.3.3.
+
+## Mascot preview, 2026-11-30
+
+The homepage squirrel and swallow were painterly animal drawings. 一酱, on the Octoshot card and in `public/octoshot/brand/logo.svg`, is a flat geometric character. For this preview only, the other product animals were drawn in that family: simple shapes, a limited palette, and even strokes. Each one is in an action pose that matches its personality. They do not copy 一酱’s heavy lids. 一酱’s drawing and copy were not changed. The mother-brand rabbit, cat, and bear were not used.
+
+An app icon and a mascot are separate files. The icon is a tool symbol, readable at the size of the works rail. The mascot is the animal illustration beside the intro copy. Three app icons were left as they already were: Stow’s `public/stow/favicon.svg`, MijiaBar’s blue house `public/mijiabar/assets/icon.png`, and Octoshot’s 一酱 mark `public/octoshot/brand/logo.svg`.
+
+These files were drawn for beastry.app. They were not copied from, and were not pushed to, any product repository. Personalities and catchphrases below are site copy Neil asked for on this preview. Stow and MijiaBar still have no formal mascot lore in their product repos. clipboard and pdf-reader have no logo and no character file; each repo is a title-only README plus a GitHub description that marks the name as temporary.
+
+| Role | File | What it is | Where it is used |
+| --- | --- | --- | --- |
+| Mascot | `public/media/stow-squirrel.png` | Squirrel leaning over an open archive box. Preview drawing. | Homepage stage and the Stow card. |
+| App icon | `public/stow/favicon.svg` | Existing box-with-squirrel mark. Unchanged. | Stow page, works rail, works stage, favicon. |
+| Mascot | `public/media/mijiabar-swallow.png` | Barn swallow in flight. Dark blue back, rust-red throat, cream belly, forked tail. | Homepage stage and the MijiaBar card, beside the copy. |
+| App icon | `public/mijiabar/assets/icon.png` | The original blue house. Unchanged. | Works stage icon, works rail, MijiaBar page icon, favicon, and the download. |
+| App icon | `public/media/letterbee-icon.png` | Sealed envelope. | `/letterbee/` hero, works list, favicon. |
+| Mascot | `public/media/letterbee.png` | Bee carrying a letter. | The LetterBee card, beside the copy. |
+| App icon | `public/media/agentkey-icon.png` | A key. | `/agentkey/` hero, works list, favicon. |
+| Mascot | `public/media/agentkey-owl.png` | Owl with a facial disk and hooked beak, holding a key. | The AgentKey card, beside the copy. |
+| App icon | `public/media/splatty-icon.png` | Overlapping splat inside a scan frame. | `/splatty/` hero, works list, favicon. |
+| Mascot | `public/media/splatty-chameleon.png` | Chameleon with turreted eyes and a curled tail, gripping a block. | The Splatty card, beside the copy. |
+| App icon | `public/media/clipboard-icon.png` | A clipboard. | `/clipboard/` hero and the works list. |
+| Mascot | `public/media/clipboard-kangaroo.png` | Kangaroo, upright, tail on the ground, pouch with a scrap. Not a hamster, and not Stow’s squirrel. | The clipboard card, beside the copy. |
+| App icon | `public/media/pdf-reader-icon.png` | A document with a folded corner. | `/pdf-reader/` hero and the works list. |
+| Mascot | `public/media/pdf-reader-bookworm.png` | Long green caterpillar turning a page. No stripes and no wings, so it is not LetterBee’s bee. | The pdf-reader card, beside the copy. |
+| App icon | `public/media/jiyi-icon.png` | A stack of study cards. | `/jiyi-mianbao/` hero and the works list. |
+| Mascot | `public/media/jiyi-elephant.png` | Elephant, side ears and a trunk holding a card. Not a parrot, and not the mother-brand rabbit. | The 记忆面包 card, beside the copy. |
+| Mascot | `public/media/octoshot-yijiang.png` | 一酱, unchanged. | Homepage stage only. |
+| App icon | `public/octoshot/brand/logo.svg` | Existing 一酱 mark. Unchanged. | Octoshot page, works rail, and works stage. |
+
+`public/mijiabar/assets/icon.png` is still the blue house. It is the app icon on this website and in the download. The swallow is an illustration beside the copy.
+
+The mascot and six tool-icon files in the table are the approved PNGs. Pages show those PNGs and the WebP copies made from them. The older SVG paths redirect to the matching PNGs: `stow-squirrel.svg`, `mijiabar-swallow.svg`, `letterbee.svg`, `letterbee-icon.svg`, `agentkey-owl.svg`, `agentkey-icon.svg`, `splatty-chameleon.svg`, `splatty-icon.svg`, `clipboard-kangaroo.svg`, `clipboard-icon.svg`, `pdf-reader-bookworm.svg`, `pdf-reader-icon.svg`, `jiyi-elephant.svg`, and `jiyi-icon.svg`.
+
+Personality lines used on the cards, in the mascot’s voice:
+
+| Product | Personality | Catchphrase |
+| --- | --- | --- |
+| Stow | Careful, tidy, slightly fussy. Checks before acting. | 「先看清楚再解。」 / “Peek first. Unpack when you’re sure.” |
+| MijiaBar | Brisk, attentive nest-keeper. | 「家里的，点我就行。」 / “Home stuff—tap me.” |
+| Octoshot | Unchanged 一酱 copy already on the product pages. | Unchanged. |
+| LetterBee | Patient, unhurried, gentle. | 「信会到的，慢慢等。」 / “It’ll arrive. Take the slow way.” |
+| AgentKey | Discreet, strict about approval. | 「钥匙在这。先过你这一关。」 / “Keys stay here. You approve first.” |
+| Splatty | Curious collector. | 「转一圈，我记住它。」 / “Spin it once—I’ll keep the shape.” |
+| clipboard · 袋鼠 | Tidy collector. The pouch holds recent snippets. Temporary name. | 「先存着，用的时候再拿。」 / “Stash it first. Grab it when you need it.” |
+| pdf-reader · 书虫 | Calm, precise page-keeper. A long caterpillar, not a bee. Temporary name. | 「文件在这，我帮你翻。」 / “The file’s here. I’ll turn the page.” |
+| 记忆面包 · 大象 | Listens, then writes study cards. Site status stays on hold. | 「我听完，写成卡片。」 / “I listened. Here are your cards.” |
+
+Stow still has no full Chinese marketing page. The Stow card includes the Chinese lines next to the English facts. LetterBee, AgentKey, Splatty, clipboard, pdf-reader, and 记忆面包 each have one bilingual page. There is no installer on those pages. AgentKey’s page repeats that the README says the project is not security-audited. clipboard and pdf-reader do not state a license, because those repos have no license file.
 
 ## Agent index
 
@@ -68,4 +130,4 @@ Checked 2026-11-23. `AGENTS.md` was on the default branch of [Beastry/stow](http
 
 ## Derived copies
 
-`scripts/optimize-images.mjs` makes smaller WebP (and one PNG) copies of files listed above, for faster pages. They are resized or re-encoded only, not redrawn: `public/brand/mark-64.webp`, `mark-440.webp` (from `mark.jpg`), `apple-touch-icon.png` (from `app-icon-1024.png`); `public/media/*-220/440.webp`, `*-190/380.webp` (from the three character PNGs); `mijiabar-icon-144.webp` (from `public/mijiabar/assets/icon.png`); `stow-grid-light-640/1280.webp` (from `public/stow/assets/grid-light.webp`). The originals stay in place.
+`scripts/optimize-images.mjs` makes smaller WebP (and one PNG) copies of files listed above, for faster pages. They are resized or re-encoded only, not redrawn: `public/brand/mark-64.webp`, `mark-440.webp` (from `mark.jpg`), `apple-touch-icon.png` (from `app-icon-1024.png`); `public/media/*-220/440.webp`, `*-190/380.webp` (from the three homepage character PNGs); `mijiabar-icon-144.webp` and the other `*-icon-144.webp` files (from the preview icon PNGs); `stow-grid-light-640/1280.webp` (from `public/stow/assets/grid-light.webp`). The originals stay in place.
