@@ -200,7 +200,7 @@ if (!marker.test(redirectFile)) throw new Error('mascot redirect block missing f
 redirectFile = redirectFile.replace(marker, block);
 await writeFile('public/_redirects', redirectFile);
 
-const pages = ['public/stow/index.html', 'public/mijiabar/index.html', 'public/mijiabar/zh-CN.html'];
+const pages = ['public/stow/index.html', 'public/mijiabar/index.html', 'public/mijiabar/zh-CN.html', 'public/mijiabar/zh-TW.html'];
 for (const item of mascots) {
   const url = next[item.id];
   const hashed = new RegExp(String.raw`/media/h/${item.stem}-[0-9a-f]{${item.hashLen}}\.${item.ext}`, 'g');

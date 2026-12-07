@@ -89,6 +89,8 @@ test('localized URLs, product sites, and llms.txt are not redirected', () => {
     '/mijiabar/',
     '/mijiabar/zh-CN',
     '/mijiabar/zh-CN.html',
+    '/mijiabar/zh-TW',
+    '/mijiabar/zh-TW.html',
     '/octoshot/en/',
     '/octoshot/zh/',
     '/llms.txt',

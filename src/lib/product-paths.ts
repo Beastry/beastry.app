@@ -35,6 +35,9 @@ export const productAliases: readonly ProductAlias[] = [
   { from: '/mijiabar/en/', to: '/mijiabar/' },
   { from: '/mijiabar/zh-cn', to: '/mijiabar/zh-CN' },
   { from: '/mijiabar/zh-cn/', to: '/mijiabar/zh-CN' },
+  { from: '/mijiabar/zh-tw', to: '/mijiabar/zh-TW' },
+  { from: '/mijiabar/zh-tw/', to: '/mijiabar/zh-TW' },
+  { from: '/mijiabar/zh-TW/', to: '/mijiabar/zh-TW' },
 
   { from: '/zh/octoshot', to: '/octoshot/zh/' },
   { from: '/zh/octoshot/', to: '/octoshot/zh/' },

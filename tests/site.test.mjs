@@ -26,7 +26,7 @@ test('Stow page keeps the direct DMG and the latest-release refresh', () => {
 });
 
 test('MijiaBar pages keep the merged org repo, GPL label, and phone menu', () => {
-  for (const path of ['public/mijiabar/index.html', 'public/mijiabar/zh-CN.html']) {
+  for (const path of ['public/mijiabar/index.html', 'public/mijiabar/zh-CN.html', 'public/mijiabar/zh-TW.html']) {
     const html = read(path);
     assert.match(html, /https:\/\/github\.com\/Beastry\/MijiaBar/);
     assert.match(html, /GPL-3\.0-only/);
@@ -35,6 +35,27 @@ test('MijiaBar pages keep the merged org repo, GPL label, and phone menu', () =>
     assert.doesNotMatch(html, /href=""/);
     assert.doesNotMatch(html, /href="#"/);
   }
+});
+
+test('MijiaBar language menus can switch to Traditional Chinese on the brand site', () => {
+  for (const path of ['public/mijiabar/index.html', 'public/mijiabar/zh-CN.html', 'public/mijiabar/zh-TW.html']) {
+    const html = read(path);
+    assert.match(html, /hreflang="zh-Hant" href="https:\/\/beastry\.app\/mijiabar\/zh-TW\.html"/, path);
+    assert.match(html, /hreflang="zh-Hans" href="https:\/\/beastry\.app\/mijiabar\/zh-CN\.html"/, path);
+    assert.match(html, /hreflang="en" href="https:\/\/beastry\.app\/mijiabar\/"/, path);
+    assert.match(html, /rel="canonical" href="https:\/\/beastry\.app\/mijiabar\//, path);
+    assert.match(html, /property="og:url" content="https:\/\/beastry\.app\/mijiabar\//, path);
+    assert.doesNotMatch(html, /www\.neardws\.com\/MijiaBar/, path);
+    assert.match(html, /href="zh-TW\.html" hreflang="zh-Hant" lang="zh-TW" data-lang="zh-TW"/, path);
+  }
+  assert.match(
+    read('public/mijiabar/index.html'),
+    /var F=\{"en":"index\.html","zh-CN":"zh-CN\.html","zh-TW":"zh-TW\.html"\}/,
+  );
+  assert.doesNotMatch(read('public/mijiabar/zh-CN.html'), /var F=/);
+  assert.match(read('public/mijiabar/zh-TW.html'), /<html lang="zh-TW"/);
+  assert.match(read('public/mijiabar/zh-TW.html'), /property="og:locale" content="zh_TW"/);
+  assert.match(read('public/mijiabar/zh-TW.html'), /藍色小屋圖示/);
 });
 
 test('Octoshot download fallback and phone menu stay in place', () => {

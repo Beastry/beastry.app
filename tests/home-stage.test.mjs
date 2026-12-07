@@ -87,14 +87,17 @@ test('homepage is the approved welcome and a manual product stage', () => {
   assert.match(read('public/mijiabar/index.html'), /Home stuff—tap me\./);
   assert.match(read('public/mijiabar/index.html'), /blue house icon/);
   assert.match(read('public/mijiabar/zh-CN.html'), /蓝色小屋图标/);
+  assert.match(read('public/mijiabar/zh-TW.html'), /藍色小屋圖示/);
   assert.match(read('public/mijiabar/index.html'), /assets\/icon\.png/);
   assert.match(read('public/mijiabar/zh-CN.html'), /assets\/icon\.png/);
+  assert.match(read('public/mijiabar/zh-TW.html'), /assets\/icon\.png/);
   assert.match(read('public/mijiabar/index.html'), /rel="icon"[^>]*href="\/mijiabar\/assets\/icon\.png"/);
   assert.match(data, /octoshot-zh-hero-home-640-/);
   assert.match(data, /octoshot-en-hero-home-640-/);
   assert.match(data, /srcsetEn:/);
   assert.doesNotMatch(read('public/mijiabar/index.html'), /mijiabar-swallow-icon/);
   assert.doesNotMatch(read('public/mijiabar/zh-CN.html'), /mijiabar-swallow-icon/);
+  assert.doesNotMatch(read('public/mijiabar/zh-TW.html'), /mijiabar-swallow-icon/);
   assert.doesNotMatch(read('src/data/site.ts'), /mijiabar-swallow-icon/);
   assert.match(read('public/letterbee/index.html'), /\/media\/h\/letterbee-icon-28-/);
   assert.match(read('public/letterbee/index.html'), /\/media\/h\/letterbee-148-/);

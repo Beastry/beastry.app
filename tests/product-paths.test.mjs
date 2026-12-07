@@ -9,6 +9,7 @@ const live = [
   '/stow/',
   '/mijiabar/',
   '/mijiabar/zh-CN',
+  '/mijiabar/zh-TW',
   '/octoshot/',
   '/octoshot/zh/',
   '/octoshot/en/',
@@ -35,6 +36,10 @@ test('language-prefixed product guesses redirect to the live page for that langu
   assert.equal(productAliasLocation('/en/octoshot/'), '/octoshot/en/');
   assert.equal(productAliasLocation('/mijiabar/zh'), '/mijiabar/zh-CN');
   assert.equal(productAliasLocation('/mijiabar/en'), '/mijiabar/');
+  assert.equal(productAliasLocation('/mijiabar/zh-tw'), '/mijiabar/zh-TW');
+  assert.equal(productAliasLocation('/mijiabar/zh-tw/'), '/mijiabar/zh-TW');
+  assert.equal(productAliasLocation('/mijiabar/zh-TW/'), '/mijiabar/zh-TW');
+  assert.equal(productAliasLocation('/mijiabar/zh-TW'), null);
   assert.equal(productAliasLocation('/octoshot/zh-CN'), '/octoshot/zh/');
   assert.equal(productAliasLocation('/stow/zh'), '/stow/');
   assert.equal(productAliasLocation('/zh/letterbee'), null);
@@ -65,6 +70,7 @@ test('product intro pages share a works rail and a details rail', () => {
     ['public/stow/index.html', '/en', '/stow/'],
     ['public/mijiabar/index.html', '/en', '/mijiabar/'],
     ['public/mijiabar/zh-CN.html', '/zh', '/mijiabar/zh-CN'],
+    ['public/mijiabar/zh-TW.html', '/zh', '/mijiabar/zh-TW'],
     ['public/octoshot/en/index.html', '/en', '/octoshot/en/'],
     ['public/octoshot/zh/index.html', '/zh', '/octoshot/zh/'],
     ['public/letterbee/index.html', '/zh', '/letterbee/'],
@@ -90,6 +96,7 @@ test('product intro pages share a works rail and a details rail', () => {
   assert.match(read('public/stow/index.html'), /href="\/zh"/);
   assert.match(read('public/stow/index.html'), /class="beastry-rail-label">Works</);
   assert.match(read('public/mijiabar/zh-CN.html'), /class="beastry-rail-label">作品</);
+  assert.match(read('public/mijiabar/zh-TW.html'), /class="beastry-rail-label">作品</);
   assert.match(read('public/octoshot/zh/index.html'), /class="beastry-rail-label">作品</);
 });
 
@@ -110,6 +117,7 @@ test('the works rail is a tick list on the page, not a filled sidebar slab', () 
     ['public/stow/index.html', 'en'],
     ['public/mijiabar/index.html', 'en'],
     ['public/mijiabar/zh-CN.html', 'zh'],
+    ['public/mijiabar/zh-TW.html', 'zh'],
     ['public/octoshot/en/index.html', 'en'],
     ['public/octoshot/zh/index.html', 'zh'],
     ['public/agentkey/index.html', 'zh'],
@@ -144,7 +152,8 @@ test('the works rail is a tick list on the page, not a filled sidebar slab', () 
       assert.match(nav, /href="\/mijiabar\/"/, path);
       assert.match(nav, /href="\/octoshot\/en\/"/, path);
     } else {
-      assert.match(nav, /href="\/mijiabar\/zh-CN"/, path);
+      const mijiabar = path.endsWith('zh-TW.html') ? '/mijiabar/zh-TW' : '/mijiabar/zh-CN';
+      assert.match(nav, new RegExp(`href="${mijiabar.split('/').join('\\/')}"`), path);
       assert.match(nav, /href="\/octoshot\/zh\/"/, path);
     }
   }
