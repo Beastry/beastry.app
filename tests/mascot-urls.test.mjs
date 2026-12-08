@@ -71,7 +71,7 @@ test('pages request the approved squirrel and swallow bytes under new names', ()
   ]) {
     assert.match(redirects, new RegExp(`^${from.replaceAll('/', '\\/')} ${to.replaceAll('/', '\\/')} 301$`, 'm'), from);
   }
-  for (const page of ['public/stow/index.html', 'public/mijiabar/index.html', 'public/mijiabar/zh-CN.html']) {
+  for (const page of ['public/stow/index.html', 'public/mijiabar/index.html', 'public/mijiabar/zh-CN.html', 'public/mijiabar/zh-TW.html']) {
     const html = text(page);
     assert.doesNotMatch(html, /src="\/media\/stow-squirrel\.png"|src="\/media\/stow-squirrel-220\.webp"/, page);
     assert.doesNotMatch(html, /src="\/media\/mijiabar-swallow\.png"|src="\/media\/mijiabar-swallow-190\.webp"/, page);
@@ -82,8 +82,10 @@ test('pages request the approved squirrel and swallow bytes under new names', ()
   assert.doesNotMatch(text('public/stow/index.html'), new RegExp(`src="${urls.stowPng.replaceAll('/', '\\/')}"`));
   assert.match(text('public/mijiabar/index.html'), /\/media\/h\/mijiabar-swallow-148-/);
   assert.match(text('public/mijiabar/zh-CN.html'), /\/media\/h\/mijiabar-swallow-148-/);
+  assert.match(text('public/mijiabar/zh-TW.html'), /\/media\/h\/mijiabar-swallow-148-/);
   assert.doesNotMatch(text('public/mijiabar/index.html'), new RegExp(`src="${urls.swallowPng.replaceAll('/', '\\/')}"`));
   assert.doesNotMatch(text('public/mijiabar/zh-CN.html'), new RegExp(`src="${urls.swallowPng.replaceAll('/', '\\/')}"`));
+  assert.doesNotMatch(text('public/mijiabar/zh-TW.html'), new RegExp(`src="${urls.swallowPng.replaceAll('/', '\\/')}"`));
   assert.match(text('public/_headers'), /\/media\/h\/\*[\s\S]*immutable/);
   const stable440 = createHash('sha256').update(read('public/media/stow-squirrel-440.webp')).digest('hex');
   const published440 = createHash('sha256').update(read(`public${urls.stow440}`)).digest('hex');

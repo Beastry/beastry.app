@@ -228,6 +228,7 @@ const htmlFiles = [
   'public/stow/index.html',
   'public/mijiabar/index.html',
   'public/mijiabar/zh-CN.html',
+  'public/mijiabar/zh-TW.html',
   'public/octoshot/en/index.html',
   'public/octoshot/zh/index.html',
   'public/agentkey/index.html',
