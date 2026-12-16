@@ -9,7 +9,7 @@ export interface MatchedRelease {
   notesUrl: string;
 }
 
-const repoFor: Record<ReleasePattern, string> = {
+export const releaseRepos: Record<ReleasePattern, string> = {
   stow: 'Beastry/stow',
   mijiabar: 'Beastry/MijiaBar',
   octoshot: 'Beastry/Octoshot',
@@ -43,7 +43,7 @@ export function matchRelease(release: unknown, pattern: ReleasePattern): Matched
   if (!body || body.draft === true || body.prerelease === true) return null;
   const tag = body.tag_name;
   if (typeof tag !== 'string' || !/^v\d+\.\d+\.\d+$/.test(tag)) return null;
-  const repo = repoFor[pattern];
+  const repo = releaseRepos[pattern];
   const assets = assetsOf(body);
   const published = typeof body.published_at === 'string' && /^\d{4}-\d{2}-\d{2}/.test(body.published_at)
     ? body.published_at.slice(0, 10)

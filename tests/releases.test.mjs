@@ -79,7 +79,7 @@ test('each pinned card cites one version in the fallback and the page updates ev
     if (!file) continue;
     const bare = file.version.slice(1);
     assert.equal(file.assetName.includes(bare), true, product.slug);
-    assert.equal(file.href.endsWith(`/${file.version}/${file.assetName}`), true, product.slug);
+    assert.equal(file.href, `/download/${product.slug}`, product.slug);
     assert.equal(file.releaseUrl.endsWith(`/${file.version}`), true, product.slug);
     const note = `${file.version} ${file.published} ${file.assetName} ${file.sourceRestZh} ${file.sourceRestEn}`;
     const versions = note.match(/\d+\.\d+\.\d+/g);

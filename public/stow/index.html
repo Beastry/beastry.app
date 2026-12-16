@@ -634,7 +634,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 13.
         <a href="/stow/" hreflang="en" aria-current="page">EN</a>
       </span>
       <a href="https://github.com/Beastry/stow">GitHub</a>
-      <a class="btn btn-primary btn-sm" href="https://github.com/Beastry/stow/releases/latest">Download</a>
+      <a class="btn btn-primary btn-sm" data-stow-download href="/download/stow">Download</a>
     </nav>
   </div>
 </header>
@@ -653,7 +653,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 13.
       <div class="beastry-copy">
         <p class="lede">See what’s inside and take the next step, without extracting a thing. Packing for someone else? Stow makes sure it opens on their computer too.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" data-stow-download href="https://github.com/Beastry/stow/releases/download/v0.1.13/Stow-0.1.13.dmg">Download for Mac</a>
+          <a class="btn btn-primary" data-stow-download href="/download/stow">Download for Mac</a>
           <a class="btn btn-ghost" href="https://github.com/Beastry/stow">Read the source</a>
         </div>
         <div class="brew"><code>brew install --cask beastry/tap/stow</code><button type="button" class="brew-copy" data-copy="brew install --cask beastry/tap/stow" aria-label="Copy the Homebrew command"><svg class="c" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 5.5v-1a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1" stroke-linecap="round"/></svg><svg class="t" width="15" height="15" aria-hidden="true"><use href="#i-tick"/></svg></button></div>
@@ -668,7 +668,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 13.
           <div><dt>License</dt><dd><a href="https://github.com/Beastry/stow/blob/main/LICENSE">GPL-3.0</a></dd></div>
         </dl>
         <div class="beastry-details-links">
-          <a data-stow-download href="https://github.com/Beastry/stow/releases/download/v0.1.13/Stow-0.1.13.dmg">Download <span data-stow-file>Stow-0.1.13.dmg</span></a>
+          <a data-stow-download href="/download/stow">Download <span data-stow-file>Stow-0.1.13.dmg</span></a>
           <a href="https://github.com/Beastry/stow">GitHub</a>
         </div>
       </aside>
@@ -1100,7 +1100,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 13.
     <img class="mark" src="favicon.svg" width="112" height="112" alt="" loading="lazy" decoding="async">
     <h2>Open your next archive<br>with Stow.</h2>
     <div class="hero-cta">
-      <a class="btn btn-primary" data-stow-download href="https://github.com/Beastry/stow/releases/download/v0.1.13/Stow-0.1.13.dmg">Download for Mac</a>
+      <a class="btn btn-primary" data-stow-download href="/download/stow">Download for Mac</a>
       <a class="btn btn-ghost" href="https://github.com/Beastry/stow">Read the source</a>
     </div>
     <div class="brew"><code>brew install --cask beastry/tap/stow</code><button type="button" class="brew-copy" data-copy="brew install --cask beastry/tap/stow" aria-label="Copy the Homebrew command"><svg class="c" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 5.5v-1a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1" stroke-linecap="round"/></svg><svg class="t" width="15" height="15" aria-hidden="true"><use href="#i-tick"/></svg></button></div>
@@ -1123,7 +1123,8 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 13.
 
 <script>
 (() => {
-  // Refresh the direct links while keeping the bundled DMG URL usable if the lookup fails.
+  // Point these buttons at the DMG from the latest stable release.
+  // If this lookup fails, /download/stow still resolves that file.
   fetch('https://api.github.com/repos/Beastry/stow/releases/latest')
     .then(response => response.ok ? response.json() : null)
     .then(release => {

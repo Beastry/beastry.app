@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { onRequest } from '../functions/_middleware.ts';
 import { langStorageKey } from '../src/i18n.ts';
+import { downloadRoutes } from '../src/lib/download.ts';
 import {
   langFromAcceptLanguage,
   languageRedirect,
@@ -94,6 +95,10 @@ test('localized URLs, product sites, and llms.txt are not redirected', () => {
     '/octoshot/en/',
     '/octoshot/zh/',
     '/llms.txt',
+    '/download/stow',
+    '/download/stow/',
+    '/download/mijiabar',
+    '/download/octoshot/',
     '/works/',
     '/participate/',
     '/favicon.svg',
@@ -127,10 +132,10 @@ test('the Pages middleware returns the redirect or the static asset', async () =
   assert.match(asset.headers.get('content-type'), /text\/plain/);
 });
 
-test('Pages only invokes the function for negotiable paths', () => {
+test('Pages invokes functions for language negotiation and the stable downloads', () => {
   const routes = JSON.parse(read('public/_routes.json'));
   assert.equal(routes.version, 1);
-  assert.deepEqual(routes.include, negotiatedRoutes());
+  assert.deepEqual(routes.include, [...negotiatedRoutes(), ...downloadRoutes()]);
   for (const excluded of ['/stow', '/stow/*', '/mijiabar', '/mijiabar/*', '/octoshot', '/octoshot/*', '/llms.txt', '/zh', '/zh/*', '/en', '/en/*']) {
     assert.ok(routes.exclude.includes(excluded), excluded);
   }
