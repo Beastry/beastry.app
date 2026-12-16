@@ -129,19 +129,27 @@ test('the function follows GitHub once and then uses the edge cache', async () =
   }
 });
 
-test('a GitHub failure still redirects to the release page', async () => {
+test('a GitHub failure is retried once and then redirects to the release page', async () => {
   const previous = globalThis.fetch;
-  globalThis.fetch = async () => new Response('no', { status: 403 });
+  const previousCaches = globalThis.caches;
+  let calls = 0;
+  globalThis.caches = undefined;
+  globalThis.fetch = async () => {
+    calls += 1;
+    return new Response('no', { status: 403 });
+  };
   try {
     const response = await onRequest({
       request: new Request('https://beastry.app/download/octoshot'),
       params: { product: 'octoshot' },
     });
+    assert.equal(calls, 2);
     assert.equal(response.status, 302);
     assert.equal(response.headers.get('location'), 'https://github.com/Beastry/Octoshot/releases/latest');
     assert.equal(response.headers.get('cache-control'), 'no-store');
   } finally {
     globalThis.fetch = previous;
+    globalThis.caches = previousCaches;
   }
 });
 

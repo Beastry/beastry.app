@@ -40,6 +40,13 @@ function isAssetUrl(slug: DownloadSlug, url: string): boolean {
   }
 }
 
+/** The DMG URL for this release, or null when the release cannot be offered. */
+export function matchedDownloadUrl(slug: string, release: unknown): string | null {
+  if (!isDownloadSlug(slug)) return null;
+  const matched = matchRelease(release, slug);
+  return matched && isAssetUrl(slug, matched.url) ? matched.url : null;
+}
+
 /**
  * Where a stable download address sends the visitor.
  * A known product never 404s. A missing or unusable release goes to that repo's latest-release page.
@@ -56,8 +63,7 @@ export function downloadRedirect(slug: string, release: unknown): Response {
     });
   }
 
-  const matched = matchRelease(release, slug);
-  const asset = matched && isAssetUrl(slug, matched.url) ? matched.url : null;
+  const asset = matchedDownloadUrl(slug, release);
   const cache = asset ? `public, max-age=${downloadCacheSeconds}` : 'no-store';
   return new Response(null, {
     status: 302,

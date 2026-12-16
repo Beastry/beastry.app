@@ -4,6 +4,7 @@ import {
   githubReleaseHeaders,
   isDownloadSlug,
   latestReleaseApi,
+  matchedDownloadUrl,
 } from '../../src/lib/download.ts';
 import { releaseRepos } from '../../src/lib/releases.ts';
 
@@ -28,46 +29,57 @@ function edgeCache(): EdgeCache | null {
   return storage?.default ?? null;
 }
 
-async function readRelease(repo: string): Promise<unknown> {
-  const api = latestReleaseApi(repo);
-  const key = new Request(api, { method: 'GET' });
+async function cachedRelease(repo: string): Promise<unknown> {
   const cache = edgeCache();
+  if (!cache) return null;
   try {
-    if (cache) {
-      const hit = await cache.match(key);
-      if (hit) {
-        try {
-          return await hit.json();
-        } catch {
-          /* The stored body was unusable. Read GitHub again. */
-        }
-      }
-    }
+    const hit = await cache.match(new Request(latestReleaseApi(repo), { method: 'GET' }));
+    if (!hit) return null;
+    return await hit.json();
+  } catch {
+    return null;
+  }
+}
 
-    const response = await fetch(api, {
-      headers: githubReleaseHeaders,
-      signal: AbortSignal.timeout(4000),
-    });
-    if (!response.ok) return null;
-    const body: unknown = await response.json();
-    if (body === null || typeof body !== 'object') return null;
-    if (cache) {
-      const stored = new Response(JSON.stringify(body), {
+async function storeRelease(repo: string, body: unknown): Promise<void> {
+  const cache = edgeCache();
+  if (!cache) return;
+  try {
+    await cache.put(
+      new Request(latestReleaseApi(repo), { method: 'GET' }),
+      new Response(JSON.stringify(body), {
         headers: {
           'Content-Type': 'application/json',
           'Cache-Control': `public, max-age=${downloadCacheSeconds}`,
         },
-      });
-      try {
-        await cache.put(key, stored);
-      } catch {
-        /* The redirect still works without the edge cache. */
-      }
-    }
-    return body;
+      }),
+    );
   } catch {
-    return null;
+    /* The redirect still works without the edge cache. */
   }
+}
+
+/** Two tries. A cache error must not skip the fetch, and a body we cannot use is not stored. */
+async function readRelease(repo: string, slug: string): Promise<unknown> {
+  const cached = await cachedRelease(repo);
+  if (matchedDownloadUrl(slug, cached)) return cached;
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const response = await fetch(latestReleaseApi(repo), {
+        headers: githubReleaseHeaders,
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!response.ok) continue;
+      const body: unknown = await response.json();
+      if (!matchedDownloadUrl(slug, body)) continue;
+      await storeRelease(repo, body);
+      return body;
+    } catch {
+      /* Try once more. The caller falls back to the release page if both tries fail. */
+    }
+  }
+  return null;
 }
 
 export async function onRequest(context: DownloadContext): Promise<Response> {
@@ -85,5 +97,5 @@ export async function onRequest(context: DownloadContext): Promise<Response> {
 
   const slug = context.params.product ?? '';
   if (!isDownloadSlug(slug)) return downloadRedirect(slug, null);
-  return downloadRedirect(slug, await readRelease(releaseRepos[slug]));
+  return downloadRedirect(slug, await readRelease(releaseRepos[slug], slug));
 }
