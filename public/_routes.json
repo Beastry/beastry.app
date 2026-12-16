@@ -11,7 +11,13 @@
     "/about",
     "/about/",
     "/agents",
-    "/agents/"
+    "/agents/",
+    "/download/stow",
+    "/download/stow/",
+    "/download/mijiabar",
+    "/download/mijiabar/",
+    "/download/octoshot",
+    "/download/octoshot/"
   ],
   "exclude": [
     "/stow",

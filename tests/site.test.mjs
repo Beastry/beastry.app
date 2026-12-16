@@ -4,10 +4,10 @@ import test from 'node:test';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
-test('Stow page keeps the direct DMG and the latest-release refresh', () => {
+test('Stow page keeps the stable download and the latest-release refresh', () => {
   const html = read('public/stow/index.html');
-  const pinned = 'https://github.com/Beastry/stow/releases/download/v0.1.13/Stow-0.1.13.dmg';
-  assert.equal(html.split(pinned).length - 1, 3);
+  assert.equal(html.split('href="/download/stow"').length - 1, 4);
+  assert.equal(html.split('https://github.com/Beastry/stow/releases/download/v0.1.13/Stow-0.1.13.dmg').length - 1, 0);
   assert.match(html, /fetch\('https:\/\/api\.github\.com\/repos\/Beastry\/stow\/releases\/latest'\)/);
   assert.match(html, /const filename = `Stow-\$\{tag\.slice\(1\)\}\.dmg`;/);
   assert.match(html, /asset\.state === 'uploaded'/);
@@ -60,7 +60,8 @@ test('MijiaBar language menus can switch to Traditional Chinese on the brand sit
 
 test('Octoshot download fallback and phone menu stay in place', () => {
   const html = read('public/octoshot/zh/index.html');
-  assert.match(html, /data-fallback="https:\/\/github\.com\/Beastry\/Octoshot\/releases\/latest"/);
+  assert.match(html, /data-fallback="\/download\/octoshot"/);
+  assert.match(html, /href="\/download\/octoshot"/);
   assert.match(html, /\.catch\(\(\)=>\{e\.href=t\}\)/);
   assert.match(html, /class="beastry-nav-mobile"/);
   assert.match(html, /href="\/octoshot\/zh\/#features"/);

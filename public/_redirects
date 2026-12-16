@@ -4,6 +4,12 @@
 /zh/    /zh    301
 /en/    /en    301
 
+# Stable installer addresses. functions/download/[product].ts resolves the DMG.
+# A trailing slash is the same address. The function also strips it when this file does not run.
+/download/stow/ /download/stow 301
+/download/mijiabar/ /download/mijiabar 301
+/download/octoshot/ /download/octoshot 301
+
 # Language-prefixed product guesses, and locale paths copied from a sibling product.
 # The path names the language. Stow has no Chinese product page, so /zh/stow still goes to /stow/.
 # Live product URLs (/stow/, /mijiabar/, /mijiabar/zh-CN, /mijiabar/zh-TW, /octoshot/zh/, /octoshot/en/) are not listed.
