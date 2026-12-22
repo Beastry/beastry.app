@@ -55,7 +55,7 @@ test('display-sized files exist at the published size and pages do not request t
   for (const page of pages) {
     assert.doesNotMatch(text(page), /\/media\/stow-squirrel-440\.webp/, page);
   }
-  assert.match(text('public/stow/index.html'), /v0\.1\.21|0\.1\.21/);
+  assert.match(text('public/stow/index.html'), /v0\.1\.22|0\.1\.22/);
   assert.match(text('public/mijiabar/index.html'), /0\.1\.16/);
   assert.match(text('public/octoshot/en/index.html'), /0\.3\.3/);
 });

@@ -123,7 +123,7 @@ test('mother-site navigation is Chinese or English, with real destinations', () 
 
 test('pinned downloads and logo files are the sourced ones', () => {
   const data = read('src/data/site.ts');
-  assert.match(data, /Stow-0\.1\.21\.dmg/);
+  assert.match(data, /Stow-0\.1\.22\.dmg/);
   assert.match(data, /MijiaBar-0\.1\.16\.dmg/);
   assert.match(data, /Octoshot-v0\.3\.3-macOS\.dmg/);
   assert.match(data, /\/stow\/favicon\.svg/);

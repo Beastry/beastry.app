@@ -37,13 +37,13 @@ The version, date, and filename in the table are what the page shows until the b
 
 | Product | Words on the page | Published |
 | --- | --- | --- |
-| Stow | [Stow-0.1.21.dmg](https://github.com/Beastry/stow/releases/download/v0.1.21/Stow-0.1.21.dmg) | 2026-12-22 |
+| Stow | [Stow-0.1.22.dmg](https://github.com/Beastry/stow/releases/download/v0.1.22/Stow-0.1.22.dmg) | 2026-12-22 |
 | MijiaBar | [MijiaBar-0.1.16.dmg](https://github.com/Beastry/MijiaBar/releases/download/v0.1.16/MijiaBar-0.1.16.dmg) | 2026-11-11 |
 | Octoshot | [Octoshot-v0.3.3-macOS.dmg](https://github.com/Beastry/Octoshot/releases/download/v0.3.3/Octoshot-v0.3.3-macOS.dmg) | 2026-11-14 |
 
-Stow’s own page, the MijiaBar pages, and the Octoshot pages use the same fixed addresses. Their scripts can still replace a button with the direct file after `releases/latest` loads. MijiaBar v0.1.16 and Octoshot v0.3.3 were still the latest non-draft releases on 2026-11-30. Stow’s page text names 0.1.21 until that script runs.
+Stow’s own page, the MijiaBar pages, and the Octoshot pages use the same fixed addresses. Their scripts can still replace a button with the direct file after `releases/latest` loads. MijiaBar v0.1.16 and Octoshot v0.3.3 were still the latest non-draft releases on 2026-11-30. Stow’s page text names 0.1.22 until that script runs.
 
-Requirements and install lines are copied from the Stow README, the MijiaBar README, the Octoshot getting-started page, and the Octoshot README. The Homebrew line is the Stow README command; the cask at [Beastry/homebrew-tap `Casks/stow.rb`](https://github.com/Beastry/homebrew-tap/blob/main/Casks/stow.rb) was version 0.1.21 and `depends_on macos: :tahoe` on 2026-12-22.
+Requirements and install lines are copied from the Stow README, the MijiaBar README, the Octoshot getting-started page, and the Octoshot README. The Homebrew line is the Stow README command; the cask at [Beastry/homebrew-tap `Casks/stow.rb`](https://github.com/Beastry/homebrew-tap/blob/main/Casks/stow.rb) was version 0.1.22 and `depends_on macos: :tahoe` on 2026-12-22.
 
 ## Pull request 3
 
@@ -79,10 +79,10 @@ Pinned downloads were still the latest non-draft releases that day: Stow 0.1.13,
 
 ## Stow refresh on 2026-12-22
 
-Beastry/stow v0.1.21 was the latest release (published 2026-12-22 UTC, `Stow-0.1.21.dmg` uploaded), and the cask was at 0.1.21. The pin moved from 0.1.13 to 0.1.21 in `src/data/site.ts` and on Stow’s page. MijiaBar 0.1.16 and Octoshot 0.3.3 were still the latest releases that day.
+Beastry/stow v0.1.22 was the latest release (published 2026-12-22 UTC, `Stow-0.1.22.dmg` uploaded), and the cask was at 0.1.22. The version moved from 0.1.13 to 0.1.22 in `src/data/site.ts` and on Stow’s page. MijiaBar 0.1.16 and Octoshot 0.3.3 were still the latest releases that day.
 
-- `public/stow/release-notes/` gained v0.1.14 to v0.1.21, copied unchanged from `website/release-notes/` in Beastry/stow.
-- `public/stow/index.html` is Stow’s redesigned page, copied from `website/index.html` at commit `3b98c76` ([Beastry/stow#473](https://github.com/Beastry/stow/pull/473), merged 2026-12-22), plus the comma fix from [Beastry/stow#475](https://github.com/Beastry/stow/pull/475). One line of #475 is left out: its formats table says Stow creates DMGs, while the README of 0.1.21, the version offered here, says it opens and extracts them. Bring that line over with a release that confirms it. It sizes itself to its own column (`container: page` on `main`), so it fits beside the works rail.
+- `public/stow/release-notes/` gained v0.1.14 to v0.1.22, copied unchanged from `website/release-notes/` in Beastry/stow.
+- `public/stow/index.html` is Stow’s redesigned page, copied from `website/index.html` at commit `3b98c76` ([Beastry/stow#473](https://github.com/Beastry/stow/pull/473), merged 2026-12-22), plus both corrections from [Beastry/stow#475](https://github.com/Beastry/stow/pull/475): the commas, and the formats table saying Stow creates DMGs for Macs. DMG packing is in the 0.1.2 release notes and in [`PARITY.md` at v0.1.22](https://github.com/Beastry/stow/blob/v0.1.22/PARITY.md) (“Create disk image (DMG)”). It sizes itself to its own column (`container: page` on `main`), so it fits beside the works rail.
 - What this site adds to that page: the works rail, the language link, the phone menu (720px and below), the direct DMG link with its refresh script, display-sized pictures, and one block right after the hero, `<section class="beastry-about">`, with the squirrel’s card and the Details list. When re-importing the page, move that block as a whole. Its styles are in `public/brand/product-frame.css`.
 - `public/stow/assets/social-card.png` is new, from the same folder. It is the picture shown when the page is shared, and the page asks for it at `https://beastry.app/stow/assets/social-card.png`.
 - The new page no longer shows Recents or the longer walkthrough (`tour/install-3`, `install-5`, and `pack-1` to `pack-5`). Those files stay in `public/stow/assets/` because their addresses are already published and `scripts/size-page-images.mjs` reads them.
