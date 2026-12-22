@@ -1,27 +1,29 @@
 ---
-import type { Product } from '../data/site';
+import { productAka, type Product } from '../data/site';
+import { langOf } from '../i18n';
 
 interface Props {
   products: Product[];
 }
 
 const { products } = Astro.props;
+const lang = langOf(Astro.params);
 const listed = products.filter((product) => product.download);
 ---
 
 {
   listed.length > 0 && (
     <div class="download-list">
-      <h3 class="status-heading" id="downloads">
-        <span lang="zh-Hans">安装包</span>
-        <span lang="en">Installers</span>
-      </h3>
-      <p class="status-lede">
+      <h2 class="section-title" id="downloads">
+        <span lang="zh-Hans">怎么安装</span>
+        <span lang="en">How to install</span>
+      </h2>
+      <p class="section-lede">
         <span lang="zh-Hans">
-          安装包都放在 GitHub Release 上。出了新版，版本、日期、文件名、更新说明和下载链接会一起换成最新一版。读不到 GitHub 时，就保持这一页写好的版本。
+          安装包都来自各应用的 GitHub Release。能连上 GitHub 时，这里显示的就是最新版本。
         </span>
         <span lang="en">
-          Installers live on GitHub Releases. A newer release updates the version, date, filename, notes, and download link together. If GitHub cannot be read, the version written on this page stays.
+          Every installer comes from the app’s own GitHub releases. When GitHub can be reached, this page shows the newest version.
         </span>
       </p>
       <ul class="download-grid">
@@ -29,10 +31,10 @@ const listed = products.filter((product) => product.download);
           const file = product.download!;
           return (
             <li class="download-card" id={`${product.slug}-download`}>
-              <h4>
+              <h3>
                 {product.name}
-                {product.aka && <span class="aka">{product.aka}</span>}
-              </h4>
+                {productAka(product, lang) && <span class="aka">{productAka(product, lang)}</span>}
+              </h3>
               <p class="release-line">
                 <span data-release data-release-version data-repo={file.repo} data-pattern={file.pattern}>
                   {file.version}
@@ -47,12 +49,9 @@ const listed = products.filter((product) => product.download);
                 >
                   {file.published}
                 </time>
-                <span class="muted">
-                  {' '}
-                  ·{' '}
-                  <span data-release data-release-asset data-repo={file.repo} data-pattern={file.pattern}>
-                    {file.assetName}
-                  </span>
+                <span aria-hidden="true"> · </span>
+                <span data-release data-release-asset data-repo={file.repo} data-pattern={file.pattern}>
+                  {file.assetName}
                 </span>
               </p>
               <p>
@@ -65,24 +64,20 @@ const listed = products.filter((product) => product.download);
               </p>
               <p class="download-actions">
                 <a
-                  class="button ghost"
+                  class="text-link"
                   data-release
                   data-repo={file.repo}
                   data-pattern={file.pattern}
                   href={file.href}
                 >
+                  {/* The filename is already in the release line; the link stays one line. */}
                   <span lang="zh-Hans">
-                    下载{' '}
-                    <span data-release data-release-asset data-repo={file.repo} data-pattern={file.pattern}>
-                      {file.assetName}
-                    </span>
+                    下载{' '}<span class="visually-hidden">{product.name}{' '}</span>Mac 版
                   </span>
                   <span lang="en">
-                    Download{' '}
-                    <span data-release data-release-asset data-repo={file.repo} data-pattern={file.pattern}>
-                      {file.assetName}
-                    </span>
+                    Download{' '}<span class="visually-hidden">{product.name}{' '}</span>for Mac
                   </span>
+                  <span aria-hidden="true"> ›</span>
                 </a>
                 <a
                   data-release
@@ -92,53 +87,59 @@ const listed = products.filter((product) => product.download);
                   href={file.releaseUrl}
                   rel="noreferrer"
                 >
-                  <span lang="zh-Hans">这一版的更新说明</span>
-                  <span lang="en">This release’s notes</span>
+                  <span lang="zh-Hans">更新说明</span>
+                  <span lang="en">Release notes</span>
                 </a>
               </p>
-              <p class="footnote">
-                <span lang="zh-Hans">
-                  版本与日期来自 GitHub Release{' '}
-                  <span data-release data-release-version data-repo={file.repo} data-pattern={file.pattern}>
-                    {file.version}
+              <details class="download-source">
+                <summary>
+                  <span lang="zh-Hans">信息来源</span>
+                  <span lang="en">Sources</span>
+                </summary>
+                <p class="footnote">
+                  <span lang="zh-Hans">
+                    版本与日期来自 GitHub Release{' '}
+                    <span data-release data-release-version data-repo={file.repo} data-pattern={file.pattern}>
+                      {file.version}
+                    </span>
+                    （<time
+                      data-release
+                      data-release-date
+                      data-repo={file.repo}
+                      data-pattern={file.pattern}
+                      datetime={file.published}
+                    >
+                      {file.published}
+                    </time>{' '}
+                    发布），文件名{' '}
+                    <span data-release data-release-asset data-repo={file.repo} data-pattern={file.pattern}>
+                      {file.assetName}
+                    </span>
+                    。{file.sourceRestZh}
                   </span>
-                  （<time
-                    data-release
-                    data-release-date
-                    data-repo={file.repo}
-                    data-pattern={file.pattern}
-                    datetime={file.published}
-                  >
-                    {file.published}
-                  </time>{' '}
-                  发布），文件名{' '}
-                  <span data-release data-release-asset data-repo={file.repo} data-pattern={file.pattern}>
-                    {file.assetName}
+                  <span lang="en">
+                    Version and date are GitHub release{' '}
+                    <span data-release data-release-version data-repo={file.repo} data-pattern={file.pattern}>
+                      {file.version}
+                    </span>{' '}
+                    (published{' '}
+                    <time
+                      data-release
+                      data-release-date
+                      data-repo={file.repo}
+                      data-pattern={file.pattern}
+                      datetime={file.published}
+                    >
+                      {file.published}
+                    </time>
+                    ), file{' '}
+                    <span data-release data-release-asset data-repo={file.repo} data-pattern={file.pattern}>
+                      {file.assetName}
+                    </span>
+                    . {file.sourceRestEn}
                   </span>
-                  。{file.sourceRestZh}
-                </span>
-                <span lang="en">
-                  Version and date are GitHub release{' '}
-                  <span data-release data-release-version data-repo={file.repo} data-pattern={file.pattern}>
-                    {file.version}
-                  </span>{' '}
-                  (published{' '}
-                  <time
-                    data-release
-                    data-release-date
-                    data-repo={file.repo}
-                    data-pattern={file.pattern}
-                    datetime={file.published}
-                  >
-                    {file.published}
-                  </time>
-                  ), file{' '}
-                  <span data-release data-release-asset data-repo={file.repo} data-pattern={file.pattern}>
-                    {file.assetName}
-                  </span>
-                  . {file.sourceRestEn}
-                </span>
-              </p>
+                </p>
+              </details>
             </li>
           );
         })}

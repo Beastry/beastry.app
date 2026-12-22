@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { productHref, products, site, statusMeta } from '../../data/site';
+import ContactList from '../../components/ContactList.astro';
+import { productAka, productHref, products, site, statusMeta } from '../../data/site';
 import { langOf, langPaths } from '../../i18n';
 
 export function getStaticPaths() {
@@ -9,41 +10,42 @@ export function getStaticPaths() {
 
 const lang = langOf(Astro.params);
 
-const description = 'Beastry 的帮助：每个产品的 Bug 和建议进它自己的 GitHub 仓库。没有账号，也没有论坛。';
+const description = '遇到问题或有建议？选对应的应用，在 GitHub 上告诉我们。本站没有账号，也没有论坛。';
 const descriptionEn =
-  'Help for Beastry. Bugs and suggestions go to each product’s own GitHub repository. There is no account and no forum.';
+  'Found a problem or have a suggestion? Pick the app and tell us on GitHub. This site has no accounts and no forum.';
 ---
 
 <Base title="帮助" titleEn="Help" description={description} descriptionEn={descriptionEn}>
-  <article class="page help-page">
+  <article class="page">
     <div class="wrap">
-      <div class="prose">
-        <p class="kicker"><span lang="zh-Hans">帮助</span><span lang="en">Help</span></p>
-        <h1><span lang="zh-Hans">帮助</span><span lang="en">Help</span></h1>
-        <p lang="zh-Hans">
-          每个产品的 Bug 和建议都进它自己的 GitHub Issues，标题不同，方便认。新的产品想法不要写进某个产品的仓库，请到
-          <a href={site.ideaIssue} rel="noreferrer">Beastry/ideas</a>。没有账号，也没有论坛。
-        </p>
-        <p lang="en">
-          A bug or a suggestion goes to that product’s own GitHub issues, with a title that says which it is. A new product idea belongs in Beastry/ideas, not in an existing app’s repo. There is no account and no forum.
-        </p>
-      </div>
+      <h1><span lang="zh-Hans">帮助</span><span lang="en">Help</span></h1>
+      <p class="lede">
+        <span lang="zh-Hans">遇到问题或有建议？选下面对应的应用，在 GitHub 上告诉我们。需要一个 GitHub 账号。</span>
+        <span lang="en">Found a problem or have a suggestion? Pick the app below and tell us on GitHub. You need a GitHub account.</span>
+      </p>
 
       <ul class="help-list">
         {
           products.map((product) => {
             const status = statusMeta[product.status];
+            const aka = productAka(product, lang);
+            const external = product.href.startsWith('http');
             return (
               <li id={product.slug}>
                 <div class="help-head">
-                  <h2>
-                    {product.name}
-                    {product.aka && <span class="aka">{product.aka}</span>}
-                  </h2>
-                  <p class={`status status-${product.status}`}>
-                    <span lang="zh-Hans">{status.zh}</span>
-                    <span lang="en">{status.en}</span>
-                  </p>
+                  {product.logo && (
+                    <img class="help-icon" src={product.logo.webSrc ?? product.logo.src} width="40" height="40" alt="" loading="lazy" decoding="async" />
+                  )}
+                  <div>
+                    <h2>
+                      {product.name}
+                      {aka && <span class="aka">{aka}</span>}
+                    </h2>
+                    <p class="status">
+                      <span lang="zh-Hans">{status.zh}</span>
+                      <span lang="en">{status.en}</span>
+                    </p>
+                  </div>
                 </div>
                 <p>
                   <span lang="zh-Hans">{product.summaryZh}</span>
@@ -51,23 +53,20 @@ const descriptionEn =
                 </p>
                 <p class="project-links">
                   <a href={product.bugUrl} rel="noreferrer">
-                    <span lang="zh-Hans">报告 Bug</span>
-                    <span lang="en">Report a bug</span>
+                    <span lang="zh-Hans">报告问题</span>
+                    <span lang="en">Report a problem</span>
                   </a>
-                  {' · '}
                   <a href={product.suggestUrl} rel="noreferrer">
                     <span lang="zh-Hans">提建议</span>
                     <span lang="en">Suggest a change</span>
                   </a>
-                  {' · '}
                   <a href={`${product.github}/issues`} rel="noreferrer">
-                    <span lang="zh-Hans">已有 Issue</span>
-                    <span lang="en">Existing issues</span>
+                    <span lang="zh-Hans">已有反馈</span>
+                    <span lang="en">See reports</span>
                   </a>
-                  {' · '}
-                  <a href={productHref(product, lang)} rel={product.href.startsWith('http') ? 'noreferrer' : undefined}>
-                    <span lang="zh-Hans">{product.href.startsWith('http') ? '仓库' : '介绍页'}</span>
-                    <span lang="en">{product.href.startsWith('http') ? 'Repository' : 'Product page'}</span>
+                  <a href={productHref(product, lang)} rel={external ? 'noreferrer' : undefined}>
+                    <span lang="zh-Hans">{external ? '仓库' : '了解更多'}</span>
+                    <span lang="en">{external ? 'Repository' : 'Learn more'}</span>
                   </a>
                 </p>
               </li>
@@ -76,28 +75,26 @@ const descriptionEn =
         }
       </ul>
 
-      <div class="prose">
-        <h2><span lang="zh-Hans">安全</span><span lang="en">Security</span></h2>
-        <p lang="zh-Hans">
-          如果发现漏洞，请寄到 <a href="mailto:security@beastry.app">security@beastry.app</a>。AgentKey 的 README 写明尚未经过安全审计。
+      <section class="prose-row">
+        <h2><span lang="zh-Hans">新应用的想法</span><span lang="en">An idea for a new app</span></h2>
+        <p>
+          <span lang="zh-Hans">请提交到 <a href={site.ideaIssue} rel="noreferrer">Beastry/ideas</a>，不要写进某个应用的仓库。</span>
+          <span lang="en">Send it to <a href={site.ideaIssue} rel="noreferrer">Beastry/ideas</a>, not to an existing app’s repository.</span>
         </p>
-        <p lang="en">
-          If you find a vulnerability, email security@beastry.app. AgentKey’s README says it has not been security-audited.
-        </p>
+      </section>
 
-        <h2><span lang="zh-Hans">其他联系</span><span lang="en">Other contact</span></h2>
-        <ul>
-          {
-            site.emails.map((email) => (
-              <li>
-                <a href={`mailto:${email.address}`}>{email.address}</a>
-                <span lang="zh-Hans"> — {email.labelZh}</span>
-                <span lang="en"> — {email.labelEn}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
+      <section class="prose-row">
+        <h2><span lang="zh-Hans">安全</span><span lang="en">Security</span></h2>
+        <p>
+          <span lang="zh-Hans">如果发现漏洞，请写信到 <a href="mailto:security@beastry.app">security@beastry.app</a>，不要公开提交。AgentKey 的 README 写明尚未经过安全审计。</span>
+          <span lang="en">If you find a vulnerability, email <a href="mailto:security@beastry.app">security@beastry.app</a> instead of posting it in public. AgentKey’s README says it has not been security-audited.</span>
+        </p>
+      </section>
+
+      <section class="prose-row">
+        <h2><span lang="zh-Hans">联系我们</span><span lang="en">Contact</span></h2>
+        <ContactList />
+      </section>
     </div>
   </article>
 </Base>

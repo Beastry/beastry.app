@@ -74,12 +74,9 @@ body.beastry-with-rail {
 }
 
 .beastry-home img {
-  width: 26px;
-  height: 26px;
+  width: 40px;
+  height: 40px;
   flex: 0 0 auto;
-  border-radius: 8px;
-  object-fit: cover;
-  background: transparent;
 }
 
 .beastry-home small {
@@ -273,7 +270,7 @@ body.beastry-with-rail {
   padding: 1rem 1.05rem 1.1rem;
   border: 1px solid color-mix(in srgb, CanvasText 14%, transparent);
   border-radius: 18px;
-  background: color-mix(in srgb, Canvas 94%, CanvasText 6%);
+  background: color-mix(in srgb, var(--bg, Canvas) 94%, CanvasText 6%);
   color: CanvasText;
   text-align: start;
 }
@@ -334,12 +331,25 @@ body.beastry-with-rail {
   text-align: start;
 }
 
+.beastry-intro-body > * {
+  min-width: 0;
+}
+
+/* Some product sites set word-break: keep-all for Chinese. On a phone a long clause then
+   cannot break and pushes the page sideways, so the intro (headline included) goes back to
+   normal Chinese line breaking there. line-break: strict still keeps 。 off the line start. */
+@media (max-width: 640px) {
+  .beastry-intro {
+    word-break: normal;
+  }
+}
+
 .beastry-details {
   margin: 0;
   padding: 1rem 1.05rem 1.1rem;
   border: 1px solid color-mix(in srgb, CanvasText 14%, transparent);
   border-radius: 18px;
-  background: color-mix(in srgb, Canvas 94%, CanvasText 6%);
+  background: color-mix(in srgb, var(--bg, Canvas) 94%, CanvasText 6%);
   color: CanvasText;
 }
 
@@ -398,6 +408,157 @@ body.beastry-with-rail {
   text-decoration: underline;
 }
 
+/* One compact band under the product's own first picture: the mascot, then the facts.
+   The product's headline, buttons, and screenshot come first and stay as the product drew them. */
+.hero:has(+ .beastry-about) {
+  padding-bottom: clamp(20px, 2.6vw, 32px);
+}
+
+.beastry-about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 1rem;
+  text-align: start;
+}
+
+.beastry-about .beastry-mascot-card,
+.beastry-about .beastry-details {
+  padding: 1.35rem 1.5rem;
+  border: 0;
+  border-radius: 22px;
+  background: var(--bg-2, color-mix(in srgb, var(--bg, Canvas) 94%, CanvasText 6%));
+  color: var(--ink, CanvasText);
+}
+
+.beastry-about .beastry-mascot-card {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 1rem 1.6rem;
+  align-items: center;
+}
+
+.beastry-about h2 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+/* The page is English. The Chinese line follows each English one, a step quieter. */
+.beastry-about [lang="zh-Hans"] {
+  color: var(--ink-2, color-mix(in srgb, CanvasText 68%, Canvas));
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.beastry-about h2 [lang="zh-Hans"] {
+  margin-left: 0.35rem;
+  font-size: 0.92rem;
+}
+
+.beastry-about .beastry-mascot-line {
+  margin: 0.25rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.beastry-about dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1.4rem;
+  margin: 0.95rem 0 0;
+}
+
+.beastry-about dl > div + div {
+  margin-top: 0;
+}
+
+.beastry-about .beastry-wide {
+  grid-column: 1 / -1;
+}
+
+.beastry-about .beastry-mascot-line [lang="zh-Hans"] {
+  display: inline-block;
+}
+
+.beastry-about dt {
+  color: var(--ink-2, color-mix(in srgb, CanvasText 68%, Canvas));
+  opacity: 1;
+}
+
+.beastry-about dd {
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.beastry-about .beastry-mascot-card dd [lang="zh-Hans"] {
+  display: block;
+  font-size: 0.88rem;
+}
+
+.beastry-about .beastry-details-links {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin-top: 0.55rem;
+}
+
+.beastry-about .beastry-details-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  min-height: 44px;
+  color: var(--accent-ink, inherit);
+}
+
+/* Measured on the page column, not the window: the rail takes 208px of it. */
+@container (width <= 960px) {
+  .beastry-about-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (width <= 640px) {
+  .beastry-about .beastry-mascot-card {
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+    justify-items: start;
+    text-align: start;
+    align-items: start;
+  }
+
+  /* The picture sits beside the name and the line; the facts use the full width below. */
+  .beastry-about .beastry-mascot-card img {
+    grid-row: 1 / span 2;
+    width: 84px;
+  }
+
+  .beastry-about .beastry-mascot-card > div {
+    display: contents;
+  }
+
+  .beastry-about .beastry-mascot-card h2 {
+    align-self: end;
+  }
+
+  .beastry-about .beastry-mascot-line {
+    margin: 0;
+  }
+
+  .beastry-about .beastry-mascot-card dl {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 0.4rem;
+  }
+
+  .beastry-about h2 [lang="zh-Hans"] {
+    display: block;
+    margin-left: 0;
+  }
+}
+
 .stow-lang {
   display: inline-flex;
   align-items: center;
@@ -406,6 +567,8 @@ body.beastry-with-rail {
 }
 
 .stow-lang a {
+  display: inline-flex;
+  align-items: center;
   min-height: 32px;
   padding: 0.2rem 0.45rem;
   border-radius: 999px;
@@ -500,7 +663,7 @@ body.beastry-with-rail {
   margin: 0.2rem auto 1.4rem;
   padding: 0.75rem 1rem;
   border-radius: 18px;
-  background: color-mix(in srgb, var(--beastry-bar, CanvasText) 14%, Canvas);
+  background: color-mix(in srgb, var(--beastry-bar, CanvasText) 14%, var(--bg, Canvas));
   color: CanvasText;
 }
 
@@ -516,10 +679,17 @@ body.beastry-with-rail {
   font-weight: 650;
 }
 
+/* The intro pages for works without a site of their own wear the mother site's
+   cream and charcoal, and follow the system's light or dark setting. */
+:root:has(> body.beastry-dev) {
+  color-scheme: light dark;
+}
+
 body.beastry-dev {
+  --bg: light-dark(#fff6ee, #2a2421);
   margin: 0;
-  background: Canvas;
-  color: CanvasText;
+  background: var(--bg);
+  color: light-dark(#2a2421, #fff6ee);
   font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
   line-height: 1.55;
 }
@@ -547,12 +717,16 @@ body.beastry-dev .lede {
 }
 
 body.beastry-dev .beastry-btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
   margin-top: 0.35rem;
-  padding: 0.55rem 0.95rem;
+  padding: 0.55rem 1.15rem;
   border-radius: 999px;
-  background: var(--beastry-bar, CanvasText);
-  color: Canvas;
+  /* The work's own colour, deep enough for cream words on it. */
+  background: color-mix(in srgb, var(--beastry-bar, #6b625b) 58%, #2a2421);
+  color: #fff6ee;
   font-weight: 650;
   text-decoration: none;
 }

@@ -51,6 +51,8 @@ export interface ProductShot {
   srcset?: string;
   /** English-page srcset, when the screenshot differs by language. */
   srcsetEn?: string;
+  /** The capture carries its own window shadow in a transparent margin, so it gets no card behind it. */
+  floating?: boolean;
 }
 
 export type ReleasePattern = 'stow' | 'mijiabar' | 'octoshot';
@@ -89,10 +91,13 @@ export interface Product {
   slug: string;
   name: string;
   aka?: string;
+  /** English for `aka`, when it is a remark rather than a second name. */
+  akaEn?: string;
   mark: MarkName;
   /** What the old placeholder drawing depicted. Not shown when a real logo exists. */
   markLabel: string;
   status: ProductStatus;
+  /** One plain sentence that says what the app does, for someone who has never heard of it. */
   summaryZh: string;
   summaryEn: string;
   detailZh: string;
@@ -106,8 +111,6 @@ export interface Product {
   /** Short factual caveat shown on the card. */
   noteZh?: string;
   noteEn?: string;
-  wash: string;
-  washDark: string;
   logo?: ProductLogo;
   shot?: ProductShot;
   download?: ProductDownload;
@@ -170,17 +173,15 @@ export const products: Product[] = [
     mark: 'squirrel',
     markLabel: '松鼠',
     status: 'beta',
-    summaryZh: '原生 macOS 压缩包工具。',
-    summaryEn: 'A native macOS archive tool.',
+    summaryZh: '压缩包工具：先看里面有什么，再取出需要的文件。',
+    summaryEn: 'An archive tool: look inside first, then take out only what you need.',
     detailZh:
-      '浏览、预览、解压并打包多种压缩格式。免费开源，安装与 Finder 集成接在真实引擎上。',
+      '原生 macOS 应用。不用解压，就能浏览、搜索和预览里面的文件。打包时说清楚给谁用，Stow 会让对方的电脑也能打开。免费、开源。',
     detailEn:
-      'Browse, preview, extract, and pack many archive formats. Free and open source, on a real archive engine.',
+      'A native macOS app. Browse, search, and preview files without extracting the archive. Say who a new archive is for, and Stow makes sure it opens on their computer too. Free and open source.',
     href: '/stow/',
     github: 'https://github.com/Beastry/stow',
     platform: 'macOS',
-    wash: '#FFD6C7',
-    washDark: '#2C261C',
     logo: {
       src: '/stow/favicon.svg',
       altZh: 'Stow 应用图标',
@@ -195,12 +196,13 @@ export const products: Product[] = [
       altEn: 'Stow browsing a photos folder inside an archive',
       source: 'https://github.com/Beastry/stow/blob/main/website/assets/grid-light.webp',
       srcset: '/media/stow-grid-light-640.webp 640w, /media/stow-grid-light-1280.webp 1280w',
+      floating: true,
     },
     download: {
-      version: 'v0.1.13',
-      published: '2026-11-29',
-      assetName: 'Stow-0.1.13.dmg',
-      href: 'https://github.com/Beastry/stow/releases/download/v0.1.13/Stow-0.1.13.dmg',
+      version: 'v0.1.21',
+      published: '2026-12-22',
+      assetName: 'Stow-0.1.21.dmg',
+      href: 'https://github.com/Beastry/stow/releases/download/v0.1.21/Stow-0.1.21.dmg',
       repo: 'Beastry/stow',
       pattern: 'stow',
       requirementsZh: 'macOS 26 或更高。Apple 芯片和 Intel 都可以。',
@@ -213,11 +215,11 @@ export const products: Product[] = [
         '下载 DMG，把 Stow 拖进“应用程序”。也可以用 Homebrew：brew install --cask beastry/tap/stow。',
       installEn:
         'Download the DMG and drag Stow to Applications. Or: brew install --cask beastry/tap/stow.',
-      releaseUrl: 'https://github.com/Beastry/stow/releases/tag/v0.1.13',
+      releaseUrl: 'https://github.com/Beastry/stow/releases/tag/v0.1.21',
       sourceRestZh:
-        '系统要求与安装步骤来自仓库 README。Homebrew cask 于 2026-11-30 核对为 0.1.13，且 depends_on macos: tahoe。',
+        '系统要求与安装步骤来自仓库 README。Homebrew cask 于 2026-12-22 核对为 0.1.21，且 depends_on macos: tahoe。',
       sourceRestEn:
-        'Requirements and install steps are from the repo README. The Homebrew cask was checked on 2026-11-30: version 0.1.13, and it depends on macOS Tahoe.',
+        'Requirements and install steps are from the repo README. The Homebrew cask was checked on 2026-12-22: version 0.1.21, and it depends on macOS Tahoe.',
     },
     ...issueLinks('Beastry/stow'),
     extraLinks: [
@@ -239,20 +241,18 @@ export const products: Product[] = [
     mark: 'cat',
     markLabel: '猫',
     status: 'beta',
-    summaryZh: '米家设备的 macOS 菜单栏。',
-    summaryEn: 'Mi Home menu bar for macOS.',
+    summaryZh: '在 Mac 菜单栏里控制米家设备。',
+    summaryEn: 'Control your Mi Home devices from the Mac menu bar.',
     detailZh:
-      '在菜单栏查看和控制米家设备，也可以通过命令行和 MCP 交给 Agent。扫码登录，凭据留在系统钥匙串。',
+      '可以查看设备状态，也可以通过命令行和 MCP 把设备交给 Agent 控制。扫码登录，凭据留在系统钥匙串。',
     detailEn:
-      'See and control Mi Home devices from the menu bar, or hand them to an agent through the CLI and MCP. Sign-in is a QR code; credentials stay in the Keychain.',
+      'See the state of each device, or let an agent control them through the CLI and MCP. Sign-in is a QR code; credentials stay in the Keychain.',
     href: '/mijiabar/zh-CN',
     hrefEn: '/mijiabar/',
     github: 'https://github.com/Beastry/MijiaBar',
     platform: 'macOS',
     noteZh: '非官方，与小米公司无关。',
     noteEn: 'Unofficial. Not affiliated with Xiaomi.',
-    wash: '#FFD6C7',
-    washDark: '#3A261C',
     logo: {
       src: '/mijiabar/assets/icon.png',
       altZh: 'MijiaBar 的蓝色小屋图标。燕子只是页面上的插画。',
@@ -306,18 +306,16 @@ export const products: Product[] = [
     mark: 'octopus',
     markLabel: '章鱼',
     status: 'beta',
-    summaryZh: '八只手，一次截完。',
-    summaryEn: 'macOS screenshot with on-device AI.',
+    summaryZh: '截图、长截图和录屏工具，AI 在你的 Mac 上运行。',
+    summaryEn: 'Screenshots, scrolling captures, and screen recording, with AI that runs on your Mac.',
     detailZh:
-      'macOS 原生截图：区域、窗口、全屏、滚动拼接和录屏，智能处理留在本机。菜单栏常驻。正式发布版面向 Apple Silicon。',
+      '原生 macOS 应用，常驻菜单栏。可以截取区域、窗口和全屏。正式发布版面向 Apple Silicon。',
     detailEn:
-      'A native macOS capture tool. Region, window, fullscreen, scrolling capture, and recording, with on-device AI. The release build targets Apple Silicon.',
+      'A native macOS app that stays in the menu bar. Capture a region, a window, or the full screen. The release build targets Apple Silicon.',
     href: '/octoshot/zh/',
     hrefEn: '/octoshot/en/',
     github: 'https://github.com/Beastry/Octoshot',
     platform: 'macOS',
-    wash: '#D6ECE7',
-    washDark: '#1A3530',
     logo: {
       src: '/octoshot/brand/logo.svg',
       altZh: '一酱，Octoshot 的红章鱼标志',
@@ -335,8 +333,8 @@ export const products: Product[] = [
       altEn: 'Capture scene from the Octoshot site',
       source:
         'https://github.com/Beastry/Octoshot/blob/main/website/public/screenshots/zh/hero-web.webp and website/public/screenshots/en/hero-web.webp',
-      noteZh: '官网写明这些画面是按界面生成的，不是手截的屏幕照片。',
-      noteEn: 'The product site says these scenes are generated from the UI, not hand-captured screenshots.',
+      noteZh: '画面按界面生成，不是手动截图',
+      noteEn: 'Generated from the app’s interface, not a hand-taken screenshot',
     },
     download: {
       version: 'v0.3.3',
@@ -346,9 +344,9 @@ export const products: Product[] = [
       repo: 'Beastry/Octoshot',
       pattern: 'octoshot',
       requirementsZh:
-        '官网写需要 macOS 14 或更高，捕获要允许屏幕录制。README 写正式发布版只支持 Apple 芯片；Intel Mac 请留在旧版。旧版的版本号仓库没有写出。',
+        'macOS 14 或更高，只支持 Apple 芯片；Intel Mac 请留在旧版。截图需要允许屏幕录制。',
       requirementsEn:
-        'The product site says macOS 14 or later, and capture needs Screen Recording permission. The README says release builds support Apple silicon only; Intel Macs should stay on an older build. That older version number is not named in the repo.',
+        'macOS 14 or later, on Apple silicon only. Intel Macs should stay on an older build. Capturing needs Screen Recording permission.',
       osZh: 'macOS 14 或更高',
       osEn: 'macOS 14 or later',
       chipZh: '正式版仅 Apple 芯片',
@@ -381,12 +379,12 @@ export const products: Product[] = [
     mark: 'owl',
     markLabel: '猫头鹰',
     status: 'developing',
-    summaryZh: '给人与 Agent 的密钥库。',
-    summaryEn: 'Agent-native secrets for Apple.',
+    summaryZh: '给你和 AI Agent 用的密码库。',
+    summaryEn: 'A password vault for you and your AI agents.',
     detailZh:
-      '个人密码库，面向人和 AI Agent。自己的设备之间端到端加密同步，不经过云。Agent 取用密钥需要你用 Touch ID 或 Apple Watch 批准。',
+      '自己的设备之间端到端加密同步，不经过云。Agent 取用密钥需要你用 Touch ID 或 Apple Watch 批准。',
     detailEn:
-      'A personal vault for people and AI agents. Devices sync end to end, with no cloud account. An agent only receives a secret after you approve it with Touch ID or Apple Watch.',
+      'Your devices sync with each other, encrypted end to end, with no cloud in between. An agent only receives a secret after you approve it with Touch ID or Apple Watch.',
     href: '/agentkey/',
     github: 'https://github.com/Beastry/AgentKey',
     logo: {
@@ -397,10 +395,8 @@ export const products: Product[] = [
       webSrc: '/media/agentkey-icon-144.webp',
     },
     platform: 'Apple',
-    noteZh: 'README 写明尚未安全审计。没有 GitHub Release，这里不提供下载。',
-    noteEn: 'The README says it is not audited. There is no GitHub release, so this site has no download.',
-    wash: '#E7E2F6',
-    washDark: '#2A2438',
+    noteZh: 'README 写明尚未经过安全审计。',
+    noteEn: 'Its README says it has not been security-audited.',
     ...issueLinks('Beastry/AgentKey'),
     extraLinks: [
       {
@@ -421,12 +417,12 @@ export const products: Product[] = [
     mark: 'chameleon',
     markLabel: '变色龙',
     status: 'developing',
-    summaryZh: '收藏品，做成 3D 高斯泼溅。',
-    summaryEn: 'Collectibles → 3DGS.',
+    summaryZh: '把收藏品的照片变成 3D，在手机里转着看。',
+    summaryEn: 'Turns photos of your collectibles into 3D you can spin on your phone.',
     detailZh:
-      '用手办、徽章、积木等收藏的多视角照片，在家里的 Apple Silicon Mac 上训练 3D Gaussian Splatting，再在手机里转着看。',
+      '从多个角度拍下手办、徽章、积木等收藏，在家里的 Apple Silicon Mac 上训练成 3D 高斯泼溅（Gaussian Splatting）。',
     detailEn:
-      'Photograph figures, badges, and bricks, train a 3D Gaussian splat on a Mac at home, then turn it over on your phone.',
+      'Photograph figures, badges, or bricks from several angles, then train a 3D Gaussian splat on an Apple Silicon Mac at home.',
     href: '/splatty/',
     github: 'https://github.com/Beastry/Splatty',
     logo: {
@@ -437,10 +433,8 @@ export const products: Product[] = [
       webSrc: '/media/splatty-icon-144.webp',
     },
     platform: 'iPhone · Mac',
-    noteZh: 'README 写的是早期脚手架，接口还会变。没有 Release，不提供下载。',
-    noteEn: 'The README calls it early scaffolding. Interfaces may change. No release, so no download.',
-    wash: '#D6E9F6',
-    washDark: '#1C2A33',
+    noteZh: '还在早期，接口可能会变。',
+    noteEn: 'Early work. Interfaces may still change.',
     ...issueLinks('Beastry/Splatty'),
     extraLinks: [
       {
@@ -462,12 +456,12 @@ export const products: Product[] = [
     mark: 'bee',
     markLabel: '蜜蜂',
     status: 'developing',
-    summaryZh: '慢一点的信。写信、寄信、等信、收信。',
-    summaryEn: 'A slow-mail web app.',
+    summaryZh: '一款写信的网页应用，信要过一阵才会送到。',
+    summaryEn: 'A web app for letters that take their time to arrive.',
     detailZh:
-      'Web 端慢通讯：把写信、寄出、按距离等待、再拆信做成一件完整的事。它故意不快。',
+      '写信、寄出、按距离等待，再拆信。它故意不快。',
     detailEn:
-      'A web app for writing, sending, waiting, and opening letters. The wait is part of the message.',
+      'Write, send, wait, and open. The wait depends on the distance, and it is slow on purpose.',
     href: '/zh/letterbee/',
     hrefEn: '/en/letterbee/',
     github: 'https://github.com/Beastry/LetterBee',
@@ -479,10 +473,8 @@ export const products: Product[] = [
       webSrc: '/media/letterbee-icon-144.webp',
     },
     platform: 'Web',
-    noteZh: '开发规划写的是先做能内测的 Web App。没有 Release，不提供下载。',
-    noteEn: 'The development plan aims at an internal-test web app first. No release, so no download.',
-    wash: '#FFE8B8',
-    washDark: '#332C14',
+    noteZh: '计划先做一个能内测的网页版。',
+    noteEn: 'The plan is a web app for internal testing first.',
     ...issueLinks('Beastry/LetterBee'),
     extraLinks: [
       {
@@ -496,22 +488,21 @@ export const products: Product[] = [
     slug: 'clipboard',
     name: 'clipboard',
     aka: '暂定名',
+    akaEn: 'temporary name',
     mark: 'kangaroo',
     markLabel: '袋鼠',
     status: 'developing',
-    summaryZh: '剪贴板管理，名字还没定。',
-    summaryEn: 'A clipboard manager. The name is temporary.',
+    summaryZh: '剪贴板管理工具。',
+    summaryEn: 'A clipboard manager.',
     detailZh:
-      'GitHub 描述是「剪贴板 / 复制粘贴管理（类 Paste，暂定名）」，方向是原生 macOS。仓库目前只有 README 标题。没有 Release，不提供下载。',
+      '计划做成类似 Paste 的原生 macOS 应用。仓库目前只有 README 标题。',
     detailEn:
-      'The GitHub description calls it a Paste-like clipboard manager and marks the name as temporary. The direction is a native macOS app. The repo is still a title-only README. No release, so no download.',
+      'Planned as a native macOS app, similar to Paste. The repository has only a README title so far.',
     href: '/clipboard/',
     github: 'https://github.com/Beastry/clipboard',
     platform: 'macOS',
-    noteZh: '暂定名。仓库没有许可证文件，也没有安装包。',
-    noteEn: 'Temporary name. The repo has no license file and no installer.',
-    wash: '#F6D2AE',
-    washDark: '#3A2A1C',
+    noteZh: '暂定名。仓库还没有许可证文件。',
+    noteEn: 'Temporary name. The repository has no license file yet.',
     logo: {
       src: '/media/clipboard-icon.png',
       altZh: 'clipboard 的剪贴板标志，本站预览。袋鼠是旁边的插画。名字仍是暂定。',
@@ -525,22 +516,21 @@ export const products: Product[] = [
     slug: 'pdf-reader',
     name: 'pdf-reader',
     aka: '暂定名',
+    akaEn: 'temporary name',
     mark: 'bookworm',
     markLabel: '书虫',
     status: 'developing',
-    summaryZh: 'PDF 管理、阅读、编辑，名字还没定。',
-    summaryEn: 'PDFs: manage, read, edit. The name is temporary.',
+    summaryZh: '管理、阅读和编辑 PDF。',
+    summaryEn: 'Manage, read, and edit PDFs.',
     detailZh:
-      'GitHub 描述是「PDF 管理 / 阅读 / 编辑（暂定名）」。仓库目前只有 README 标题，没有写运行平台。没有 Release，不提供下载。',
+      '仓库目前只有 README 标题，还没有写在哪些平台上运行。',
     detailEn:
-      'The GitHub description says PDF management, reading, and editing, and marks the name as temporary. The repo is still a title-only README and does not name a platform. No release, so no download.',
+      'The repository has only a README title so far, and does not name a platform.',
     href: '/pdf-reader/',
     github: 'https://github.com/Beastry/pdf-reader',
     platform: '—',
-    noteZh: '暂定名。仓库没有许可证文件，也没有安装包。',
-    noteEn: 'Temporary name. The repo has no license file and no installer.',
-    wash: '#E7F0D8',
-    washDark: '#1E2A1C',
+    noteZh: '暂定名。仓库还没有许可证文件。',
+    noteEn: 'Temporary name. The repository has no license file yet.',
     logo: {
       src: '/media/pdf-reader-icon.png',
       altZh: 'pdf-reader 的文档标志，本站预览。书虫是旁边的插画。名字仍是暂定。',
@@ -557,12 +547,12 @@ export const products: Product[] = [
     mark: 'elephant',
     markLabel: '大象',
     status: 'onhold',
-    summaryZh: '一条 B 站链接，做成 Anki 和小红书卡片。',
-    summaryEn: 'Bilibili → Anki + cards.',
+    summaryZh: '把 B 站视频做成 Anki 卡组和小红书卡片。',
+    summaryEn: 'Turns a Bilibili video into an Anki deck and Xiaohongshu cards.',
     detailZh:
-      '从哔哩哔哩字幕生成带时间戳的 Anki 卡组，并同时整理小红书卡片。也可以从本地字幕文件开始。',
+      'Anki 卡组从视频字幕生成，带时间戳。也可以从本地字幕文件开始。',
     detailEn:
-      'Turn a Bilibili video into a timestamped Anki deck and Xiaohongshu cards. Local subtitle files work too.',
+      'The Anki deck is made from the video’s subtitles, with timestamps. Local subtitle files work too.',
     href: '/jiyi-mianbao/',
     github: 'https://github.com/Beastry/jiyi-mianbao',
     logo: {
@@ -573,14 +563,17 @@ export const products: Product[] = [
       webSrc: '/media/jiyi-icon-144.webp',
     },
     platform: 'Python',
-    noteZh: '本站标为搁置。仓库 README 仍有使用说明，没有写“已搁置”，也没有 Release。',
+    noteZh: '本站标为搁置，README 里仍有使用说明。',
     noteEn:
-      'Listed here as on hold. The README still documents how to run it, does not say “on hold,” and there is no release.',
-    wash: '#FFE8B8',
-    washDark: '#332A16',
+      'Listed here as on hold. Its README still explains how to run it.',
     ...issueLinks('Beastry/jiyi-mianbao'),
   },
 ];
+
+/** The second name in the page's language. Remarks such as “temporary name” are translated. */
+export function productAka(product: Pick<Product, 'aka' | 'akaEn'>, lang: 'zh' | 'en'): string | undefined {
+  return lang === 'en' ? (product.akaEn ?? product.aka) : product.aka;
+}
 
 /** Product page in the visitor's language. */
 export function productHref(product: Pick<Product, 'href' | 'hrefEn'>, lang: 'zh' | 'en'): string {
@@ -590,12 +583,4 @@ export function productHref(product: Pick<Product, 'href' | 'hrefEn'>, lang: 'zh
 /** Sourced link in the visitor's language. */
 export function linkHref(link: Pick<SourcedLink, 'href' | 'hrefEn'>, lang: 'zh' | 'en'): string {
   return lang === 'en' && link.hrefEn ? link.hrefEn : link.href;
-}
-
-export function productsByStatus(status: ProductStatus): Product[] {
-  return products.filter((p) => p.status === status);
-}
-
-export function indexLabel(index: number): string {
-  return String(index + 1).padStart(2, '0');
 }

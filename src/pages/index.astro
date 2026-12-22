@@ -6,6 +6,7 @@
  * `Accept-Language`, then Chinese. curl and noscript clients follow that redirect.
  * This page is the fallback for `astro preview`, which does not run Pages Functions.
  */
+import { brand } from '../data/brand-urls';
 import { langStorageKey } from '../i18n';
 
 const zh = new URL('/zh', Astro.site);
@@ -22,7 +23,8 @@ const en = new URL('/en', Astro.site);
     <link rel="alternate" hreflang="zh-Hans" href={zh} />
     <link rel="alternate" hreflang="en" href={en} />
     <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={brand.icon32} sizes="32x32" type="image/png" />
+    <link rel="icon" href={brand.icon96} sizes="96x96" type="image/png" />
     <script is:inline define:vars={{ langStorageKey }}>
       (function () {
         function cookieLang() {

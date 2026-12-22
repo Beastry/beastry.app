@@ -4,6 +4,7 @@ import '@fontsource-variable/outfit';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { brand } from '../data/brand-urls';
 import { site } from '../data/site';
 import { htmlLang, isLang, langStorageKey, localize, ogLocale, unlocalize, type Lang } from '../i18n';
 
@@ -38,7 +39,7 @@ const alternates = lang
       ...(rest === '/' ? [{ hreflang: 'x-default', href: new URL('/', Astro.site) }] : []),
     ]
   : [];
-const ogImage = new URL('/brand/og-1200x630.png', Astro.site);
+const ogImage = new URL(brand.share, Astro.site);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -89,7 +90,8 @@ const jsonLd = {
     <meta name="description" content={metaDescription} />
     {canonical && <link rel="canonical" href={canonical} />}
     {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={brand.icon32} sizes="32x32" type="image/png" />
+    <link rel="icon" href={brand.icon96} sizes="96x96" type="image/png" />
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
     <meta name="theme-color" content="#fff6ee" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#2a2421" media="(prefers-color-scheme: dark)" />
