@@ -6,9 +6,10 @@ This file covers this repository only. Each product repository (Stow, MijiaBar, 
 
 ## What this is
 
-- A static [Astro](https://astro.build) site, deployed to Cloudflare Pages. There is no server, account system, or database.
+- A static [Astro](https://astro.build) site, deployed to Cloudflare Pages. There is no account system or database. The only server code is the two Pages Functions below.
 - The mother site is published twice: Chinese under `/zh/…`, English under `/en/…`.
 - `/` and the old unprefixed paths (`/projects`, `/help`, `/community`, `/about`, `/agents`) are answered by a Pages Function (`functions/_middleware.ts`) with a **302** chosen from the `beastry-lang` cookie, then `Accept-Language`, else `/zh`. `public/_routes.json` limits which paths reach that function.
+- `/download/stow`, `/download/mijiabar`, and `/download/octoshot` are answered by a second Pages Function (`functions/download/[product].ts`) with a **302** to the newest release’s DMG, or to that repository’s `releases/latest` page when GitHub cannot be read. Download buttons link to these addresses.
 - `public/` also carries imported product sites (`stow/`, `mijiabar/`, `octoshot/`) and hand-written intro pages for products that have no site yet (`agentkey/`, `splatty/`, `letterbee/`, `zh/letterbee/`, `en/letterbee/`, `clipboard/`, `pdf-reader/`, `jiyi-mianbao/`). They share `public/brand/product-frame.css` (the works rail).
 
 ## Setup and commands
@@ -21,7 +22,7 @@ npm run dev       # http://localhost:4321 (with trailingSlash 'never', open /age
 npm test          # node:test suites in tests/
 npm run build     # static output in dist/
 npm run check     # astro check (types)
-npm run preview   # serve dist/ (no Pages Function, so / uses the inline fallback in src/pages/index.astro)
+npm run preview   # serve dist/ (no Pages Functions: / uses the inline fallback in src/pages/index.astro, and /download/… is a 404)
 ```
 
 Image tools (need `sharp`, already a transitive dependency):
@@ -43,6 +44,7 @@ node scripts/size-page-images.mjs    # display-sized copies under public/media/h
 | `src/i18n.ts`, `src/middleware.ts`, `src/lib/keep-language.ts` | Language helpers and the build step that keeps one language per page |
 | `src/lib/cocreate.ts` | Take part page: reads public GitHub data in the browser and renders the boards |
 | `src/lib/negotiate.ts`, `functions/_middleware.ts` | Language negotiation for `/` and old paths |
+| `src/lib/download.ts`, `src/lib/releases.ts`, `functions/download/[product].ts` | Fixed download addresses and the match between a release and its installer |
 | `src/styles/global.css` | All mother-site styles (tokens, layout, dark mode, motion) |
 | `public/_redirects`, `public/_headers`, `public/_routes.json` | Cloudflare Pages redirects, headers, and Function routing |
 | `public/llms.txt` | Stable link index for agents |
@@ -61,7 +63,7 @@ node scripts/size-page-images.mjs    # display-sized copies under public/media/h
 
 - Every product fact is sourced. Change facts in `src/data/site.ts` and record the source in `docs/asset-sources.md` when an asset or a pinned release changes.
 - Do not invent download counts, ratings, forums, accounts, security promises, or a product mark that was not verified. Tests check for some of these.
-- Pinned download versions in `site.ts` are the fallback. The page swaps in the latest GitHub release at runtime; keep the pinned file a real, uploaded asset.
+- The version, date, and filename in `site.ts` are what the page shows until the browser reads the latest GitHub release. Keep them those of a real, uploaded asset. The button itself uses `/download/<slug>`, never a versioned file.
 - MijiaBar is unofficial and not affiliated with Xiaomi. AgentKey has not been security-audited. `clipboard` and `pdf-reader` are temporary names. Keep those notes wherever the product appears.
 - Product drawings on this site (squirrel, swallow, 一酱, and the preview animals) are website art, not app icons. The mother-brand mark (book with the pink rabbit, blue cat, and yellow bear) stands for Beastry only.
 

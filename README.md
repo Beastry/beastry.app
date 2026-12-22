@@ -4,7 +4,7 @@
 
 动物意象的产品线，认真对待每个开源项目与贡献者。
 
-本仓库是社区站点，用 [Astro](https://astro.build) 生成纯静态页面，适合部署到 Cloudflare Pages。没有服务端、没有账号系统。
+本仓库是社区站点，用 [Astro](https://astro.build) 生成静态页面，适合部署到 Cloudflare Pages。没有账号系统。语言跳转和三个固定下载地址是 Pages Function，其余页面仍是静态文件。
 
 ## Projects
 
@@ -69,7 +69,7 @@ npm run check    # astro check 类型检查
 4. Node 版本由仓库里的 `.node-version`（26.14.0）决定，不必另设。如果 Pages 项目里设过环境变量 `NODE_VERSION`，删掉它或改成同一个版本，免得两处不一致。不要设成 `22` 这样的大版本号，Astro 7.4 需要 22.23.4 或更新。
 5. 自定义域名绑定 `beastry.app`。
 
-构建命令仍是 `npm run build`，输出目录仍是 `dist`。语言跳转是仓库根目录的 Pages Function（`functions/`），不是 Astro 的 Cloudflare 服务端适配器。`public/_routes.json` 会进 `dist`，只让 `/` 和上面的旧路径进入 Function；`/stow/`、`/mijiabar/`、`/octoshot/`、`/llms.txt` 以及已经带 `/zh`、`/en` 的页面不经过它。
+构建命令仍是 `npm run build`，输出目录仍是 `dist`。语言跳转和固定下载地址是仓库根目录的 Pages Function（`functions/`），不是 Astro 的 Cloudflare 服务端适配器。`public/_routes.json` 会进 `dist`。它让 `/`、上面的旧路径，以及 `/download/stow`、`/download/mijiabar`、`/download/octoshot`（含末尾斜杠）进入 Function。`/stow/`、`/mijiabar/`、`/octoshot/`、`/llms.txt` 以及已经带 `/zh`、`/en` 的页面不经过它。下载地址由 `functions/download/[product].ts` 读取 GitHub 上最新的正式版（非 draft、非 prerelease），302 到那个 DMG。读不到，或发布里没有对得上的安装包时，302 到该仓库的 `releases/latest` 页面，不返回 404。不需要额外的 Cloudflare 密钥或变量。
 
 `/zh/stow` 这类带语言前缀的产品猜测不是母站页面。`public/_redirects` 用 301 把它们送到已经存在的产品地址：`/zh/mijiabar` → `/mijiabar/zh-CN`，`/en/octoshot` → `/octoshot/en/`。Stow 还没有中文产品页，所以 `/zh/stow` 去 `/stow/`。能打开的产品地址不在这张表里。
 

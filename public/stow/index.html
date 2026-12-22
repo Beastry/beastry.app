@@ -606,7 +606,7 @@ footer { padding: 32px 0 56px; font-size: 14px; color: var(--ink-3); }
         <a href="/stow/" hreflang="en" aria-current="page">EN</a>
       </span>
       <a class="keep" href="https://github.com/Beastry/stow">GitHub</a>
-      <a class="btn btn-primary btn-sm" href="https://github.com/Beastry/stow/releases/latest">Download</a>
+      <a class="btn btn-primary btn-sm" data-stow-download href="/download/stow">Download</a>
     </nav>
   </div>
 </header>
@@ -619,7 +619,7 @@ footer { padding: 32px 0 56px; font-size: 14px; color: var(--ink-3); }
     <p class="lede">See what’s inside and take the next step, without extracting a thing. Packing for someone else? Stow makes sure it opens on their computer too.</p>
     <div class="hero-get">
       <div class="get-row">
-        <a class="btn btn-primary" data-stow-download href="https://github.com/Beastry/stow/releases/download/v0.1.21/Stow-0.1.21.dmg">Download for Mac</a>
+        <a class="btn btn-primary" data-stow-download href="/download/stow">Download for Mac</a>
         <div class="brew"><code>brew install --cask beastry/tap/stow</code><button type="button" class="brew-copy" data-copy="brew install --cask beastry/tap/stow" aria-label="Copy the Homebrew command"><svg class="c" width="16" height="16" aria-hidden="true"><use href="#i-copy"/></svg><svg class="t" width="16" height="16" aria-hidden="true"><use href="#i-tick"/></svg></button></div>
       </div>
       <p class="meta">Free and open source. Signed and notarized, for macOS 26 or later.</p>
@@ -660,7 +660,7 @@ footer { padding: 32px 0 56px; font-size: 14px; color: var(--ink-3); }
         <div><dt>Compatibility</dt><dd>Apple silicon and Intel</dd></div>
       </dl>
       <div class="beastry-details-links">
-        <a data-stow-download href="https://github.com/Beastry/stow/releases/download/v0.1.21/Stow-0.1.21.dmg">Download <span data-stow-file>Stow-0.1.21.dmg</span></a>
+        <a data-stow-download href="/download/stow">Download <span data-stow-file>Stow-0.1.21.dmg</span></a>
         <a href="https://github.com/Beastry/stow/releases/latest">Release notes</a>
       </div>
     </aside>
@@ -892,7 +892,7 @@ footer { padding: 32px 0 56px; font-size: 14px; color: var(--ink-3); }
     <svg class="squirrel" viewBox="0 0 908 894" aria-hidden="true"><use href="#squirrel" width="908" height="894"/></svg>
     <div class="wrap">
       <h2>Open your next<br>archive with Stow.</h2>
-      <div class="get-row"><a class="btn btn-ink" data-stow-download href="https://github.com/Beastry/stow/releases/download/v0.1.21/Stow-0.1.21.dmg">Download for Mac</a></div>
+      <div class="get-row"><a class="btn btn-ink" data-stow-download href="/download/stow">Download for Mac</a></div>
       <p class="meta">Early release, for macOS 26 or later on Apple silicon and Intel.</p>
     </div>
   </div>
@@ -913,7 +913,8 @@ footer { padding: 32px 0 56px; font-size: 14px; color: var(--ink-3); }
 
 <script>
 (() => {
-  // Refresh the direct links while keeping the bundled DMG URL usable if the lookup fails.
+  // Point these buttons at the DMG from the latest stable release.
+  // If this lookup fails, /download/stow still resolves that file.
   fetch('https://api.github.com/repos/Beastry/stow/releases/latest')
     .then(response => response.ok ? response.json() : null)
     .then(release => {

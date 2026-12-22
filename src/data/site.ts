@@ -23,7 +23,7 @@ export const statusMeta: Record<
   onhold: { zh: '搁置', en: 'On hold', order: 2 },
 };
 
-/** Versions below were read from GitHub on this date. Buttons can refresh later. */
+/** Versions below were read from GitHub on this date. The page can refresh those words later. Download links use /download/<slug>. */
 export const sourcesChecked = '2026-11-23';
 
 export interface ProductLogo {
@@ -61,6 +61,7 @@ export interface ProductDownload {
   version: string;
   published: string;
   assetName: string;
+  /** Stable path on this site, such as `/download/stow`. A Pages Function redirects it to the current DMG. */
   href: string;
   repo: string;
   pattern: ReleasePattern;
@@ -202,7 +203,7 @@ export const products: Product[] = [
       version: 'v0.1.21',
       published: '2026-12-22',
       assetName: 'Stow-0.1.21.dmg',
-      href: 'https://github.com/Beastry/stow/releases/download/v0.1.21/Stow-0.1.21.dmg',
+      href: '/download/stow',
       repo: 'Beastry/stow',
       pattern: 'stow',
       requirementsZh: 'macOS 26 或更高。Apple 芯片和 Intel 都可以。',
@@ -272,7 +273,7 @@ export const products: Product[] = [
       version: 'v0.1.16',
       published: '2026-11-11',
       assetName: 'MijiaBar-0.1.16.dmg',
-      href: 'https://github.com/Beastry/MijiaBar/releases/download/v0.1.16/MijiaBar-0.1.16.dmg',
+      href: '/download/mijiabar',
       repo: 'Beastry/MijiaBar',
       pattern: 'mijiabar',
       requirementsZh: 'macOS 14 或更高。Apple 芯片和 Intel 都可以。',
@@ -340,7 +341,7 @@ export const products: Product[] = [
       version: 'v0.3.3',
       published: '2026-11-14',
       assetName: 'Octoshot-v0.3.3-macOS.dmg',
-      href: 'https://github.com/Beastry/Octoshot/releases/download/v0.3.3/Octoshot-v0.3.3-macOS.dmg',
+      href: '/download/octoshot',
       repo: 'Beastry/Octoshot',
       pattern: 'octoshot',
       requirementsZh:

@@ -29,17 +29,19 @@ Same files as [Beastry/brand](https://github.com/Beastry/brand).
 
 On 2026-11-23, AgentKey, Splatty, LetterBee, and 记忆面包 had no product site and no logo file in the places checked (repo root, docs, Support, Apps, public). LetterBee’s `public/` only has framework SVGs (`next.svg`, `vercel.svg`, and similar); those are not a product mark. Preview animals drawn later for this website are listed under “Mascot preview” below. They are not files from those repos.
 
-## Releases used as the pinned download
+## Releases shown until the browser can read GitHub
 
-The button starts at this file. If `https://api.github.com/repos/<repo>/releases/latest` returns a matching uploaded asset, the button moves to that file. If the lookup fails, this file stays.
+The download button address is `/download/stow`, `/download/mijiabar`, or `/download/octoshot`. `functions/download/[product].ts` reads the latest non-draft, non-prerelease GitHub release and redirects to its DMG. If that lookup fails, or the release has no matching installer, the same address redirects to that repository’s `releases/latest` page. It does not 404.
 
-| Product | Pinned file | Published |
+The version, date, and filename in the table are what the page shows until the browser reads `releases/latest`. They are not the button address. A product release does not require a new unversioned filename.
+
+| Product | Words on the page | Published |
 | --- | --- | --- |
 | Stow | [Stow-0.1.21.dmg](https://github.com/Beastry/stow/releases/download/v0.1.21/Stow-0.1.21.dmg) | 2026-12-22 |
 | MijiaBar | [MijiaBar-0.1.16.dmg](https://github.com/Beastry/MijiaBar/releases/download/v0.1.16/MijiaBar-0.1.16.dmg) | 2026-11-11 |
 | Octoshot | [Octoshot-v0.3.3-macOS.dmg](https://github.com/Beastry/Octoshot/releases/download/v0.3.3/Octoshot-v0.3.3-macOS.dmg) | 2026-11-14 |
 
-Stow’s own page pins `Stow-0.1.21.dmg` and still refreshes from `releases/latest` with the script from pull request 5. MijiaBar v0.1.16 and Octoshot v0.3.3 were still the latest non-draft releases on 2026-11-30.
+Stow’s own page, the MijiaBar pages, and the Octoshot pages use the same fixed addresses. Their scripts can still replace a button with the direct file after `releases/latest` loads. MijiaBar v0.1.16 and Octoshot v0.3.3 were still the latest non-draft releases on 2026-11-30. Stow’s page text names 0.1.21 until that script runs.
 
 Requirements and install lines are copied from the Stow README, the MijiaBar README, the Octoshot getting-started page, and the Octoshot README. The Homebrew line is the Stow README command; the cask at [Beastry/homebrew-tap `Casks/stow.rb`](https://github.com/Beastry/homebrew-tap/blob/main/Casks/stow.rb) was version 0.1.21 and `depends_on macos: :tahoe` on 2026-12-22.
 
