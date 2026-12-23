@@ -7,7 +7,7 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf
 test('Stow page keeps the stable download and the latest-release refresh', () => {
   const html = read('public/stow/index.html');
   assert.equal(html.split('href="/download/stow"').length - 1, 4);
-  assert.equal(html.split('https://github.com/Beastry/stow/releases/download/v0.1.13/Stow-0.1.13.dmg').length - 1, 0);
+  assert.doesNotMatch(html, /href="https:\/\/github\.com\/Beastry\/stow\/releases\/download\//);
   assert.match(html, /fetch\('https:\/\/api\.github\.com\/repos\/Beastry\/stow\/releases\/latest'\)/);
   assert.match(html, /const filename = `Stow-\$\{tag\.slice\(1\)\}\.dmg`;/);
   assert.match(html, /asset\.state === 'uploaded'/);
@@ -17,7 +17,9 @@ test('Stow page keeps the stable download and the latest-release refresh', () =>
   assert.match(html, /class="nav-fold"/);
   assert.match(html, /id="around"/);
   assert.match(html, /brew install --cask beastry\/tap\/stow/);
-  assert.match(html, /class="stage stage-shot stage-hero"/);
+  assert.match(html, /class="hero-stage"/);
+  assert.match(html, /id="tour"/);
+  assert.doesNotMatch(html, /beastry\.github\.io/);
   assert.match(html, /Signed and notarized/);
   assert.doesNotMatch(html, /\{\{REPO_URL\}\}/);
   assert.doesNotMatch(html, /docs\/developing\.html/);
@@ -121,13 +123,14 @@ test('mother-site navigation is Chinese or English, with real destinations', () 
 
 test('pinned downloads and logo files are the sourced ones', () => {
   const data = read('src/data/site.ts');
-  assert.match(data, /Stow-0\.1\.13\.dmg/);
+  assert.match(data, /Stow-0\.1\.22\.dmg/);
   assert.match(data, /MijiaBar-0\.1\.16\.dmg/);
   assert.match(data, /Octoshot-v0\.3\.3-macOS\.dmg/);
   assert.match(data, /\/stow\/favicon\.svg/);
   assert.match(data, /\/mijiabar\/assets\/icon\.png/);
   assert.match(data, /\/octoshot\/brand\/logo\.svg/);
-  assert.match(read('src/pages/[lang]/index.astro'), /\/brand\/mark-440\.webp/);
+  assert.match(read('src/pages/[lang]/index.astro'), /<Lockup/);
+  assert.match(read('src/pages/[lang]/about.astro'), /<Lockup/);
   assert.doesNotMatch(read('src/pages/[lang]/index.astro'), /mascots-row\.jpg/);
   assert.doesNotMatch(read('src/pages/[lang]/about.astro'), /mascots-row\.jpg/);
   assert.match(read('docs/asset-sources.md'), /list-light\.webp/);

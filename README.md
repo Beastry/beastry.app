@@ -24,14 +24,14 @@
 
 公测里，Stow 用仓库里的应用图标，Octoshot 用一酱。MijiaBar 页面上的燕子是本站预览，下载到的应用仍是蓝色小屋。其余作品的动物是本站预览形象，不是仓库里的正式标志。母品牌 JPG（书与粉兔、蓝猫、黄熊）只代表 Beastry。MijiaBar 是非官方项目，与小米公司无关。AgentKey 尚未经过安全审计。clipboard 和 pdf-reader 的名字仍是暂定。
 
-主站导航还有 `/zh/help`、`/zh/community`（英文版在 `/en/…`）。帮助把 Bug 和建议分到对应 GitHub；社区只链到已有的想法模板和路线图，没有账号或论坛。
+主站页头有作品、下载、参与和关于；帮助（`/zh/help`）和 Agent 说明（`/zh/agents`）在页脚（英文版在 `/en/…`）。帮助把 Bug 和建议分到对应 GitHub。参与页在浏览器里读取 GitHub 的公开数据，列出开放的想法、可以帮忙的任务和最近合并的改动；本站没有账号或论坛。
 
 ### 中英文两个站
 
 - 中文在 `/zh/…`，英文在 `/en/…`。根路径 `/` 和旧地址（`/projects`、`/help`、`/community`、`/about`、`/agents`，含末尾斜杠）由 Pages Function 做 **302**：先看语言开关写入的 Cookie `beastry-lang`，再看请求头 `Accept-Language`，都没有可用偏好时去 `/zh`。已在 `/zh` 或 `/en` 下的地址不再协商。`/zh/` 和 `/en/` 仍 301 到去掉斜杠的地址。
 - 页面仍在 `src/pages/[lang]/` 里中英并排书写（`<span lang="zh-Hans">…</span><span lang="en">…</span>`）。构建时 [`src/middleware.ts`](src/middleware.ts) 删掉不属于当前语言的元素，所以每个发布页只带一种语言。加了 `data-keep-lang` 的元素两边都保留。
 - 链接用 [`src/i18n.ts`](src/i18n.ts) 的 `localize(lang, '/projects')` 生成。语言跳转的逻辑在 [`src/lib/negotiate.ts`](src/lib/negotiate.ts)，由 [`functions/_middleware.ts`](functions/_middleware.ts) 在请求时执行。`public/_redirects` 读不到 `Accept-Language`，所以不要把这些路径再写成 301。
-- 首页和作品页的图片用的是 [`scripts/optimize-images.mjs`](scripts/optimize-images.mjs) 生成的 WebP 小图；改了原图后运行 `node scripts/optimize-images.mjs` 重新生成。松鼠和燕子的替换图用内容哈希文件名（`/media/h/…`），不要在原来的 URL 上盖写。
+- 首页和作品页的图片用的是 [`scripts/optimize-images.mjs`](scripts/optimize-images.mjs) 生成的 WebP 小图；改了原图后运行 `node scripts/optimize-images.mjs` 重新生成。按显示尺寸裁出的副本由 [`scripts/size-page-images.mjs`](scripts/size-page-images.mjs) 生成。松鼠和燕子的替换图用内容哈希文件名（`/media/h/…`），不要在原来的 URL 上盖写。
 
 ## Contact
 
@@ -42,10 +42,10 @@
 
 ## 本地开发
 
-需要 Node.js 20 或更新版本。
+需要 Node.js 22.23.4 或更新版本（Astro 7.4 的要求；更早的 Node 22 在 `npm run build` 时会直接退出）。仓库的 [`.node-version`](.node-version) 固定为 26.14.0（当前 LTS），fnm、mise 等版本管理器和 Cloudflare Pages 都会读它。写代码的人和 agent 的规矩见 [`AGENTS.md`](AGENTS.md)。
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -54,7 +54,8 @@ npm run dev
 ```bash
 npm run build    # 输出到 dist/
 npm run preview  # 本地预览构建结果
-npm test         # 源码与 i18n 单元测试
+npm test         # 路由、语言、产品事实和锁定素材的测试
+npm run check    # astro check 类型检查
 ```
 
 ## 部署到 Cloudflare Pages
@@ -65,7 +66,7 @@ npm test         # 源码与 i18n 单元测试
    - Framework preset: **Astro**
    - Build command: `npm run build`
    - Build output directory: `dist`
-4. 如需指定 Node 版本，设置环境变量 `NODE_VERSION` = `22`（仓库里的 `.node-version` 也是 22）。
+4. Node 版本由仓库里的 `.node-version`（26.14.0）决定，不必另设。如果 Pages 项目里设过环境变量 `NODE_VERSION`，删掉它或改成同一个版本，免得两处不一致。不要设成 `22` 这样的大版本号，Astro 7.4 需要 22.23.4 或更新。
 5. 自定义域名绑定 `beastry.app`。
 
 构建命令仍是 `npm run build`，输出目录仍是 `dist`。语言跳转和固定下载地址是仓库根目录的 Pages Function（`functions/`），不是 Astro 的 Cloudflare 服务端适配器。`public/_routes.json` 会进 `dist`。它让 `/`、上面的旧路径，以及 `/download/stow`、`/download/mijiabar`、`/download/octoshot`（含末尾斜杠）进入 Function。`/stow/`、`/mijiabar/`、`/octoshot/`、`/llms.txt` 以及已经带 `/zh`、`/en` 的页面不经过它。下载地址由 `functions/download/[product].ts` 读取 GitHub 上最新的正式版（非 draft、非 prerelease），302 到那个 DMG。读不到，或发布里没有对得上的安装包时，302 到该仓库的 `releases/latest` 页面，不返回 404。不需要额外的 Cloudflare 密钥或变量。

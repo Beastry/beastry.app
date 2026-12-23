@@ -1,8 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Lockup from '../../components/Lockup.astro';
 import ContactList from '../../components/ContactList.astro';
 import { site } from '../../data/site';
-import { langOf, langPaths } from '../../i18n';
+import { langOf, langPaths, pick } from '../../i18n';
 
 export function getStaticPaths() {
   return langPaths();
@@ -10,62 +11,79 @@ export function getStaticPaths() {
 
 const lang = langOf(Astro.params);
 
-const description = 'Beastry 是做开源 macOS 工具的社区。母品牌是书与粉兔、蓝猫、黄熊。';
+const description = 'Beastry 是一个开源软件社区，做免费的 Mac 小工具。标志是一本书，和粉兔、蓝猫、黄熊。';
 const descriptionEn =
-  'Beastry is a community that makes open-source Mac apps. The mother brand is a book with a pink rabbit, a blue cat, and a yellow bear.';
+  'Beastry is an open-source software community that makes small, free Mac apps. Its logo is a book with a pink rabbit, a blue cat, and a yellow bear.';
 ---
 
 <Base title="关于" titleEn="About" description={description} descriptionEn={descriptionEn}>
   <article class="page about-page">
-    <div class="wrap prose">
-      <p class="kicker"><span lang="zh-Hans">关于</span><span lang="en">About</span></p>
+    <div class="wrap">
       <h1><span lang="zh-Hans">关于 Beastry</span><span lang="en">About Beastry</span></h1>
-      <p lang="zh-Hans">
-        Beastry 做开源的 macOS 工具，也收下一件作品的想法。家在
-        <a href={site.url}>beastry.app</a>。
-      </p>
-      <p lang="en">
-        Beastry makes open-source Mac apps, and collects ideas for what to make next. Home is <a href={site.url}>beastry.app</a>.
+      <p class="lede">
+        <span lang="zh-Hans">Beastry 是一个开源软件社区。我们做免费的 Mac 小工具，也欢迎大家提想法，一起做下一款。</span>
+        <span lang="en">Beastry is an open-source software community. We make small, free Mac apps, and anyone can suggest or help build the next one.</span>
       </p>
 
-      <h2><span lang="zh-Hans">母品牌</span><span lang="en">The mother brand</span></h2>
-      <p lang="zh-Hans">
-        标志是打开的书，书上是粉兔、蓝猫和黄熊。它代表 Beastry，不是某一款应用的图标。Stow、MijiaBar、Octoshot 用它们自己的标志。还没核实到标志的项目，页面上留空。
-      </p>
-      <p lang="en">
-        The mark is an open book with a pink rabbit, a blue cat, and a yellow bear. It stands for Beastry, not for one app. Stow, MijiaBar, and Octoshot use their own marks. A project without a verified mark is left blank.
-      </p>
+      <section class="prose-row">
+        <h2><span lang="zh-Hans">标志</span><span lang="en">The logo</span></h2>
+        <p lang="zh-Hans">
+          一本打开的书，书上是粉兔、蓝猫和黄熊。它代表整个 Beastry，每款应用另有自己的图标。
+        </p>
+        <p lang="en">
+          An open book with a pink rabbit, a blue cat, and a yellow bear. It stands for Beastry as a whole, and each app has an icon of its own.
+        </p>
+        <Lockup
+          class="about-mark"
+          alt={pick(lang, 'Beastry 的标志：打开的书，书上是粉兔、蓝猫和黄熊，旁边是 beastry 字样', 'The Beastry logo: an open book with a pink rabbit, a blue cat, and a yellow bear, beside the word beastry')}
+          sizes="(max-width: 420px) 80vw, 340px"
+        />
+      </section>
 
-      <h2><span lang="zh-Hans">现在有什么</span><span lang="en">What is here now</span></h2>
-      <p lang="zh-Hans">
-        Stow、MijiaBar、Octoshot 在公测，介绍页是
-        <a href="/stow/">/stow</a>、<a href="/mijiabar/">/mijiabar</a>、<a href="/octoshot/">/octoshot</a>。AgentKey、Splatty、LetterBee 还在开发，没有安装包。记忆面包在本站标为搁置；它的 README 自己没有写“已搁置”。完整名单在
-        <a href="/zh/projects">作品</a>。
-      </p>
-      <p lang="en">
-        Stow, MijiaBar, and Octoshot are in public beta. AgentKey, Splatty, and LetterBee are still in development and have no installer. 记忆面包 is listed here as on hold; its own README does not say that. The full list is on <a href="/en/projects">Works</a>.
-      </p>
+      <section class="prose-row">
+        <h2><span lang="zh-Hans">我们的应用</span><span lang="en">Our apps</span></h2>
+        <p lang="zh-Hans">
+          <a href="/stow/">Stow</a>、<a href="/mijiabar/zh-CN">MijiaBar</a>、<a href="/octoshot/zh/">Octoshot</a> 正在公测，可以下载。其他项目在开发中或已暂停，都列在<a href="/zh/projects">作品</a>页。
+        </p>
+        <p lang="en">
+          <a href="/stow/">Stow</a>, <a href="/mijiabar/">MijiaBar</a>, and <a href="/octoshot/en/">Octoshot</a> are in public beta and ready to download. The other projects are in development or on hold. You can see them all on <a href="/en/projects">Works</a>.
+        </p>
+      </section>
 
-      <h2><span lang="zh-Hans">一起做</span><span lang="en">Making things together</span></h2>
-      <p lang="zh-Hans">
-        新想法提交到 <a href={site.ideaIssue} rel="noreferrer">Beastry/ideas</a>。已有产品的问题和建议从 <a href="/zh/help">帮助</a> 进各自仓库。怎么读这些记录、谁来点合并，写在 <a href="/zh/community">参与</a> 和 <a href="/zh/agents">Agent 说明</a>。本站第一方源码和原创文档以
-        <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noreferrer">GPL-3.0-only</a>
-        提供，见本仓库 LICENSE。
-      </p>
-      <p lang="en">
-        New ideas go to <a href={site.ideaIssue} rel="noreferrer">Beastry/ideas</a>. Problems and suggestions for an existing product start at <a href="/en/help">Help</a>. How those records are read, and who merges, is on <a href="/en/community">Take part</a> and <a href="/en/agents">For agents</a>. First-party source and original docs on this site are <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noreferrer">GPL-3.0-only</a>. See this repository’s LICENSE.
-      </p>
+      <section class="prose-row">
+        <h2><span lang="zh-Hans">一起做</span><span lang="en">Making things together</span></h2>
+        <p lang="zh-Hans">
+          有新想法，提交到 <a href={site.ideaIssue} rel="noreferrer">Beastry/ideas</a>。现有应用的问题和建议，从<a href="/zh/help">帮助</a>开始。想接手任务，看<a href="/zh/community">参与</a>；用 agent 写代码，看 <a href="/zh/agents">Agent 说明</a>。
+        </p>
+        <p lang="en">
+          Send a new idea to <a href={site.ideaIssue} rel="noreferrer">Beastry/ideas</a>. For a problem or suggestion about an existing app, start at <a href="/en/help">Help</a>. To pick up a task, see <a href="/en/community">Take part</a>. If you code with an agent, see <a href="/en/agents">For agents</a>.
+        </p>
+      </section>
 
-      <h2><span lang="zh-Hans">安全</span><span lang="en">Security</span></h2>
-      <p lang="zh-Hans">
-        如果发现漏洞，请寄到 <a href="mailto:security@beastry.app">security@beastry.app</a>。AgentKey 的 README 写明尚未经过安全审计，使用前请读它自己的说明。
-      </p>
-      <p lang="en">
-        If you find a vulnerability, email security@beastry.app. AgentKey’s README says it has not had a security audit. Read that note before you rely on it.
-      </p>
+      <section class="prose-row">
+        <h2><span lang="zh-Hans">许可</span><span lang="en">License</span></h2>
+        <p lang="zh-Hans">
+          本站的第一方源码和原创文档以 <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noreferrer">GPL-3.0-only</a> 提供，见本站仓库的 LICENSE。
+        </p>
+        <p lang="en">
+          The first-party source and original docs of this site are <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noreferrer">GPL-3.0-only</a>. See LICENSE in this site’s repository.
+        </p>
+      </section>
 
-      <h2><span lang="zh-Hans">联系</span><span lang="en">Contact</span></h2>
-      <ContactList />
+      <section class="prose-row">
+        <h2><span lang="zh-Hans">安全</span><span lang="en">Security</span></h2>
+        <p lang="zh-Hans">
+          如果发现漏洞，请写信到 <a href="mailto:security@beastry.app">security@beastry.app</a>，不要公开提交。AgentKey 的 README 写明尚未经过安全审计，使用前请先读它的说明。
+        </p>
+        <p lang="en">
+          If you find a vulnerability, email <a href="mailto:security@beastry.app">security@beastry.app</a> instead of posting it in public. AgentKey’s README says it has not been security-audited, so read that note before you rely on it.
+        </p>
+      </section>
+
+      <section class="prose-row">
+        <h2><span lang="zh-Hans">联系我们</span><span lang="en">Contact</span></h2>
+        <ContactList />
+      </section>
     </div>
   </article>
 </Base>

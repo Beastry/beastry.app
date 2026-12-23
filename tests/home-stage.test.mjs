@@ -4,14 +4,18 @@ import test from 'node:test';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
-test('homepage is the approved welcome and a manual product stage', () => {
+test('homepage says what Beastry is in plain words, with a manual product stage', () => {
   const page = read('src/pages/[lang]/index.astro');
   const stage = read('src/components/ProductStage.astro');
   const css = read('src/styles/global.css');
-  assert.match(page, /先用起来/);
-  assert.match(page, /也欢迎留下来/);
-  assert.match(page, /Use them now/);
-  assert.match(page, /\/brand\/mark-440\.webp/);
+  // The opening names the thing on offer and who makes it, in both languages.
+  assert.match(page, /<h1>[\s\S]*免费开源的<br \/>Mac 小工具。[\s\S]*Small Mac apps,<br \/>free and open source\.[\s\S]*<\/h1>/);
+  assert.match(page, /Beastry 是一个开源软件社区/);
+  assert.match(page, /Beastry is an open-source software community/);
+  // Ideas go to GitHub, which does need an account.
+  assert.match(page, /需要一个 GitHub 账号/);
+  assert.match(page, /you need a GitHub account/);
+  assert.match(page, /<Lockup\s+class="welcome-mark"/);
   assert.match(page, /href="#downloads"/);
   assert.match(page, /href=\{localize\(lang, '\/community'\)\}/);
   assert.match(page, /ideaIssue/);
@@ -46,7 +50,7 @@ test('homepage is the approved welcome and a manual product stage', () => {
     '/media/mijiabar-list-light.webp',
     '/media/h/octoshot-zh-hero-home-640-cab055ec.webp',
     '/media/h/octoshot-en-hero-home-640-6f423218.webp',
-    'Stow-0.1.13.dmg',
+    'Stow-0.1.22.dmg',
     'MijiaBar-0.1.16.dmg',
     'Octoshot-v0.3.3-macOS.dmg',
   ]) {
@@ -64,11 +68,11 @@ test('homepage is the approved welcome and a manual product stage', () => {
   assert.match(stage, /file\.chipZh/);
   assert.match(css, /stage-slide:not\(\.is-active\) \.stage-download/);
   assert.match(css, /data-moving\] \.stage-download/);
-  assert.match(css, /translate: 0 -2px/);
-  assert.match(css, /scale: 1\.025/);
+  // The picture is the only thing in the stage that moves on hover, and only a hair.
+  assert.match(css, /\.stage-slide\.is-active:hover \.stage-shot \{\s*scale: 1\.012;/);
+  assert.doesNotMatch(css, /stage-slide\.is-active:hover \{/);
   assert.match(css, /cubic-bezier\(0\.4, 0, 0\.2, 1\)/);
-  assert.match(css, /stage-slide\.is-active:hover \{\s*translate: 0 0 !important/);
-  assert.match(css, /card:hover \.mark \{\s*scale: 1 !important/);
+  assert.match(css, /stage-slide\.is-active:hover \.stage-shot \{\s*scale: 1 !important/);
   assert.match(stage, /dataset\.moving/);
   assert.match(data, /macOS 26 或更高/);
   assert.match(data, /正式版仅 Apple 芯片/);
@@ -158,7 +162,7 @@ test('developing and on-hold intros keep Neil’s lines and do not invent a down
   for (const href of ['/agentkey/', '/splatty/', '/clipboard/', '/pdf-reader/', '/jiyi-mianbao/']) {
     assert.match(data, new RegExp(`href: '${href.replaceAll('/', '\\/')}'`));
   }
-  assert.match(data, /Stow-0\.1\.13\.dmg/);
+  assert.match(data, /Stow-0\.1\.22\.dmg/);
   assert.match(data, /MijiaBar-0\.1\.16\.dmg/);
   assert.match(data, /Octoshot-v0\.3\.3-macOS\.dmg/);
 });
@@ -174,7 +178,7 @@ test('Chinese UI shares one system sans and English keeps its own Latin faces', 
   assert.match(en, /--sans:[^;]*Outfit Variable/);
   assert.match(en, /--serif:[^;]*Newsreader Variable/);
   assert.match(en, /PingFang SC/);
-  assert.match(css, /\.welcome-card h1[\s\S]*font-family:\s*var\(--serif\)/);
+  assert.match(css, /\.welcome h1 \{[^}]*font-family:\s*var\(--serif\)/);
   assert.match(css, /\.stage-copy h3[\s\S]*font-family:\s*var\(--sans\)/);
 });
 
@@ -203,4 +207,53 @@ test('old routes stay available when the nav labels change', () => {
   }
   assert.match(redirects, /^\/zh\/\s+\/zh\s+301$/m);
   assert.match(redirects, /^\/en\/\s+\/en\s+301$/m);
+});
+
+test('Home stays quiet: one ground, one coral button, one name, six text sizes', () => {
+  const css = read('src/styles/global.css');
+  const home = css.slice(css.indexOf('   Home. One cream ground'), css.indexOf('/* Participate page only.'));
+  assert.ok(home.length > 1000);
+  // Coral fills only the button in the opening. The download buttons are charcoal.
+  assert.equal(home.match(/background: #c2412d/g).length, 1);
+  assert.match(home, /\.stage-download \{[^}]*background: var\(--ink\)/);
+  assert.doesNotMatch(home, /gradient\(/);
+  assert.doesNotMatch(read('src/components/ProductStage.astro'), /--slide-bg/);
+  // Every size in Home's own rules is a named step or the body size.
+  for (const [, size] of home.matchAll(/font-size: ([^;]+);/g)) {
+    assert.match(size, /^(var\(--type-(display|title|name|lede|small)\)|1\.0625rem)$/, size);
+  }
+  // A wide opening shows the full logo, so the header drops the name there; a narrow one does the reverse.
+  assert.match(home, /@media \(min-width: 801px\) \{\s*\.site-header\.is-home \.wordmark > span/);
+  assert.match(home, /@media \(max-width: 800px\) \{[\s\S]*?\.lockup\.welcome-mark \{\s*display: none;/);
+});
+
+test('every page shares Home’s ground, type steps, and quiet surfaces', () => {
+  const css = read('src/styles/global.css');
+  assert.match(css, /\nbody \{[^}]*background: var\(--bg\);/);
+  // Works, Help, About, For agents, and Take part use the named steps or the body size, and nothing else.
+  const pages = css.slice(css.indexOf('   Pages. The same rules as Home'), css.indexOf('.site-footer {'));
+  const works = css.slice(css.indexOf('.logo-mark {\n  width: 3.5rem'), css.indexOf('.visually-hidden {'));
+  const participate = css.slice(css.indexOf('/* Participate page only.'), css.indexOf('Dark mode for the full logo'));
+  for (const part of [pages, works, participate]) {
+    assert.ok(part.length > 1000);
+    for (const [, size] of part.matchAll(/font-size: ([^;]+);/g)) {
+      assert.match(size, /^(var\(--type-(page|title|name|lede|small)\)|1\.0625rem)$/, size);
+    }
+    assert.doesNotMatch(part, /gradient\(|--mint|--honey|--sky|--peach/);
+  }
+  // Works offers three downloads, so none of them takes the coral button.
+  assert.match(read('src/components/ProjectRow.astro'), /class="button ink"/);
+  assert.doesNotMatch(read('src/components/ProjectRow.astro'), /button primary/);
+});
+
+test('app descriptions are whole sentences a newcomer can read, in both languages', () => {
+  const data = read('src/data/site.ts');
+  const lines = [...data.matchAll(/summary(?:Zh|En):\s*'([^']+)'/g)].map((match) => match[1]);
+  assert.equal(lines.length, 18);
+  for (const line of lines) {
+    assert.match(line, /[.。]$/, line);
+    assert.doesNotMatch(line, /→|3DGS/, line);
+  }
+  // A temporary name says so in the page's language.
+  assert.equal(data.match(/aka: '暂定名',\n    akaEn: 'temporary name',/g).length, 2);
 });

@@ -55,7 +55,7 @@ test('display-sized files exist at the published size and pages do not request t
   for (const page of pages) {
     assert.doesNotMatch(text(page), /\/media\/stow-squirrel-440\.webp/, page);
   }
-  assert.match(text('public/stow/index.html'), /v0\.1\.13|0\.1\.13/);
+  assert.match(text('public/stow/index.html'), /v0\.1\.22|0\.1\.22/);
   assert.match(text('public/mijiabar/index.html'), /0\.1\.16/);
   assert.match(text('public/octoshot/en/index.html'), /0\.3\.3/);
 });
@@ -67,4 +67,50 @@ test('a published sized WebP matches the width in its name', async () => {
   assert.equal(meta.width, 296);
   assert.equal(meta.format, 'webp');
   assert.equal(sample.bytes, read(`public${sample.url}`).length);
+});
+
+test('pages show the approved logo at a readable size, and old logo addresses still answer', async () => {
+  const urls = Object.fromEntries(
+    [...text('src/data/brand-urls.ts').matchAll(/(\w+): '([^']+)'/g)].map((match) => [match[1], match[2]]),
+  );
+  for (const [name, url] of Object.entries(urls)) {
+    const hash = createHash('sha256').update(read(`public${url}`)).digest('hex');
+    assert.equal(url.includes(`-${hash.slice(0, 8)}.`), true, `${name} ${url}`);
+  }
+  for (const name of ['mark80', 'lockup840', 'lockupDark840', 'icon96']) {
+    assert.equal((await sharp(read(`public${urls[name]}`)).metadata()).hasAlpha, true, name);
+  }
+  const share = await sharp(read(`public${urls.share}`)).metadata();
+  assert.deepEqual([share.width, share.height], [1200, 630]);
+
+  const redirects = text('public/_redirects');
+  assert.equal(redirects.includes(`/favicon.svg ${urls.icon96} 301`), true);
+  assert.equal(redirects.includes(`/brand/mark-64.webp ${urls.mark80} 301`), true);
+  assert.equal(redirects.includes(`/brand/og-1200x630.png ${urls.share} 301`), true);
+
+  for (const page of ['src/layouts/Base.astro', 'src/pages/index.astro']) {
+    assert.match(text(page), /rel="icon" href=\{brand\.icon32\}/, page);
+    assert.doesNotMatch(text(page), /\/favicon\.svg|og-1200x630/, page);
+  }
+  for (const page of ['stow', 'mijiabar', 'octoshot/zh', 'octoshot/en', 'agentkey', 'splatty', 'letterbee', 'clipboard', 'pdf-reader', 'jiyi-mianbao']) {
+    const html = text(`public/${page}/index.html`);
+    assert.equal(html.includes(`<img src="${urls.mark40}" srcset="${urls.mark40} 1x, ${urls.mark80} 2x" alt="" width="40" height="40">`), true, page);
+  }
+});
+
+test('the full logo is the same size and shape on light and dark pages', async () => {
+  const urls = Object.fromEntries(
+    [...text('src/data/brand-urls.ts').matchAll(/(\w+): '([^']+)'/g)].map((match) => [match[1], match[2]]),
+  );
+  const alpha = (url) => sharp(read(`public${url}`)).ensureAlpha().extractChannel(3).raw().toBuffer({ resolveWithObject: true });
+  const [light, dark] = await Promise.all([alpha(urls.lockup840), alpha(urls.lockupDark840)]);
+  assert.deepEqual([dark.info.width, dark.info.height], [light.info.width, light.info.height]);
+  assert.equal(light.data.equals(dark.data), true, 'the two versions must have the same outline');
+
+  // A theme may swap the drawing. It may not pad, resize, or frame it.
+  const css = text('src/styles/global.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const [, selector, body] of css.matchAll(/([^{}]*(?:data-theme|on-dark)[^{}]*)\{([^{}]*)\}/g)) {
+    if (!/lockup|welcome-mark|about-mark/.test(selector)) continue;
+    assert.match(body.trim(), /^display: (none|block);$/, selector.trim());
+  }
 });

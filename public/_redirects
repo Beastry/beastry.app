@@ -149,3 +149,10 @@
 /octoshot/screenshots/zh/ocr-web.webp /media/h/octoshot-zh-ocr-420-f0cde005.webp 301
 /octoshot/screenshots/zh/ocr.webp /media/h/octoshot-zh-ocr-840-5fc0b2fc.webp 301
 # END SIZED REDIRECTS
+
+# Logo files. scripts/brand-logo.mjs rewrites this block.
+# BEGIN BRAND REDIRECTS
+/favicon.svg /media/h/beastry-tab-96-ad376b73.png 301
+/brand/mark-64.webp /media/h/beastry-round-80-7fc3cad8.webp 301
+/brand/og-1200x630.png /media/h/beastry-share-1200-dca22d67.png 301
+# END BRAND REDIRECTS

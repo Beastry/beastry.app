@@ -37,13 +37,13 @@ The version, date, and filename in the table are what the page shows until the b
 
 | Product | Words on the page | Published |
 | --- | --- | --- |
-| Stow | [Stow-0.1.13.dmg](https://github.com/Beastry/stow/releases/download/v0.1.13/Stow-0.1.13.dmg) | 2026-11-29 |
+| Stow | [Stow-0.1.22.dmg](https://github.com/Beastry/stow/releases/download/v0.1.22/Stow-0.1.22.dmg) | 2026-12-22 |
 | MijiaBar | [MijiaBar-0.1.16.dmg](https://github.com/Beastry/MijiaBar/releases/download/v0.1.16/MijiaBar-0.1.16.dmg) | 2026-11-11 |
 | Octoshot | [Octoshot-v0.3.3-macOS.dmg](https://github.com/Beastry/Octoshot/releases/download/v0.3.3/Octoshot-v0.3.3-macOS.dmg) | 2026-11-14 |
 
-Stow’s own page, the MijiaBar pages, and the Octoshot pages use the same fixed addresses. Their scripts can still replace a button with the direct file after `releases/latest` loads. MijiaBar v0.1.16 and Octoshot v0.3.3 were still the latest non-draft releases on 2026-11-30. Stow’s page text still names 0.1.13 until that script runs.
+Stow’s own page, the MijiaBar pages, and the Octoshot pages use the same fixed addresses. Their scripts can still replace a button with the direct file after `releases/latest` loads. MijiaBar v0.1.16 and Octoshot v0.3.3 were still the latest non-draft releases on 2026-11-30. Stow’s page text names 0.1.22 until that script runs.
 
-Requirements and install lines are copied from the Stow README, the MijiaBar README, the Octoshot getting-started page, and the Octoshot README. The Homebrew line is the Stow README command; the cask at [Beastry/homebrew-tap `Casks/stow.rb`](https://github.com/Beastry/homebrew-tap/blob/main/Casks/stow.rb) was version 0.1.13 and `depends_on macos: :tahoe` on 2026-11-30.
+Requirements and install lines are copied from the Stow README, the MijiaBar README, the Octoshot getting-started page, and the Octoshot README. The Homebrew line is the Stow README command; the cask at [Beastry/homebrew-tap `Casks/stow.rb`](https://github.com/Beastry/homebrew-tap/blob/main/Casks/stow.rb) was version 0.1.22 and `depends_on macos: :tahoe` on 2026-12-22.
 
 ## Pull request 3
 
@@ -69,13 +69,24 @@ The book, pink rabbit, blue cat, and yellow bear stay the mother brand in `publi
 
 Checked against the default branches of Beastry/stow (`website/`, commit `1bccd7e`), Beastry/MijiaBar (`site/` and `docs/`), and Beastry/Octoshot (`website/`).
 
-Stow’s vendored page and pictures were behind. `public/stow/` now follows `website/`: the squirrel app icon, the current screenshots and walkthrough frames, `assets/beastry-mark.jpg` in the official footer, and release notes through v0.1.13. The page copy is the current English site, including “Around your Mac”, the Homebrew line, and “Signed and notarized”. `{{REPO_URL}}` is `https://github.com/Beastry/stow`. Links that the product build would render as local docs point at the matching GitHub files, because this site does not publish those rendered docs. The works rail, the details block, the language link to the Chinese brand home, and the phone menu stay. There is still no Chinese Stow marketing page.
+Stow’s vendored page and pictures were behind. `public/stow/` now follows `website/`: the squirrel app icon, the current screenshots and walkthrough frames, `assets/beastry-mark.jpg` in the official footer, and release notes through v0.1.13. The page copy is the current English site, including “Around your Mac”, the Homebrew line, and “Signed and notarized”. `{{REPO_URL}}` is `https://github.com/Beastry/stow`. Links that the product build would render as local docs point at the matching GitHub files, because this site does not publish those rendered docs. The works rail, the details block, the language link to the Chinese brand home, and the phone menu stay. With the language link the full header row needs about 850px, so the phone menu takes over at 900px and below instead of the upstream 720px. The pack demo also fits 320px phones now: `.report` columns use `minmax(min(260px, 100%), 1fr)`, and below 420px the demo, sentence and report are a little tighter. The same change is on Stow’s `claude/website-narrow-report` branch and is not merged there yet; keep it when re-importing. There is still no Chinese Stow marketing page.
 
 MijiaBar’s shipping icon file `public/mijiabar/assets/icon.png` still matches `docs/assets/icon.png`. The marketing sentences and the `files.neardws.com` image URLs match `docs/index.html` and `docs/zh-CN.html`. The homepage list image matches `files.neardws.com/mijiabar/readme/list-light.webp`. Newer device-form art in the app repo is not on the marketing site, so it was not added here. The product repo has no swallow mascot file.
 
 Octoshot’s `website/public` brand files and screenshots already matched `public/octoshot/`, and the English and Chinese landing pages already contain the current `website/src/i18n/ui.ts` sentences, including GPL-3.0-only and v0.3.3. The English works stage requests a 640px WebP made from the English screenshot, with a 1280px 2x. The Chinese works stage does the same from the Chinese file. The older `hero-web.webp` paths 301 to the product-page size. `public/media/octoshot-yijiang.png` stays; the product site’s mascot art is the existing logo, not a newer drawing. `website/public/appcast.xml` is still the 0.3.2 feed and still points at neardws.com. The copy on this site already points that feed at Beastry, and it was left as-is.
 
 Pinned downloads were still the latest non-draft releases that day: Stow 0.1.13, MijiaBar 0.1.16, Octoshot 0.3.3.
+
+## Stow refresh on 2026-12-22
+
+Beastry/stow v0.1.22 was the latest release (published 2026-12-22 UTC, `Stow-0.1.22.dmg` uploaded), and the cask was at 0.1.22. The version moved from 0.1.13 to 0.1.22 in `src/data/site.ts` and on Stow’s page. MijiaBar 0.1.16 and Octoshot 0.3.3 were still the latest releases that day.
+
+- `public/stow/release-notes/` gained v0.1.14 to v0.1.22, copied unchanged from `website/release-notes/` in Beastry/stow.
+- `public/stow/index.html` is Stow’s redesigned page, copied from `website/index.html` at commit `3b98c76` ([Beastry/stow#473](https://github.com/Beastry/stow/pull/473), merged 2026-12-22), plus both corrections from [Beastry/stow#475](https://github.com/Beastry/stow/pull/475): the commas, and the formats table saying Stow creates DMGs for Macs. DMG packing is in the 0.1.2 release notes and in [`PARITY.md` at v0.1.22](https://github.com/Beastry/stow/blob/v0.1.22/PARITY.md) (“Create disk image (DMG)”). It sizes itself to its own column (`container: page` on `main`), so it fits beside the works rail.
+- What this site adds to that page: the works rail, the language link, the phone menu (720px and below), the direct DMG link with its refresh script, display-sized pictures, and one block right after the hero, `<section class="beastry-about">`, with the squirrel’s card and the Details list. When re-importing the page, move that block as a whole. Its styles are in `public/brand/product-frame.css`.
+- `public/stow/assets/social-card.png` is new, from the same folder. It is the picture shown when the page is shared, and the page asks for it at `https://beastry.app/stow/assets/social-card.png`.
+- The new page no longer shows Recents or the longer walkthrough (`tour/install-3`, `install-5`, and `pack-1` to `pack-5`). Those files stay in `public/stow/assets/` because their addresses are already published and `scripts/size-page-images.mjs` reads them.
+- The Stow sentences on the works page say what the current Stow page says: browse, search, and preview without extracting, and say who an archive is for so that it opens on their computer.
 
 ## Mascot preview, 2026-11-30
 
@@ -130,7 +141,11 @@ Stow still has no full Chinese marketing page. The Stow card includes the Chines
 
 Checked 2026-11-23. `AGENTS.md` was on the default branch of [Beastry/stow](https://github.com/Beastry/stow/blob/main/AGENTS.md) and [Beastry/MijiaBar](https://github.com/Beastry/MijiaBar/blob/main/AGENTS.md) only. `CONTRIBUTING.md` was in [Beastry/Splatty](https://github.com/Beastry/Splatty/blob/main/CONTRIBUTING.md) only. Stow also had `CLAUDE.md`, `DEVELOPING.md`, `RELEASING.md`, and `ROADMAP.md` in the repo root. Beastry/ideas had `.github/ISSUE_TEMPLATE/idea.yml`. Octoshot, AgentKey, LetterBee, jiyi-mianbao, and beastry.app had no `AGENTS.md`. The website page `/agents` and `public/llms.txt` link those files. They do not copy open issues or release versions.
 
+On 2026-12-07 this repository added its own [`AGENTS.md`](../AGENTS.md), for this website only. `/agents` and `public/llms.txt` link it next to the product files.
+
 ## Derived copies
+
+`scripts/brand-logo.mjs` makes the logo files pages show, from the approved files in `public/brand/`. Added 2026-12-22 (UTC). Nothing is redrawn: the round mark (40px, 80px) and the horizontal lockup (420px, 840px) are cropped to their edge and the cream sheet around them is made transparent; the lockup for dark pages has the same outline with only its charcoal lettering turned cream (the round mark and the coral heart keep their colours); the tab icon (32px, 96px) is `app-icon-1024.png` cropped closer, because the ring of the round mark is too fine at 16px. The share image is `og-1200x630.png` with the cream box behind the logo removed, the logo slightly smaller, and the words moved up so the address sits inside the card. They are published under `/media/h/` with a sha256 prefix, and `src/data/brand-urls.ts` lists them. `/favicon.svg` (an older simplified face, not the approved mark), `/brand/mark-64.webp`, and `/brand/og-1200x630.png` 301 to the new files, and the old files stay on disk. The approved originals are not changed.
 
 `scripts/optimize-images.mjs` makes smaller WebP (and one PNG) copies of files listed above, for faster pages. They are resized or re-encoded only, not redrawn: `public/brand/mark-64.webp`, `mark-440.webp` (from `mark.jpg`), `apple-touch-icon.png` (from `app-icon-1024.png`); the squirrel and swallow WebP files (from those two PNGs); `mijiabar-icon-144.webp` and the other `*-icon-144.webp` files (from the preview icon PNGs); `stow-grid-light-640/1280.webp` (from `public/stow/assets/grid-light.webp`). The originals stay in place.
 

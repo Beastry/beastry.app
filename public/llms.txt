@@ -5,7 +5,7 @@
 ## Site
 
 - [For agents](https://beastry.app/en/agents): website guidance for people and coding agents ([中文](https://beastry.app/zh/agents))
-- [Projects](https://beastry.app/en/projects): current product status ([中文](https://beastry.app/zh/projects))
+- [Works](https://beastry.app/en/projects): current product status ([中文](https://beastry.app/zh/projects))
 - [Take part](https://beastry.app/en/community): reads public GitHub ideas, open issues labeled help wanted or good first issue, and pull requests merged in the last 7 days. Submitting, +1, and comments happen on GitHub. This file does not list those items. ([中文](https://beastry.app/zh/community))
 - [Help](https://beastry.app/en/help): bug and suggestion links for each product ([中文](https://beastry.app/zh/help))
 - [About](https://beastry.app/en/about): mother brand ([中文](https://beastry.app/zh/about))
@@ -38,8 +38,9 @@
 - [Splatty architecture](https://github.com/Beastry/Splatty/blob/main/docs/architecture.md)
 - [AgentKey SECURITY.md](https://github.com/Beastry/AgentKey/blob/main/SECURITY.md)
 - [LetterBee development plan](https://github.com/Beastry/LetterBee/blob/main/docs/development-plan.md)
+- [beastry.app AGENTS.md](https://github.com/Beastry/beastry.app/blob/main/AGENTS.md): build, layout, and change rules for this website only
 
-On 2026-11-23, AGENTS.md was found only in Stow and MijiaBar. CONTRIBUTING.md was found only in Splatty. Octoshot, AgentKey, LetterBee, jiyi-mianbao, and beastry.app did not have either file.
+On 2026-11-23, AGENTS.md was found only in Stow and MijiaBar. CONTRIBUTING.md was found only in Splatty. Octoshot, AgentKey, LetterBee, jiyi-mianbao, and beastry.app did not have either file. On 2026-12-07, beastry.app added its own AGENTS.md for this website.
 
 ## People
 
