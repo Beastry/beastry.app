@@ -92,7 +92,7 @@ Beastry/stow v0.1.22 was the latest release (published 2026-12-22 UTC, `Stow-0.1
 
 Every product page now has the same ground, type, works rail, top bar, first screen, mascot card, and footer. `public/brand/product-frame.css` holds the shared look, `src/data/product-pages.ts` holds the words, and `node scripts/product-pages.mjs` writes both into the 33 pages. What one imported page needs on top is in its own `beastry.css` (`public/stow/`, `public/mijiabar/`, `public/octoshot/`).
 
-- `public/stow/index.html` is `website/index.html` at Beastry/stow commit `7f40739` (2026-12-26). The version moved from 0.1.22 to 0.1.25, and `public/stow/release-notes/` gained v0.1.23 to v0.1.25, copied unchanged. This replaces the 2026-12-22 copy described above.
+- `public/stow/index.html` is `website/index.html` at Beastry/stow commit `7f40739` (2026-12-26). The version moved from 0.1.22 to 0.1.25, and `public/stow/release-notes/` gained v0.1.23 to v0.1.25, copied unchanged. This replaces the 2026-12-22 copy described above. One correction since then: Glance opens where it was last left ([0.1.25 release notes](https://github.com/Beastry/stow/releases/tag/v0.1.25)), so the sentence says that and the pointer drawn on its picture is gone.
 - `public/stow/assets/link-preview.png` is new, from the same commit. It is the picture shown when the page is shared. `social-card.png` stays, because its address is already published.
 - This site changes the first screen, top bar, and footer of the imported pages, and adds the mascot card with the Details list. The feature sections, pictures, and questions between them are the products’ own.
 - The MijiaBar pages said 0.1.15 in one place. They now say 0.1.16, the release in the table above.
