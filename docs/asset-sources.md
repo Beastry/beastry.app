@@ -37,13 +37,13 @@ The version, date, and filename in the table are what the page shows until the b
 
 | Product | Words on the page | Published |
 | --- | --- | --- |
-| Stow | [Stow-0.1.22.dmg](https://github.com/Beastry/stow/releases/download/v0.1.22/Stow-0.1.22.dmg) | 2026-12-22 |
+| Stow | [Stow-0.1.25.dmg](https://github.com/Beastry/stow/releases/download/v0.1.25/Stow-0.1.25.dmg) | 2026-12-26 |
 | MijiaBar | [MijiaBar-0.1.16.dmg](https://github.com/Beastry/MijiaBar/releases/download/v0.1.16/MijiaBar-0.1.16.dmg) | 2026-11-11 |
 | Octoshot | [Octoshot-v0.3.3-macOS.dmg](https://github.com/Beastry/Octoshot/releases/download/v0.3.3/Octoshot-v0.3.3-macOS.dmg) | 2026-11-14 |
 
-Stow’s own page, the MijiaBar pages, and the Octoshot pages use the same fixed addresses. Their scripts can still replace a button with the direct file after `releases/latest` loads. MijiaBar v0.1.16 and Octoshot v0.3.3 were still the latest non-draft releases on 2026-11-30. Stow’s page text names 0.1.22 until that script runs.
+Stow’s own page, the MijiaBar pages, and the Octoshot pages use the same fixed addresses. Their scripts can still replace a button with the direct file after `releases/latest` loads. MijiaBar v0.1.16 and Octoshot v0.3.3 were still the latest non-draft releases on 2026-12-26. Stow’s page text names 0.1.25 until that script runs.
 
-Requirements and install lines are copied from the Stow README, the MijiaBar README, the Octoshot getting-started page, and the Octoshot README. The Homebrew line is the Stow README command; the cask at [Beastry/homebrew-tap `Casks/stow.rb`](https://github.com/Beastry/homebrew-tap/blob/main/Casks/stow.rb) was version 0.1.22 and `depends_on macos: :tahoe` on 2026-12-22.
+Requirements and install lines are copied from the Stow README, the MijiaBar README, the Octoshot getting-started page, and the Octoshot README. The Homebrew line is the Stow README command; the cask at [Beastry/homebrew-tap `Casks/stow.rb`](https://github.com/Beastry/homebrew-tap/blob/main/Casks/stow.rb) was version 0.1.25 and `depends_on macos: :tahoe` on 2026-12-26.
 
 ## Pull request 3
 
@@ -87,6 +87,19 @@ Beastry/stow v0.1.22 was the latest release (published 2026-12-22 UTC, `Stow-0.1
 - `public/stow/assets/social-card.png` is new, from the same folder. It is the picture shown when the page is shared, and the page asks for it at `https://beastry.app/stow/assets/social-card.png`.
 - The new page no longer shows Recents or the longer walkthrough (`tour/install-3`, `install-5`, and `pack-1` to `pack-5`). Those files stay in `public/stow/assets/` because their addresses are already published and `scripts/size-page-images.mjs` reads them.
 - The Stow sentences on the works page say what the current Stow page says: browse, search, and preview without extracting, and say who an archive is for so that it opens on their computer.
+
+## Product pages on 2026-12-26
+
+Every product page now has the same ground, type, works rail, top bar, first screen, mascot card, and footer. `public/brand/product-frame.css` holds the shared look, `src/data/product-pages.ts` holds the words, and `node scripts/product-pages.mjs` writes both into the 33 pages. What one imported page needs on top is in its own `beastry.css` (`public/stow/`, `public/mijiabar/`, `public/octoshot/`).
+
+- `public/stow/index.html` is `website/index.html` at Beastry/stow commit `7f40739` (2026-12-26). The version moved from 0.1.22 to 0.1.25, and `public/stow/release-notes/` gained v0.1.23 to v0.1.25, copied unchanged. This replaces the 2026-12-22 copy described above.
+- `public/stow/assets/link-preview.png` is new, from the same commit. It is the picture shown when the page is shared. `social-card.png` stays, because its address is already published.
+- This site changes the first screen, top bar, and footer of the imported pages, and adds the mascot card with the Details list. The feature sections, pictures, and questions between them are the products’ own.
+- The MijiaBar pages said 0.1.15 in one place. They now say 0.1.16, the release in the table above.
+- The Traditional Chinese MijiaBar page asked for 18 pictures under `https://files.neardws.com/mijiabar/site/shots/zh-TW/`. All of them answered 404 on 2026-12-26. The page shows the Simplified Chinese ones (`shots/zh-CN/`) until Traditional Chinese pictures are uploaded there.
+- `public/octoshot/nav-mobile.css` was removed. No page asks for it now: the shared top bar has the phone menu.
+- `public/media/h/newsreader-latin-62981321.woff2` and `public/media/h/outfit-latin-6c18d579.woff2` are the `latin-wght-normal` files of `@fontsource-variable/newsreader` and `@fontsource-variable/outfit`, byte for byte, the same faces the main site uses. Both are under the SIL Open Font License 1.1.
+- The eight drawings named `*-560-*.webp` that this adds, from `agentkey-owl` to `stow-squirrel`, are 560px copies of the approved PNGs, made by `scripts/size-page-images.mjs`.
 
 ## Mascot preview, 2026-11-30
 
@@ -135,7 +148,7 @@ Personality lines used on the cards, in the mascot’s voice:
 | pdf-reader · 书虫 | Calm, precise page-keeper. A long caterpillar, not a bee. Temporary name. | 「文件在这，我帮你翻。」 / “The file’s here. I’ll turn the page.” |
 | 记忆面包 · 大象 | Listens, then writes study cards. Site status stays on hold. | 「我听完，写成卡片。」 / “I listened. Here are your cards.” |
 
-Stow still has no full Chinese marketing page. The Stow card includes the Chinese lines next to the English facts. AgentKey, Splatty, clipboard, pdf-reader, and 记忆面包 each have one bilingual page. LetterBee’s intro is the same bilingual page at `/zh/letterbee/` and `/en/letterbee/`. `/letterbee/` is the live web app on the custom domain and is not the intro. There is no installer on those pages. AgentKey’s page repeats that the README says the project is not security-audited. clipboard and pdf-reader do not state a license, because those repos have no license file.
+Stow still has no full Chinese marketing page. The Stow card includes the Chinese lines next to the English facts. AgentKey, Splatty, clipboard, pdf-reader, and 记忆面包 each have a Chinese page at `/<name>/` and an English one at `/<name>/en/`. LetterBee’s intro is in Chinese at `/zh/letterbee/` and in English at `/en/letterbee/`. `/letterbee/` is the live web app on the custom domain and is not the intro. There is no installer on those pages. AgentKey’s page repeats that the README says the project is not security-audited. clipboard and pdf-reader do not state a license, because those repos have no license file.
 
 ## Agent index
 

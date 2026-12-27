@@ -7,8 +7,8 @@
 <title>MijiaBar — 菜单栏里的米家</title>
 <meta name="description" content="MijiaBar 是一款免费开源的 macOS 菜单栏米家应用。轻点一下就能控制空调、灯、风扇和摄像机，也能安全地交给 AI Agent 帮忙。">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fff6ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2421" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://beastry.app/mijiabar/zh-CN.html">
 <link rel="alternate" hreflang="en" href="https://beastry.app/mijiabar/">
 <link rel="alternate" hreflang="zh-Hans" href="https://beastry.app/mijiabar/zh-CN.html">
@@ -340,11 +340,16 @@ footer a{color:var(--fg)}
 @keyframes rise{from{opacity:0;transform:translateY(20px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="/brand/product-frame.css">
-<script src="/brand/product-frame.js" defer></script>
+<!-- frame:head -->
+<link rel="stylesheet" href="/brand/product-frame.css?v=adad9617">
+<link rel="stylesheet" href="/mijiabar/beastry.css?v=b40c385d">
+<script src="/brand/product-theme.js?v=30548c93"></script>
+<script src="/brand/product-frame.js?v=33ddd473" defer></script>
+<!-- /frame:head -->
 </head>
-<body class="beastry-with-rail" style="--beastry-bar:#0071e3">
-<a class="skip" href="#main">跳到正文</a>
+<body class="beastry-with-rail beastry-mijiabar" style="--beastry-bar:#0071e3">
+<!-- frame:top -->
+<a class="beastry-skip" href="#main">跳到正文</a>
 <aside class="beastry-rail" aria-label="Beastry 的作品">
   <a class="beastry-home" href="/zh">
     <img src="/media/h/beastry-round-40-9270773b.webp" srcset="/media/h/beastry-round-40-9270773b.webp 1x, /media/h/beastry-round-80-7fc3cad8.webp 2x" alt="" width="40" height="40">
@@ -363,95 +368,33 @@ footer a{color:var(--fg)}
     <a href="/jiyi-mianbao/"><img class="beastry-tool-icon" src="/media/h/jiyi-icon-28-c122523f.webp" srcset="/media/h/jiyi-icon-28-c122523f.webp 1x, /media/h/jiyi-icon-56-53abaa4f.webp 2x" alt="" width="28" height="28">记忆面包</a>
   </nav>
 </aside>
-
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="MijiaBar"><img src="/media/h/mijiabar-icon-28-402387cf.webp" srcset="/media/h/mijiabar-icon-28-402387cf.webp 1x, /media/h/mijiabar-icon-56-0236c943.webp 2x" alt="" width="28" height="28">MijiaBar</a>
-    <nav class="nav-links" aria-label="页面导航">
-      <a href="#house">小屋</a>
-      <a href="#devices">设备</a>
-      <a href="#camera">摄像机</a>
-      <a href="#details">细节</a>
-      <a href="#agents">Agent</a>
-      <a href="#faq">常见问题</a>
-    </nav>
-    <div class="nav-end">
-      <details class="nav-fold">
-        <summary>菜单</summary>
-        <div class="nav-panel">
-          <a href="#house">小屋</a>
-          <a href="#devices">设备</a>
-          <a href="#camera">摄像机</a>
-          <a href="#details">细节</a>
-          <a href="#agents">Agent</a>
-          <a href="#faq">常见问题</a>
-        </div>
-      </details>
-      <details class="lang" data-lang-menu>
-        <summary><svg viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="6.6"/><ellipse cx="8" cy="8" rx="2.9" ry="6.6"/><path d="M1.6 5.6h12.8M1.6 10.4h12.8"/></g></svg><span class="sr">语言: </span><span class="lang-name">简体中文</span><svg class="caret" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 2.6l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <ul class="lang-list" role="list">
-          <li><a href="./" hreflang="en" lang="en" data-lang="en">English</a></li>
-          <li><a href="zh-CN.html" hreflang="zh-Hans" lang="zh-CN" data-lang="zh-CN" aria-current="page">简体中文</a></li>
-          <li><a href="zh-TW.html" hreflang="zh-Hant" lang="zh-TW" data-lang="zh-TW">繁體中文</a></li>
-        </ul>
-      </details>
-      <a class="btn-sm" href="/download/mijiabar" data-dl>下载</a>
-    </div>
+<header class="beastry-bar" id="nav">
+  <div class="beastry-bar-in">
+    <a class="beastry-bar-name" href="/mijiabar/zh-CN"><img src="/media/h/mijiabar-icon-28-402387cf.webp" srcset="/media/h/mijiabar-icon-28-402387cf.webp 1x, /media/h/mijiabar-icon-56-0236c943.webp 2x" alt="" width="28" height="28">MijiaBar</a>
+    <nav class="beastry-bar-links" aria-label="本页导航"><a href="#devices">设备</a><a href="#camera">摄像机</a><a href="#agents">Agent</a><a href="#faq">常见问题</a><a href="https://github.com/Beastry/MijiaBar">GitHub</a></nav>
+    <nav class="beastry-bar-langs" aria-label="语言"><a lang="en" hreflang="en" data-lang="en" href="/mijiabar/">English</a><a lang="zh-TW" hreflang="zh-Hant" data-lang="zh-TW" href="/mijiabar/zh-TW">繁體中文</a></nav>
+    <a class="beastry-bar-get" data-dl href="/download/mijiabar">下载</a>
+    <details class="beastry-bar-menu"><summary>菜单</summary><div><a href="#devices">设备</a><a href="#camera">摄像机</a><a href="#agents">Agent</a><a href="#faq">常见问题</a><a href="https://github.com/Beastry/MijiaBar">GitHub</a><a lang="en" hreflang="en" data-lang="en" href="/mijiabar/">English</a><a lang="zh-TW" hreflang="zh-Hant" data-lang="zh-TW" href="/mijiabar/zh-TW">繁體中文</a></div></details>
   </div>
 </header>
+<!-- /frame:top -->
 
 <main id="main">
-  <section class="hero" id="top">
-    <div class="wrap beastry-intro">
-      <div class="beastry-identity">
-        <img class="hero-icon beastry-icon rv" style="--i:0" src="/media/h/mijiabar-icon-112-e7855121.webp" srcset="/media/h/mijiabar-icon-112-e7855121.webp 1x, /media/h/mijiabar-icon-224-5c9933a2.webp 2x" alt="" width="112" height="112">
-        <p class="hero-name beastry-name rv" style="--i:1">MijiaBar</p>
-        <h1 class="rv" style="--i:2">你的米家，<br>就在菜单栏。</h1>
-        <p class="fine beastry-meta rv" style="--i:5">v<span data-ver>0.1.16</span><span class="dot" aria-hidden="true">·</span>macOS 14 或更高<span class="dot" aria-hidden="true">·</span>Apple 芯片和 Intel<span class="dot" aria-hidden="true">·</span><a href="https://github.com/Beastry/MijiaBar/blob/main/LICENSE">GPL-3.0-only</a></p>
-      </div>
-      <div class="beastry-intro-body">
-        <div class="beastry-copy">
-          <p class="hero-sub rv" style="--i:3">列表顶部有像素风小屋剖面，空调、灯、风扇、摄像机也能轻点控制，不用再去找手机。</p>
-          <div class="cta rv" style="--i:4">
+  <section class="beastry-hero" id="top">
+    <div class="wrap">
+      <h1>你的米家，<br>就在菜单栏。</h1>
+      <div class="beastry-hero-row">
+        <p class="beastry-lede">列表顶部有像素风小屋剖面，空调、灯、风扇、摄像机也能轻点控制，不用再去找手机。</p>
+        <div>
+          <div class="beastry-get">
             <a class="btn" href="/download/mijiabar" data-dl>下载 Mac 版</a>
-            <a class="more" href="https://github.com/Beastry/MijiaBar">在 GitHub 上查看<svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5l5 5.5-5 5.5"/></svg></a>
+            <a class="beastry-link" href="https://github.com/Beastry/MijiaBar">在 GitHub 上查看</a>
           </div>
+          <p class="beastry-meta">免费、开源，支持 macOS 14 或更高。与小米公司无关。</p>
           <p class="note-mac" data-not-mac hidden>MijiaBar 是一款 Mac 应用，请在 Mac 上打开本页面下载。</p>
         </div>
-        <aside class="beastry-details" aria-labelledby="mijiabar-details-title">
-          <h2 id="mijiabar-details-title">详情</h2>
-          <dl>
-            <div><dt>版本</dt><dd>v<span data-ver>0.1.16</span></dd></div>
-            <div><dt>最低系统</dt><dd>macOS 14 或更高</dd></div>
-            <div><dt>芯片</dt><dd>Apple 芯片和 Intel</dd></div>
-            <div><dt>许可证</dt><dd><a href="https://github.com/Beastry/MijiaBar/blob/main/LICENSE">GPL-3.0-only</a></dd></div>
-          </dl>
-          <div class="beastry-details-links">
-            <a data-dl href="/download/mijiabar">下载 MijiaBar-0.1.16.dmg</a>
-            <a href="https://github.com/Beastry/MijiaBar">GitHub</a>
-          </div>
-        </aside>
       </div>
-      <div class="beastry-character">
-        <aside class="beastry-mascot-card" aria-labelledby="mijiabar-mascot-title">
-          <img src="/media/h/mijiabar-swallow-148-75877c6f.webp" srcset="/media/h/mijiabar-swallow-148-75877c6f.webp 1x, /media/h/mijiabar-swallow-296-93570cc2.webp 2x" width="148" height="148" alt="飞行的家燕，深蓝的背、锈红的喉、浅色的腹，本站 MijiaBar 的插画。">
-          <div>
-            <p class="beastry-mascot-kicker">吉祥物</p>
-            <h2 id="mijiabar-mascot-title">MijiaBar 的家燕</h2>
-            <dl>
-              <div><dt>物种</dt><dd>家燕。深蓝的背、锈红的喉、奶油色的腹、分叉的尾。</dd></div>
-              <div><dt>性格</dt><dd>利落、留心。守着这个窝，从菜单栏里很快看一眼家里的设备。</dd></div>
-              <div><dt>口头禅</dt><dd>「家里的，点我就行。」</dd></div>
-              <div><dt>角色</dt><dd>菜单栏里的米家侍者。</dd></div>
-              <div><dt>它做什么</dt><dd>菜单栏里的米家：列表顶部有像素风小屋剖面，空调、灯、风扇、摄像机也能轻点控制。</dd></div>
-              <div><dt>应用图标</dt><dd>文案旁边的燕子是插画。应用图标，以及下载到的应用，仍是蓝色小屋图标。</dd></div>
-            </dl>
-          </div>
-        </aside>
-      </div>
-    </div>
-    <div class="wrap">
-      <figure class="desk rv" style="--i:6">
+      <figure class="desk beastry-stage">
         <svg class="wall" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
             <linearGradient id="wl0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky-a)"/><stop offset="1" style="stop-color:var(--sky-b)"/></linearGradient>
@@ -485,10 +428,31 @@ footer a{color:var(--fg)}
     </div>
   </section>
 
-  <aside class="beastry-quip" aria-label="MijiaBar 的家燕">
-    <img src="/media/h/mijiabar-swallow-72-131e7f71.webp" srcset="/media/h/mijiabar-swallow-72-131e7f71.webp 1x, /media/h/mijiabar-swallow-144-48849d6c.webp 2x" width="88" height="88" alt="">
-    <p>「家里的，点我就行。」</p>
-  </aside>
+  <section class="beastry-about" aria-label="MijiaBar">
+    <div class="wrap beastry-about-grid">
+      <div class="beastry-mascot-card">
+        <img src="/media/h/mijiabar-swallow-148-75877c6f.webp" srcset="/media/h/mijiabar-swallow-148-75877c6f.webp 1x, /media/h/mijiabar-swallow-296-93570cc2.webp 2x" width="148" height="148" loading="lazy" decoding="async" alt="飞行的家燕，深蓝的背、锈红的喉，本站的插画。">
+        <div>
+          <h2>MijiaBar 的家燕</h2>
+          <p class="beastry-mascot-line">「家里的，点我就行。」</p>
+          <p class="beastry-mascot-note">利落、留心，守着这个窝。它是本站的插画，应用用的仍是蓝色小屋图标。</p>
+        </div>
+      </div>
+      <div class="beastry-details">
+        <h2>详情</h2>
+        <dl>
+          <div><dt>版本</dt><dd><span data-ver>0.1.16</span></dd></div>
+          <div><dt>许可证</dt><dd><a href="https://github.com/Beastry/MijiaBar/blob/main/LICENSE">GPL-3.0-only</a></dd></div>
+          <div><dt>系统</dt><dd>macOS 14 或更高</dd></div>
+          <div><dt>芯片</dt><dd>Apple 芯片和 Intel</dd></div>
+        </dl>
+        <div class="beastry-details-links">
+          <a data-dl href="/download/mijiabar">下载 MijiaBar-0.1.16.dmg</a>
+          <a href="https://github.com/Beastry/MijiaBar/releases">更新说明</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section id="house">
     <div class="wrap split">
@@ -703,37 +667,28 @@ CLI 路径：/<wbr>Applications/<wbr>MijiaBar.app/<wbr>Contents/<wbr>Resources/<
 
   <section class="final">
     <div class="wrap rv">
-      <img src="/media/h/mijiabar-icon-96-2742be69.webp" srcset="/media/h/mijiabar-icon-96-2742be69.webp 1x, /media/h/mijiabar-icon-192-febdde9e.webp 2x" alt="" width="96" height="96" loading="lazy">
       <h2 class="h2">把家，放进菜单栏。</h2>
       <div class="cta">
         <a class="btn" href="/download/mijiabar" data-dl>下载 Mac 版</a>
         <a class="more" href="https://github.com/Beastry/MijiaBar/releases">版本说明<svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5l5 5.5-5 5.5"/></svg></a>
       </div>
-      <p class="fine">版本 <span data-ver>0.1.15</span><span hidden><span class="dot" aria-hidden="true">·</span></span><span data-size hidden></span><span class="dot" aria-hidden="true">·</span>已通过 Apple 公证</p>
+      <p class="fine">版本 <span data-ver>0.1.16</span><span hidden><span class="dot" aria-hidden="true">·</span></span><span data-size hidden></span><span class="dot" aria-hidden="true">·</span>已通过 Apple 公证</p>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <p class="disc">MijiaBar 是独立的开源项目，与小米公司无关，也未获其认可。小米和米家是其各自所有者的商标。</p>
-    <div class="foot-row">
-      <ul class="foot-links" role="list">
-        <li><a href="https://github.com/Beastry/MijiaBar">GitHub</a></li>
-        <li><a href="https://github.com/Beastry/MijiaBar/releases">所有版本</a></li>
-        <li><a href="https://github.com/Beastry/MijiaBar/blob/main/docs/AGENT_SETUP.zh-CN.md">Agent 安装指南</a></li>
-        <li><a href="https://github.com/Beastry/MijiaBar/issues">反馈问题</a></li>
-        <li><a href="https://github.com/Beastry/MijiaBar/blob/main/LICENSE">GPL-3.0-only</a></li>
-      </ul>
-      <nav aria-label="语言"><ul class="foot-langs" role="list">
-        <li><a href="./" hreflang="en" lang="en" data-lang="en">English</a></li>
-        <li><a href="zh-CN.html" hreflang="zh-Hans" lang="zh-CN" data-lang="zh-CN" aria-current="page">简体中文</a></li>
-        <li><a href="zh-TW.html" hreflang="zh-Hant" lang="zh-TW" data-lang="zh-TW">繁體中文</a></li>
-      </ul></nav>
+<!-- frame:foot -->
+<footer class="beastry-foot">
+  <div class="beastry-foot-in">
+    <div>
+      <a class="beastry-foot-home" href="/zh"><img src="/media/h/beastry-round-40-9270773b.webp" srcset="/media/h/beastry-round-40-9270773b.webp 1x, /media/h/beastry-round-80-7fc3cad8.webp 2x" alt="" width="28" height="28" loading="lazy">Beastry 的作品</a>
+      <p>MijiaBar 是独立的开源项目，与小米公司无关，也未获其认可。小米和米家是其各自所有者的商标。</p>
+      <p>Copyright © 2026 neardws 及贡献者。</p>
     </div>
-    <p>Copyright © 2026 neardws 及贡献者。</p>
+    <nav aria-label="页脚"><a href="https://github.com/Beastry/MijiaBar/releases">所有版本</a><a href="https://github.com/Beastry/MijiaBar/blob/main/docs/AGENT_SETUP.zh-CN.md">Agent 安装指南</a><a href="https://github.com/Beastry/MijiaBar/issues">反馈问题</a><a href="https://github.com/Beastry/MijiaBar/blob/main/LICENSE">许可证</a></nav>
   </div>
 </footer>
+<!-- /frame:foot -->
 
 <script>
 (function(){
@@ -741,9 +696,6 @@ CLI 路径：/<wbr>Applications/<wbr>MijiaBar.app/<wbr>Contents/<wbr>Resources/<
   root.classList.add('js');
   // 记住用户在语言菜单里的选择；根页面据此（或浏览器语言）跳转
   d.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(KEY,a.dataset.lang)}catch(e){}})});
-  var menu=d.querySelector('[data-lang-menu]');
-  d.addEventListener('click',function(e){if(menu.open&&!menu.contains(e.target))menu.open=false});
-  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
 
   // 非 Mac 访客：提示在 Mac 上下载
   var ua=navigator.userAgent,isMac=/Macintosh|Mac OS X/.test(ua)&&!(navigator.maxTouchPoints>1);

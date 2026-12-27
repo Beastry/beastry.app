@@ -10,7 +10,7 @@ This file covers this repository only. Each product repository (Stow, MijiaBar, 
 - The mother site is published twice: Chinese under `/zh/…`, English under `/en/…`.
 - `/` and the old unprefixed paths (`/projects`, `/help`, `/community`, `/about`, `/agents`) are answered by a Pages Function (`functions/_middleware.ts`) with a **302** chosen from the `beastry-lang` cookie, then `Accept-Language`, else `/zh`. `public/_routes.json` limits which paths reach that function.
 - `/download/stow`, `/download/mijiabar`, and `/download/octoshot` are answered by a second Pages Function (`functions/download/[product].ts`) with a **302** to the newest release’s DMG, or to that repository’s `releases/latest` page when GitHub cannot be read. Download buttons link to these addresses.
-- `public/` also carries imported product sites (`stow/`, `mijiabar/`, `octoshot/`) and hand-written intro pages for products that have no site yet (`agentkey/`, `splatty/`, `letterbee/`, `zh/letterbee/`, `en/letterbee/`, `clipboard/`, `pdf-reader/`, `jiyi-mianbao/`). They share `public/brand/product-frame.css` (the works rail).
+- `public/` also carries imported product sites (`stow/`, `mijiabar/`, `octoshot/`) and generated intro pages for products that have no site yet (`agentkey/`, `splatty/`, `letterbee/`, `zh/letterbee/`, `en/letterbee/`, `clipboard/`, `pdf-reader/`, `jiyi-mianbao/`, with English at `<name>/en/`). All of them share one frame; see “Product pages” below.
 
 ## Setup and commands
 
@@ -30,6 +30,13 @@ Image tools (need `sharp`, already a transitive dependency):
 ```bash
 node scripts/optimize-images.mjs     # web-sized copies of brand marks, mascots, and icons
 node scripts/size-page-images.mjs    # display-sized copies under public/media/h/ and the matching 301s
+```
+
+Product pages:
+
+```bash
+node scripts/product-pages.mjs           # write the shared parts of every product page
+node scripts/product-pages.mjs --check   # list pages that are out of date
 ```
 
 ## Where things live
@@ -86,9 +93,16 @@ The look is one plain cream ground, charcoal ink, thin lines instead of boxes, a
 - **Motion.** Motion is decoration. Keyframe animations (entrance, scroll reveal) animate the individual `translate`, `scale`, and `rotate` properties; the hover lift and press on controls use `transform`, so a hover never fights a running animation. Keep new motion on the same side of that split. Scroll-driven effects stay inside `@supports`. Anything that moves must also be switched off in the `prefers-reduced-motion` block at the end of the file.
 - **Home carousel.** `ProductStage` is manual only: no autoplay, arrows and tabs and swipe, `inert` on hidden slides, and an `aria-live` announcement. Keep it that way.
 
+## Product pages
+
+- The works rail, top bar, footer, and the `?v=` addresses of shared files are written by `scripts/product-pages.mjs` between the `<!-- frame:… -->` comments of an imported page. The intro pages are written whole. Do not edit those parts by hand: change `src/data/site.ts` or `src/data/product-pages.ts`, then run the script. `npm test` fails when a page is out of date.
+- Run the script after any change to `public/brand/product-frame.css`, `product-frame.js`, `product-theme.js`, or a product’s `beastry.css`. Those files are cached, and the script gives them a new `?v=`.
+- Shared look goes in `product-frame.css`. Something only one product needs goes in that product’s `beastry.css`. The colours are the ones in `global.css`; a test compares them.
+- One language a page. `/agentkey/` is Chinese and `/agentkey/en/` is English, and the same for `splatty`, `clipboard`, `pdf-reader`, and `jiyi-mianbao`. Do not swap them: browsers have cached `/zh/agentkey` → `/agentkey/` as permanent.
+
 ## Imported product sites
 
-`public/stow/`, `public/mijiabar/`, and `public/octoshot/` are copies of each product’s own site, plus the works rail, phone menu, and link fixes listed in `docs/asset-sources.md`. Keep edits small and in the same spirit; the product repositories own their design and copy. Their licenses are described in `README.md`. Tests lock several strings in these pages.
+`public/stow/`, `public/mijiabar/`, and `public/octoshot/` are copies of each product’s own site, plus the shared frame above, a first screen in the same layout, and the link fixes listed in `docs/asset-sources.md`. Keep edits small and in the same spirit; the product repositories own their design and copy. Their licenses are described in `README.md`. Tests lock several strings in these pages.
 
 ## Tests
 

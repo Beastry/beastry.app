@@ -200,9 +200,9 @@ export const products: Product[] = [
       floating: true,
     },
     download: {
-      version: 'v0.1.22',
-      published: '2026-12-22',
-      assetName: 'Stow-0.1.22.dmg',
+      version: 'v0.1.25',
+      published: '2026-12-26',
+      assetName: 'Stow-0.1.25.dmg',
       href: '/download/stow',
       repo: 'Beastry/stow',
       pattern: 'stow',
@@ -216,11 +216,11 @@ export const products: Product[] = [
         '下载 DMG，把 Stow 拖进“应用程序”。也可以用 Homebrew：brew install --cask beastry/tap/stow。',
       installEn:
         'Download the DMG and drag Stow to Applications. Or: brew install --cask beastry/tap/stow.',
-      releaseUrl: 'https://github.com/Beastry/stow/releases/tag/v0.1.22',
+      releaseUrl: 'https://github.com/Beastry/stow/releases/tag/v0.1.25',
       sourceRestZh:
-        '系统要求与安装步骤来自仓库 README。Homebrew cask 于 2026-12-22 核对为 0.1.22，且 depends_on macos: tahoe。',
+        '系统要求与安装步骤来自仓库 README。Homebrew cask 于 2026-12-26 核对为 0.1.25，且 depends_on macos: tahoe。',
       sourceRestEn:
-        'Requirements and install steps are from the repo README. The Homebrew cask was checked on 2026-12-22: version 0.1.22, and it depends on macOS Tahoe.',
+        'Requirements and install steps are from the repo README. The Homebrew cask was checked on 2026-12-26: version 0.1.25, and it depends on macOS Tahoe.',
     },
     ...issueLinks('Beastry/stow'),
     extraLinks: [
@@ -387,6 +387,7 @@ export const products: Product[] = [
     detailEn:
       'Your devices sync with each other, encrypted end to end, with no cloud in between. An agent only receives a secret after you approve it with Touch ID or Apple Watch.',
     href: '/agentkey/',
+    hrefEn: '/agentkey/en/',
     github: 'https://github.com/Beastry/AgentKey',
     logo: {
       src: '/media/agentkey-icon.png',
@@ -425,6 +426,7 @@ export const products: Product[] = [
     detailEn:
       'Photograph figures, badges, or bricks from several angles, then train a 3D Gaussian splat on an Apple Silicon Mac at home.',
     href: '/splatty/',
+    hrefEn: '/splatty/en/',
     github: 'https://github.com/Beastry/Splatty',
     logo: {
       src: '/media/splatty-icon.png',
@@ -500,6 +502,7 @@ export const products: Product[] = [
     detailEn:
       'Planned as a native macOS app, similar to Paste. The repository has only a README title so far.',
     href: '/clipboard/',
+    hrefEn: '/clipboard/en/',
     github: 'https://github.com/Beastry/clipboard',
     platform: 'macOS',
     noteZh: '暂定名。仓库还没有许可证文件。',
@@ -528,6 +531,7 @@ export const products: Product[] = [
     detailEn:
       'The repository has only a README title so far, and does not name a platform.',
     href: '/pdf-reader/',
+    hrefEn: '/pdf-reader/en/',
     github: 'https://github.com/Beastry/pdf-reader',
     platform: '—',
     noteZh: '暂定名。仓库还没有许可证文件。',
@@ -555,6 +559,7 @@ export const products: Product[] = [
     detailEn:
       'The Anki deck is made from the video’s subtitles, with timestamps. Local subtitle files work too.',
     href: '/jiyi-mianbao/',
+    hrefEn: '/jiyi-mianbao/en/',
     github: 'https://github.com/Beastry/jiyi-mianbao',
     logo: {
       src: '/media/jiyi-icon.png',

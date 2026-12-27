@@ -1,0 +1,56 @@
+/* Stow’s own page in the shared look of /brand/product-frame.css.
+   Only this copy uses it: the page in Beastry/stow keeps its own colours and top bar. */
+body.beastry-stow {
+  --desk: #efdcc9;
+  --accent: #c9702a;
+  --accent-soft: rgba(201, 112, 42, .12);
+  --gap: var(--section-gap);
+  --r-stage: var(--round);
+}
+
+@media (prefers-color-scheme: dark) {
+  body.beastry-stow {
+    --desk: #463c35;
+    --accent: #e08f4c;
+  }
+}
+
+.beastry-stow .hero {
+  padding: clamp(2.2rem, 5cqi, 4.2rem) 0 0;
+}
+
+.beastry-stow .hero-head {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.2rem, 2.2cqi, 1.8rem) clamp(2rem, 6cqi, 5rem);
+}
+
+.beastry-stow .hero-head .lede {
+  max-width: 34rem;
+  font-size: var(--type-lede);
+  line-height: 1.6;
+  letter-spacing: 0;
+  text-wrap: pretty;
+}
+
+.beastry-stow .hero-stage {
+  margin-top: clamp(2rem, 4.4cqi, 3.6rem);
+}
+
+.beastry-stow .meta {
+  font-size: var(--type-small);
+}
+
+.beastry-stow :is(.ask p, .sentence) {
+  font-weight: var(--heading-weight);
+}
+
+/* The squirrel sits on the line above the footer, so the footer does not draw a second one. */
+.beastry-stow .beastry-foot-in {
+  border-top: 0;
+}
+
+@container page (width <= 820px) {
+  .beastry-stow .hero-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -14,10 +14,10 @@ test('Stow page keeps the stable download and the latest-release refresh', () =>
   assert.match(html, /The existing links remain usable/);
   assert.doesNotMatch(html, /docs\/roadmap\.html/);
   assert.doesNotMatch(html, /docs\/readme\.html/);
-  assert.match(html, /class="nav-fold"/);
+  assert.match(html, /class="beastry-bar-menu"/);
   assert.match(html, /id="around"/);
   assert.match(html, /brew install --cask beastry\/tap\/stow/);
-  assert.match(html, /class="hero-stage"/);
+  assert.match(html, /class="stage hero-stage"/);
   assert.match(html, /id="tour"/);
   assert.doesNotMatch(html, /beastry\.github\.io/);
   assert.match(html, /Signed and notarized/);
@@ -33,7 +33,7 @@ test('MijiaBar pages keep the merged org repo, GPL label, and phone menu', () =>
     assert.match(html, /https:\/\/github\.com\/Beastry\/MijiaBar/);
     assert.match(html, /GPL-3\.0-only/);
     assert.doesNotMatch(html, /github\.com\/neardws\/MijiaBar/);
-    assert.match(html, /class="nav-fold"/);
+    assert.match(html, /class="beastry-bar-menu"/);
     assert.doesNotMatch(html, /href=""/);
     assert.doesNotMatch(html, /href="#"/);
   }
@@ -48,7 +48,11 @@ test('MijiaBar language menus can switch to Traditional Chinese on the brand sit
     assert.match(html, /rel="canonical" href="https:\/\/beastry\.app\/mijiabar\//, path);
     assert.match(html, /property="og:url" content="https:\/\/beastry\.app\/mijiabar\//, path);
     assert.doesNotMatch(html, /www\.neardws\.com\/MijiaBar/, path);
-    assert.match(html, /href="zh-TW\.html" hreflang="zh-Hant" lang="zh-TW" data-lang="zh-TW"/, path);
+    // The other two languages are in the top bar, and a choice there is remembered (data-lang).
+    for (const [lang, href] of [['en', '/mijiabar/'], ['zh-CN', '/mijiabar/zh-CN'], ['zh-TW', '/mijiabar/zh-TW']]) {
+      const here = html.includes(`<html lang="${lang}"`);
+      assert.equal(new RegExp(`data-lang="${lang}" href="${href}"`).test(html), !here, `${path} ${lang}`);
+    }
   }
   assert.match(
     read('public/mijiabar/index.html'),
@@ -65,9 +69,8 @@ test('Octoshot download fallback and phone menu stay in place', () => {
   assert.match(html, /data-fallback="\/download\/octoshot"/);
   assert.match(html, /href="\/download\/octoshot"/);
   assert.match(html, /\.catch\(\(\)=>\{e\.href=t\}\)/);
-  assert.match(html, /class="beastry-nav-mobile"/);
-  assert.match(html, /href="\/octoshot\/zh\/#features"/);
-  assert.match(html, /href="\/octoshot\/nav-mobile\.css"/);
+  assert.match(html, /class="beastry-bar-menu"/);
+  assert.match(html, /href="#features"/);
   const docs = read('public/octoshot/zh/docs/getting-started/index.html');
   assert.match(docs, /href="\/octoshot\/zh\/#faq"/);
   assert.doesNotMatch(docs, /href="#faq"/);
@@ -123,7 +126,7 @@ test('mother-site navigation is Chinese or English, with real destinations', () 
 
 test('pinned downloads and logo files are the sourced ones', () => {
   const data = read('src/data/site.ts');
-  assert.match(data, /Stow-0\.1\.22\.dmg/);
+  assert.match(data, /Stow-0\.1\.25\.dmg/);
   assert.match(data, /MijiaBar-0\.1\.16\.dmg/);
   assert.match(data, /Octoshot-v0\.3\.3-macOS\.dmg/);
   assert.match(data, /\/stow\/favicon\.svg/);

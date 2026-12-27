@@ -7,8 +7,8 @@
 <title>MijiaBar — 選單列裡的米家</title>
 <meta name="description" content="MijiaBar 是一款免費開源的 macOS 選單列米家 App。輕點一下就能控制冷氣、燈、風扇和攝影機，也能安全地交給 AI Agent 幫忙。">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fff6ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2421" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://beastry.app/mijiabar/zh-TW.html">
 <link rel="alternate" hreflang="en" href="https://beastry.app/mijiabar/">
 <link rel="alternate" hreflang="zh-Hans" href="https://beastry.app/mijiabar/zh-CN.html">
@@ -28,8 +28,8 @@
 <link rel="icon" type="image/png" href="/mijiabar/assets/icon.png">
 <link rel="apple-touch-icon" href="/mijiabar/assets/icon.png">
 <link rel="preconnect" href="https://files.neardws.com" crossorigin>
-<link rel="preload" as="image" href="https://files.neardws.com/mijiabar/site/shots/zh-TW/list-light.webp" media="(prefers-color-scheme: light)">
-<link rel="preload" as="image" href="https://files.neardws.com/mijiabar/site/shots/zh-TW/list-dark.webp" media="(prefers-color-scheme: dark)">
+<link rel="preload" as="image" href="https://files.neardws.com/mijiabar/site/shots/zh-CN/list-light.webp" media="(prefers-color-scheme: light)">
+<link rel="preload" as="image" href="https://files.neardws.com/mijiabar/site/shots/zh-CN/list-dark.webp" media="(prefers-color-scheme: dark)">
 
 <style>
 /* 颜色、字号、动效 token：跟 App 的 Theme / Motion 同一套思路——语义色、无回弹、退出比进入快 */
@@ -340,11 +340,16 @@ footer a{color:var(--fg)}
 @keyframes rise{from{opacity:0;transform:translateY(20px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="/brand/product-frame.css">
-<script src="/brand/product-frame.js" defer></script>
+<!-- frame:head -->
+<link rel="stylesheet" href="/brand/product-frame.css?v=adad9617">
+<link rel="stylesheet" href="/mijiabar/beastry.css?v=b40c385d">
+<script src="/brand/product-theme.js?v=30548c93"></script>
+<script src="/brand/product-frame.js?v=33ddd473" defer></script>
+<!-- /frame:head -->
 </head>
-<body class="beastry-with-rail" style="--beastry-bar:#0071e3">
-<a class="skip" href="#main">跳到主要內容</a>
+<body class="beastry-with-rail beastry-mijiabar" style="--beastry-bar:#0071e3">
+<!-- frame:top -->
+<a class="beastry-skip" href="#main">跳到正文</a>
 <aside class="beastry-rail" aria-label="Beastry 的作品">
   <a class="beastry-home" href="/zh">
     <img src="/media/h/beastry-round-40-9270773b.webp" srcset="/media/h/beastry-round-40-9270773b.webp 1x, /media/h/beastry-round-80-7fc3cad8.webp 2x" alt="" width="40" height="40">
@@ -363,95 +368,33 @@ footer a{color:var(--fg)}
     <a href="/jiyi-mianbao/"><img class="beastry-tool-icon" src="/media/h/jiyi-icon-28-c122523f.webp" srcset="/media/h/jiyi-icon-28-c122523f.webp 1x, /media/h/jiyi-icon-56-53abaa4f.webp 2x" alt="" width="28" height="28">记忆面包</a>
   </nav>
 </aside>
-
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="MijiaBar"><img src="/media/h/mijiabar-icon-28-402387cf.webp" srcset="/media/h/mijiabar-icon-28-402387cf.webp 1x, /media/h/mijiabar-icon-56-0236c943.webp 2x" alt="" width="28" height="28">MijiaBar</a>
-    <nav class="nav-links" aria-label="頁面導覽">
-      <a href="#house">小屋</a>
-      <a href="#devices">裝置</a>
-      <a href="#camera">攝影機</a>
-      <a href="#details">細節</a>
-      <a href="#agents">Agent</a>
-      <a href="#faq">常見問題</a>
-    </nav>
-    <div class="nav-end">
-      <details class="nav-fold">
-        <summary>選單</summary>
-        <div class="nav-panel">
-          <a href="#house">小屋</a>
-          <a href="#devices">裝置</a>
-          <a href="#camera">攝影機</a>
-          <a href="#details">細節</a>
-          <a href="#agents">Agent</a>
-          <a href="#faq">常見問題</a>
-        </div>
-      </details>
-      <details class="lang" data-lang-menu>
-        <summary><svg viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="6.6"/><ellipse cx="8" cy="8" rx="2.9" ry="6.6"/><path d="M1.6 5.6h12.8M1.6 10.4h12.8"/></g></svg><span class="sr">語言: </span><span class="lang-name">繁體中文</span><svg class="caret" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 2.6l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <ul class="lang-list" role="list">
-          <li><a href="./" hreflang="en" lang="en" data-lang="en">English</a></li>
-          <li><a href="zh-CN.html" hreflang="zh-Hans" lang="zh-CN" data-lang="zh-CN">简体中文</a></li>
-          <li><a href="zh-TW.html" hreflang="zh-Hant" lang="zh-TW" data-lang="zh-TW" aria-current="page">繁體中文</a></li>
-        </ul>
-      </details>
-      <a class="btn-sm" href="/download/mijiabar" data-dl>下載</a>
-    </div>
+<header class="beastry-bar" id="nav">
+  <div class="beastry-bar-in">
+    <a class="beastry-bar-name" href="/mijiabar/zh-TW"><img src="/media/h/mijiabar-icon-28-402387cf.webp" srcset="/media/h/mijiabar-icon-28-402387cf.webp 1x, /media/h/mijiabar-icon-56-0236c943.webp 2x" alt="" width="28" height="28">MijiaBar</a>
+    <nav class="beastry-bar-links" aria-label="本頁導覽"><a href="#devices">裝置</a><a href="#camera">攝影機</a><a href="#agents">Agent</a><a href="#faq">常見問題</a><a href="https://github.com/Beastry/MijiaBar">GitHub</a></nav>
+    <nav class="beastry-bar-langs" aria-label="語言"><a lang="en" hreflang="en" data-lang="en" href="/mijiabar/">English</a><a lang="zh-CN" hreflang="zh-Hans" data-lang="zh-CN" href="/mijiabar/zh-CN">简体中文</a></nav>
+    <a class="beastry-bar-get" data-dl href="/download/mijiabar">下載</a>
+    <details class="beastry-bar-menu"><summary>選單</summary><div><a href="#devices">裝置</a><a href="#camera">攝影機</a><a href="#agents">Agent</a><a href="#faq">常見問題</a><a href="https://github.com/Beastry/MijiaBar">GitHub</a><a lang="en" hreflang="en" data-lang="en" href="/mijiabar/">English</a><a lang="zh-CN" hreflang="zh-Hans" data-lang="zh-CN" href="/mijiabar/zh-CN">简体中文</a></div></details>
   </div>
 </header>
+<!-- /frame:top -->
 
 <main id="main">
-  <section class="hero" id="top">
-    <div class="wrap beastry-intro">
-      <div class="beastry-identity">
-        <img class="hero-icon beastry-icon rv" style="--i:0" src="/media/h/mijiabar-icon-112-e7855121.webp" srcset="/media/h/mijiabar-icon-112-e7855121.webp 1x, /media/h/mijiabar-icon-224-5c9933a2.webp 2x" alt="" width="112" height="112">
-        <p class="hero-name beastry-name rv" style="--i:1">MijiaBar</p>
-        <h1 class="rv" style="--i:2">你的米家，<br>就在選單列。</h1>
-        <p class="fine beastry-meta rv" style="--i:5">v<span data-ver>0.1.16</span><span class="dot" aria-hidden="true">·</span>macOS 14 或以上<span class="dot" aria-hidden="true">·</span>Apple 晶片和 Intel<span class="dot" aria-hidden="true">·</span><a href="https://github.com/Beastry/MijiaBar/blob/main/LICENSE">GPL-3.0-only</a></p>
-      </div>
-      <div class="beastry-intro-body">
-        <div class="beastry-copy">
-          <p class="hero-sub rv" style="--i:3">清單頂部有像素風小屋剖面，冷氣、燈、風扇、攝影機也能輕點控制，不用再去找手機。</p>
-          <div class="cta rv" style="--i:4">
+  <section class="beastry-hero" id="top">
+    <div class="wrap">
+      <h1>你的米家，<br>就在選單列。</h1>
+      <div class="beastry-hero-row">
+        <p class="beastry-lede">清單頂部有像素風小屋剖面，冷氣、燈、風扇、攝影機也能輕點控制，不用再去找手機。</p>
+        <div>
+          <div class="beastry-get">
             <a class="btn" href="/download/mijiabar" data-dl>下載 Mac 版</a>
-            <a class="more" href="https://github.com/Beastry/MijiaBar">在 GitHub 上查看<svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5l5 5.5-5 5.5"/></svg></a>
+            <a class="beastry-link" href="https://github.com/Beastry/MijiaBar">在 GitHub 上查看</a>
           </div>
+          <p class="beastry-meta">免費、開源，支援 macOS 14 或以上。與小米公司無關。</p>
           <p class="note-mac" data-not-mac hidden>MijiaBar 是一款 Mac App，請在 Mac 上開啟此頁面下載。</p>
         </div>
-        <aside class="beastry-details" aria-labelledby="mijiabar-details-title">
-          <h2 id="mijiabar-details-title">詳情</h2>
-          <dl>
-            <div><dt>版本</dt><dd>v<span data-ver>0.1.16</span></dd></div>
-            <div><dt>最低系統</dt><dd>macOS 14 或以上</dd></div>
-            <div><dt>晶片</dt><dd>Apple 晶片和 Intel</dd></div>
-            <div><dt>授權</dt><dd><a href="https://github.com/Beastry/MijiaBar/blob/main/LICENSE">GPL-3.0-only</a></dd></div>
-          </dl>
-          <div class="beastry-details-links">
-            <a data-dl href="/download/mijiabar">下載 MijiaBar-0.1.16.dmg</a>
-            <a href="https://github.com/Beastry/MijiaBar">GitHub</a>
-          </div>
-        </aside>
       </div>
-      <div class="beastry-character">
-        <aside class="beastry-mascot-card" aria-labelledby="mijiabar-mascot-title">
-          <img src="/media/h/mijiabar-swallow-148-75877c6f.webp" srcset="/media/h/mijiabar-swallow-148-75877c6f.webp 1x, /media/h/mijiabar-swallow-296-93570cc2.webp 2x" width="148" height="148" alt="飛行的家燕，深藍的背、鏽紅的喉、淺色的腹，本站 MijiaBar 的插畫。">
-          <div>
-            <p class="beastry-mascot-kicker">吉祥物</p>
-            <h2 id="mijiabar-mascot-title">MijiaBar 的家燕</h2>
-            <dl>
-              <div><dt>物種</dt><dd>家燕。深藍的背、鏽紅的喉、奶油色的腹、分叉的尾。</dd></div>
-              <div><dt>性格</dt><dd>利落、留心。守著這個窩，從選單列裡很快看一眼家裡的裝置。</dd></div>
-              <div><dt>口頭禪</dt><dd>「家裡的，點我就行。」</dd></div>
-              <div><dt>角色</dt><dd>選單列裡的米家侍者。</dd></div>
-              <div><dt>它做什麼</dt><dd>選單列裡的米家：清單頂部有像素風小屋剖面，冷氣、燈、風扇、攝影機也能輕點控制。</dd></div>
-              <div><dt>應用圖示</dt><dd>文案旁邊的燕子是插畫。應用圖示，以及下載到的 App，仍是藍色小屋圖示。</dd></div>
-            </dl>
-          </div>
-        </aside>
-      </div>
-    </div>
-    <div class="wrap">
-      <figure class="desk rv" style="--i:6">
+      <figure class="desk beastry-stage">
         <svg class="wall" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
             <linearGradient id="wl0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky-a)"/><stop offset="1" style="stop-color:var(--sky-b)"/></linearGradient>
@@ -477,18 +420,39 @@ footer a{color:var(--fg)}
         </div>
         <div class="pop-wrap">
           <picture class="pop">
-            <source srcset="https://files.neardws.com/mijiabar/site/shots/zh-TW/list-dark.webp" media="(prefers-color-scheme: dark)">
-            <img src="https://files.neardws.com/mijiabar/site/shots/zh-TW/list-light.webp" width="360" height="560" alt="從選單列開啟的 MijiaBar：裝置清單頂部是小屋剖面圖。" fetchpriority="high">
+            <source srcset="https://files.neardws.com/mijiabar/site/shots/zh-CN/list-dark.webp" media="(prefers-color-scheme: dark)">
+            <img src="https://files.neardws.com/mijiabar/site/shots/zh-CN/list-light.webp" width="360" height="560" alt="從選單列開啟的 MijiaBar：裝置清單頂部是小屋剖面圖。" fetchpriority="high">
           </picture>
         </div>
       </figure>
     </div>
   </section>
 
-  <aside class="beastry-quip" aria-label="MijiaBar 的家燕">
-    <img src="/media/h/mijiabar-swallow-72-131e7f71.webp" srcset="/media/h/mijiabar-swallow-72-131e7f71.webp 1x, /media/h/mijiabar-swallow-144-48849d6c.webp 2x" width="88" height="88" alt="">
-    <p>「家裡的，點我就行。」</p>
-  </aside>
+  <section class="beastry-about" aria-label="MijiaBar">
+    <div class="wrap beastry-about-grid">
+      <div class="beastry-mascot-card">
+        <img src="/media/h/mijiabar-swallow-148-75877c6f.webp" srcset="/media/h/mijiabar-swallow-148-75877c6f.webp 1x, /media/h/mijiabar-swallow-296-93570cc2.webp 2x" width="148" height="148" loading="lazy" decoding="async" alt="飛行的家燕，深藍的背、鏽紅的喉，本站的插畫。">
+        <div>
+          <h2>MijiaBar 的家燕</h2>
+          <p class="beastry-mascot-line">「家裡的，點我就行。」</p>
+          <p class="beastry-mascot-note">利落、留心，守著這個窩。它是本站的插畫，App 用的仍是藍色小屋圖示。</p>
+        </div>
+      </div>
+      <div class="beastry-details">
+        <h2>詳情</h2>
+        <dl>
+          <div><dt>版本</dt><dd><span data-ver>0.1.16</span></dd></div>
+          <div><dt>授權</dt><dd><a href="https://github.com/Beastry/MijiaBar/blob/main/LICENSE">GPL-3.0-only</a></dd></div>
+          <div><dt>系統</dt><dd>macOS 14 或以上</dd></div>
+          <div><dt>晶片</dt><dd>Apple 晶片和 Intel</dd></div>
+        </dl>
+        <div class="beastry-details-links">
+          <a data-dl href="/download/mijiabar">下載 MijiaBar-0.1.16.dmg</a>
+          <a href="https://github.com/Beastry/MijiaBar/releases">更新說明</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section id="house">
     <div class="wrap split">
@@ -503,7 +467,7 @@ footer a{color:var(--fg)}
           <li><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 8.5h12v11H6z"/><path d="M18 12.5l4-2.5v8l-4-2.5"/></svg><p><b>想看得更清楚。</b><span>點「放大」可開啟獨立的小屋視窗。</span></p></li>
         </ul>
       </div>
-      <div class="shot rv"><picture><source srcset="https://files.neardws.com/mijiabar/site/shots/zh-TW/list-night-dark.webp" media="(prefers-color-scheme: dark)"><img src="https://files.neardws.com/mijiabar/site/shots/zh-TW/list-night-light.webp" width="360" height="560" alt="裝置清單頂部的小屋剖面：開燈時只有對應位置會亮起來。" loading="lazy" decoding="async"></picture></div>
+      <div class="shot rv"><picture><source srcset="https://files.neardws.com/mijiabar/site/shots/zh-CN/list-night-dark.webp" media="(prefers-color-scheme: dark)"><img src="https://files.neardws.com/mijiabar/site/shots/zh-CN/list-night-light.webp" width="360" height="560" alt="裝置清單頂部的小屋剖面：開燈時只有對應位置會亮起來。" loading="lazy" decoding="async"></picture></div>
     </div>
     <figure class="wrap cutaway rv">
       <picture><img src="https://files.neardws.com/mijiabar/site/shots/house/house-night-partial.webp" width="1440" height="810" alt="夜晚的像素風等距小屋剖面：只開了客廳落地燈和電視，只有這兩處亮起，其他房間保持黑暗。" loading="lazy" decoding="async"></picture>
@@ -519,11 +483,11 @@ footer a{color:var(--fg)}
     </div>
     <div class="gallery rv" data-gallery>
       <ul class="g-track" role="list" tabindex="0" aria-label="裝置頁面">
-        <li class="g-item"><picture><source srcset="https://files.neardws.com/mijiabar/site/shots/zh-TW/ac-cool-dark.webp" media="(prefers-color-scheme: dark)"><img src="https://files.neardws.com/mijiabar/site/shots/zh-TW/ac-cool-light.webp" width="360" height="560" alt="冷氣頁面：冷氣運轉中，目標溫度 24 度，下方是模式、風速和掃風按鈕。" loading="lazy" decoding="async"></picture><p><b>冷氣。</b>拖動即可設定溫度，模式、風速、掃風都只需輕點一下。</p></li>
-        <li class="g-item"><picture><source srcset="https://files.neardws.com/mijiabar/site/shots/zh-TW/light-dark.webp" media="(prefers-color-scheme: dark)"><img src="https://files.neardws.com/mijiabar/site/shots/zh-TW/light-light.webp" width="360" height="560" alt="燈的頁面，可以調整亮度和色溫。" loading="lazy" decoding="async"></picture><p><b>燈。</b>調整亮度和色溫，燈泡也會發出相應的光。</p></li>
-        <li class="g-item"><picture><source srcset="https://files.neardws.com/mijiabar/site/shots/zh-TW/fan-dark.webp" media="(prefers-color-scheme: dark)"><img src="https://files.neardws.com/mijiabar/site/shots/zh-TW/fan-light.webp" width="360" height="560" alt="風扇頁面，可以調整風速。" loading="lazy" decoding="async"></picture><p><b>風扇。</b>扇葉依你設定的風速轉動，關機後再慢慢停下。</p></li>
-        <li class="g-item"><picture><source srcset="https://files.neardws.com/mijiabar/site/shots/zh-TW/plug-dark.webp" media="(prefers-color-scheme: dark)"><img src="https://files.neardws.com/mijiabar/site/shots/zh-TW/plug-light.webp" width="360" height="560" alt="智慧插座頁面，顯示目前功率。" loading="lazy" decoding="async"></picture><p><b>智慧插座。</b>此刻的用電功率，一眼就能看到。</p></li>
-        <li class="g-item"><picture><source srcset="https://files.neardws.com/mijiabar/site/shots/zh-TW/ac-heat-dark.webp" media="(prefers-color-scheme: dark)"><img src="https://files.neardws.com/mijiabar/site/shots/zh-TW/ac-heat-light.webp" width="360" height="560" alt="暖氣模式下的冷氣頁面，整體呈暖橘色。" loading="lazy" decoding="async"></picture><p><b>暖氣。</b>顏色跟著模式走：冷氣是清爽的藍，暖氣是溫暖的橘。</p></li>
+        <li class="g-item"><picture><source srcset="https://files.neardws.com/mijiabar/site/shots/zh-CN/ac-cool-dark.webp" media="(prefers-color-scheme: dark)"><img src="https://files.neardws.com/mijiabar/site/shots/zh-CN/ac-cool-light.webp" width="360" height="560" alt="冷氣頁面：冷氣運轉中，目標溫度 24 度，下方是模式、風速和掃風按鈕。" loading="lazy" decoding="async"></picture><p><b>冷氣。</b>拖動即可設定溫度，模式、風速、掃風都只需輕點一下。</p></li>
+        <li class="g-item"><picture><source srcset="https://files.neardws.com/mijiabar/site/shots/zh-CN/light-dark.webp" media="(prefers-color-scheme: dark)"><img src="https://files.neardws.com/mijiabar/site/shots/zh-CN/light-light.webp" width="360" height="560" alt="燈的頁面，可以調整亮度和色溫。" loading="lazy" decoding="async"></picture><p><b>燈。</b>調整亮度和色溫，燈泡也會發出相應的光。</p></li>
+        <li class="g-item"><picture><source srcset="https://files.neardws.com/mijiabar/site/shots/zh-CN/fan-dark.webp" media="(prefers-color-scheme: dark)"><img src="https://files.neardws.com/mijiabar/site/shots/zh-CN/fan-light.webp" width="360" height="560" alt="風扇頁面，可以調整風速。" loading="lazy" decoding="async"></picture><p><b>風扇。</b>扇葉依你設定的風速轉動，關機後再慢慢停下。</p></li>
+        <li class="g-item"><picture><source srcset="https://files.neardws.com/mijiabar/site/shots/zh-CN/plug-dark.webp" media="(prefers-color-scheme: dark)"><img src="https://files.neardws.com/mijiabar/site/shots/zh-CN/plug-light.webp" width="360" height="560" alt="智慧插座頁面，顯示目前功率。" loading="lazy" decoding="async"></picture><p><b>智慧插座。</b>此刻的用電功率，一眼就能看到。</p></li>
+        <li class="g-item"><picture><source srcset="https://files.neardws.com/mijiabar/site/shots/zh-CN/ac-heat-dark.webp" media="(prefers-color-scheme: dark)"><img src="https://files.neardws.com/mijiabar/site/shots/zh-CN/ac-heat-light.webp" width="360" height="560" alt="暖氣模式下的冷氣頁面，整體呈暖橘色。" loading="lazy" decoding="async"></picture><p><b>暖氣。</b>顏色跟著模式走：冷氣是清爽的藍，暖氣是溫暖的橘。</p></li>
       </ul>
       <div class="paddles">
         <button class="paddle" type="button" data-dir="-1" aria-label="上一張" disabled><svg viewBox="0 0 9 16" aria-hidden="true"><path d="M7.5 1.5L1.5 8l6 6.5"/></svg></button>
@@ -575,7 +539,7 @@ footer a{color:var(--fg)}
         </ul>
         <p class="aside">Mac 連著家裡的網路時，才能觀看直播。</p>
       </div>
-      <div class="shot rv"><picture><source srcset="https://files.neardws.com/mijiabar/site/shots/zh-TW/camera-live-dark.webp" media="(prefers-color-scheme: dark)"><img src="https://files.neardws.com/mijiabar/site/shots/zh-TW/camera-live-light.webp" width="360" height="430" alt="攝影機頁面正在播放即時畫面，下方有停止按鈕和夜視設定。" loading="lazy" decoding="async"></picture></div>
+      <div class="shot rv"><picture><source srcset="https://files.neardws.com/mijiabar/site/shots/zh-CN/camera-live-dark.webp" media="(prefers-color-scheme: dark)"><img src="https://files.neardws.com/mijiabar/site/shots/zh-CN/camera-live-light.webp" width="360" height="430" alt="攝影機頁面正在播放即時畫面，下方有停止按鈕和夜視設定。" loading="lazy" decoding="async"></picture></div>
     </div>
   </section>
 
@@ -681,7 +645,7 @@ CLI 路徑：/<wbr>Applications/<wbr>MijiaBar.app/<wbr>Contents/<wbr>Resources/<
           <li><p><b>允許取用區域網路</b><span>第一次控制裝置時 macOS 會詢問，點「允許」後 MijiaBar 就能直連裝置。</span></p></li>
         </ol>
       </div>
-      <div class="shot rv"><picture><source srcset="https://files.neardws.com/mijiabar/site/shots/zh-TW/login-dark.webp" media="(prefers-color-scheme: dark)"><img src="https://files.neardws.com/mijiabar/site/shots/zh-TW/login-light.webp" width="360" height="560" alt="MijiaBar 登入畫面，顯示一個用米家 App 掃描的 QR 碼。" loading="lazy" decoding="async"></picture></div>
+      <div class="shot rv"><picture><source srcset="https://files.neardws.com/mijiabar/site/shots/zh-CN/login-dark.webp" media="(prefers-color-scheme: dark)"><img src="https://files.neardws.com/mijiabar/site/shots/zh-CN/login-light.webp" width="360" height="560" alt="MijiaBar 登入畫面，顯示一個用米家 App 掃描的 QR 碼。" loading="lazy" decoding="async"></picture></div>
     </div>
   </section>
 
@@ -703,37 +667,28 @@ CLI 路徑：/<wbr>Applications/<wbr>MijiaBar.app/<wbr>Contents/<wbr>Resources/<
 
   <section class="final">
     <div class="wrap rv">
-      <img src="/media/h/mijiabar-icon-96-2742be69.webp" srcset="/media/h/mijiabar-icon-96-2742be69.webp 1x, /media/h/mijiabar-icon-192-febdde9e.webp 2x" alt="" width="96" height="96" loading="lazy">
       <h2 class="h2">把家，放進選單列。</h2>
       <div class="cta">
         <a class="btn" href="/download/mijiabar" data-dl>下載 Mac 版</a>
         <a class="more" href="https://github.com/Beastry/MijiaBar/releases">版本說明<svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5l5 5.5-5 5.5"/></svg></a>
       </div>
-      <p class="fine">版本 <span data-ver>0.1.15</span><span hidden><span class="dot" aria-hidden="true">·</span></span><span data-size hidden></span><span class="dot" aria-hidden="true">·</span>已通過 Apple 公證</p>
+      <p class="fine">版本 <span data-ver>0.1.16</span><span hidden><span class="dot" aria-hidden="true">·</span></span><span data-size hidden></span><span class="dot" aria-hidden="true">·</span>已通過 Apple 公證</p>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <p class="disc">MijiaBar 是獨立的開源專案，與小米公司無關，也未獲其認可。小米和米家是其各自所有者的商標。</p>
-    <div class="foot-row">
-      <ul class="foot-links" role="list">
-        <li><a href="https://github.com/Beastry/MijiaBar">GitHub</a></li>
-        <li><a href="https://github.com/Beastry/MijiaBar/releases">所有版本</a></li>
-        <li><a href="https://github.com/Beastry/MijiaBar/blob/main/docs/AGENT_SETUP.zh-TW.md">Agent 安裝指南</a></li>
-        <li><a href="https://github.com/Beastry/MijiaBar/issues">回報問題</a></li>
-        <li><a href="https://github.com/Beastry/MijiaBar/blob/main/LICENSE">GPL-3.0-only</a></li>
-      </ul>
-      <nav aria-label="語言"><ul class="foot-langs" role="list">
-        <li><a href="./" hreflang="en" lang="en" data-lang="en">English</a></li>
-        <li><a href="zh-CN.html" hreflang="zh-Hans" lang="zh-CN" data-lang="zh-CN">简体中文</a></li>
-        <li><a href="zh-TW.html" hreflang="zh-Hant" lang="zh-TW" data-lang="zh-TW" aria-current="page">繁體中文</a></li>
-      </ul></nav>
+<!-- frame:foot -->
+<footer class="beastry-foot">
+  <div class="beastry-foot-in">
+    <div>
+      <a class="beastry-foot-home" href="/zh"><img src="/media/h/beastry-round-40-9270773b.webp" srcset="/media/h/beastry-round-40-9270773b.webp 1x, /media/h/beastry-round-80-7fc3cad8.webp 2x" alt="" width="28" height="28" loading="lazy">Beastry 的作品</a>
+      <p>MijiaBar 是獨立的開源專案，與小米公司無關，也未獲其認可。小米和米家是其各自所有者的商標。</p>
+      <p>Copyright © 2026 neardws 及貢獻者。</p>
     </div>
-    <p>Copyright © 2026 neardws 及貢獻者。</p>
+    <nav aria-label="頁尾"><a href="https://github.com/Beastry/MijiaBar/releases">所有版本</a><a href="https://github.com/Beastry/MijiaBar/blob/main/docs/AGENT_SETUP.zh-TW.md">Agent 安裝指南</a><a href="https://github.com/Beastry/MijiaBar/issues">回報問題</a><a href="https://github.com/Beastry/MijiaBar/blob/main/LICENSE">授權</a></nav>
   </div>
 </footer>
+<!-- /frame:foot -->
 
 <script>
 (function(){
@@ -741,9 +696,6 @@ CLI 路徑：/<wbr>Applications/<wbr>MijiaBar.app/<wbr>Contents/<wbr>Resources/<
   root.classList.add('js');
   // 记住用户在语言菜单里的选择；根页面据此（或浏览器语言）跳转
   d.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(KEY,a.dataset.lang)}catch(e){}})});
-  var menu=d.querySelector('[data-lang-menu]');
-  d.addEventListener('click',function(e){if(menu.open&&!menu.contains(e.target))menu.open=false});
-  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
 
   // 非 Mac 访客：提示在 Mac 上下载
   var ua=navigator.userAgent,isMac=/Macintosh|Mac OS X/.test(ua)&&!(navigator.maxTouchPoints>1);

@@ -1,16 +1,35 @@
 <!DOCTYPE html>
+<!-- Written by scripts/product-pages.mjs. Edit src/data/site.ts or src/data/product-pages.ts, then run it again. -->
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AgentKey</title>
-  <meta name="description" content="AgentKey 还在开发。给人与 Agent 的密钥库。README 写明尚未安全审计。没有安装包。">
-  <link rel="icon" href="/media/h/agentkey-icon-32-e13510b0.png">
-  <link rel="stylesheet" href="/brand/product-frame.css">
-  <script src="/brand/product-frame.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentKey：给你和 AI Agent 用的密码库</title>
+<meta name="description" content="给你和 AI Agent 用的密码库。自己的设备之间端到端加密同步，不经过云。Agent 取用密钥需要你用 Touch ID 或 Apple Watch 批准。">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fff6ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2421" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://beastry.app/agentkey/">
+<link rel="alternate" hreflang="zh-Hans" href="https://beastry.app/agentkey/">
+<link rel="alternate" hreflang="en" href="https://beastry.app/agentkey/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beastry">
+<meta property="og:title" content="AgentKey：给你和 AI Agent 用的密码库">
+<meta property="og:description" content="自己的设备之间端到端加密同步，不经过云。Agent 取用密钥需要你用 Touch ID 或 Apple Watch 批准。">
+<meta property="og:url" content="https://beastry.app/agentkey/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://beastry.app/media/h/beastry-share-1200-dca22d67.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/media/h/agentkey-icon-32-e13510b0.png">
+<link rel="stylesheet" href="/brand/product-frame.css?v=adad9617">
+<script src="/brand/product-theme.js?v=30548c93"></script>
+<script src="/brand/product-frame.js?v=33ddd473" defer></script>
 </head>
 <body class="beastry-with-rail beastry-dev" style="--beastry-bar:#C4A574">
-<aside class="beastry-rail" aria-label="Beastry works">
+<a class="beastry-skip" href="#main">跳到正文</a>
+<aside class="beastry-rail" aria-label="Beastry 的作品">
   <a class="beastry-home" href="/zh">
     <img src="/media/h/beastry-round-40-9270773b.webp" srcset="/media/h/beastry-round-40-9270773b.webp 1x, /media/h/beastry-round-80-7fc3cad8.webp 2x" alt="" width="40" height="40">
     <span>Beastry<small>回首页</small></span>
@@ -28,67 +47,55 @@
     <a href="/jiyi-mianbao/"><img class="beastry-tool-icon" src="/media/h/jiyi-icon-28-c122523f.webp" srcset="/media/h/jiyi-icon-28-c122523f.webp 1x, /media/h/jiyi-icon-56-53abaa4f.webp 2x" alt="" width="28" height="28">记忆面包</a>
   </nav>
 </aside>
-<main>
-  <section>
+<header class="beastry-bar beastry-bar-plain" id="nav">
+  <div class="beastry-bar-in">
+    <a class="beastry-bar-name" href="/agentkey/"><img class="beastry-tool-icon" src="/media/h/agentkey-icon-28-6895e9ac.webp" srcset="/media/h/agentkey-icon-28-6895e9ac.webp 1x, /media/h/agentkey-icon-56-ee22af4b.webp 2x" alt="" width="28" height="28">AgentKey</a>
+    <nav class="beastry-bar-langs" aria-label="语言"><a lang="en" hreflang="en" href="/agentkey/en/">English</a></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="beastry-hero">
     <div class="wrap beastry-intro">
-      <div class="beastry-identity">
-        <img class="beastry-icon beastry-tool-icon" src="/media/h/agentkey-icon-112-edbb42aa.webp" srcset="/media/h/agentkey-icon-112-edbb42aa.webp 1x, /media/h/agentkey-icon-224-5cfb9e52.webp 2x" width="112" height="112" alt="AgentKey 的钥匙标志，本站预览">
-        <p class="beastry-name">AgentKey</p>
-        <h1>钥匙在这。先过你这一关。</h1>
-        <p class="beastry-meta" lang="en">Keys stay here. You approve first.</p>
-        <p class="beastry-meta">开发中 · In development · 没有安装包 · No installer</p>
-      </div>
-      <div class="beastry-intro-body">
-        <div class="beastry-copy">
-          <p class="lede">我是 AgentKey 的猫头鹰。钥匙留在你自己的设备上。Agent 要取用，先过你这一关：Touch ID 或 Apple Watch。</p>
-          <p class="lede" lang="en">I’m AgentKey’s owl. The keys stay on your own devices. An agent receives one only after you approve it with Touch ID or Apple Watch.</p>
-          <p><a class="beastry-btn" href="https://github.com/Beastry/AgentKey">GitHub</a></p>
+      <div>
+        <p class="beastry-status">开发中，还没有安装包</p>
+        <h1>给你和 AI Agent 用的密码库。</h1>
+        <p class="beastry-lede">自己的设备之间端到端加密同步，不经过云。Agent 取用密钥需要你用 Touch ID 或 Apple Watch 批准。</p>
+        <div class="beastry-get">
+          <a class="beastry-btn" href="https://github.com/Beastry/AgentKey">在 GitHub 上查看</a>
+          <a class="beastry-link" href="https://github.com/Beastry/AgentKey/blob/main/README.md">README 里的状态</a>
+          <a class="beastry-link" href="https://github.com/Beastry/AgentKey/blob/main/SECURITY.md">安全说明</a>
         </div>
-        <aside class="beastry-details" aria-labelledby="agentkey-details-title">
-          <h2 id="agentkey-details-title">说明 · Details</h2>
-          <dl>
-              <div><dt>状态 · Status</dt><dd>开发中。没有 GitHub Release，这一页不提供下载。</dd></div>
-              <div><dt>形态 · Form</dt><dd>Apple</dd></div>
-              <div><dt>审计 · Audit</dt><dd>README 写明尚未安全审计。未审计不是“已经安全”。</dd></div>
-          </dl>
-          <div class="beastry-details-links">
-            <a href="https://github.com/Beastry/AgentKey">GitHub</a>
-            <a href="https://github.com/Beastry/AgentKey/blob/main/README.md">README</a>
-            <a href="https://github.com/Beastry/AgentKey/blob/main/SECURITY.md">安全说明 · Security notes</a>
-            <a href="/en">English home</a>
-          </div>
-        </aside>
       </div>
-      <div class="beastry-character">
-        <aside class="beastry-mascot-card" aria-labelledby="agentkey-mascot-title">
-          <img src="/media/h/agentkey-owl-148-a1c94e78.webp" srcset="/media/h/agentkey-owl-148-a1c94e78.webp 1x, /media/h/agentkey-owl-296-41c509b2.webp 2x" width="148" height="148" alt="AgentKey 的猫头鹰，举着一把钥匙">
-          <div>
-            <p class="beastry-mascot-kicker">角色卡 · Character card</p>
-            <h2 id="agentkey-mascot-title">AgentKey 的猫头鹰</h2>
-            <p class="beastry-mascot-name" lang="en">AgentKey’s owl</p>
-            <dl>
-              <div><dt>物种 · Species</dt><dd>猫头鹰 · Owl</dd></div>
-              <div><dt>性格 · Personality</dt><dd>谨慎、克制。批准这一关不放过。 Discreet, and strict about approval. Calm and precise.</dd></div>
-              <div><dt>口头禅 · Catchphrase</dt><dd>「钥匙在这。先过你这一关。」 “Keys stay here. You approve first.”</dd></div>
-              <div><dt>角色 · Role</dt><dd>人和 Agent 的密钥管家。人用 Touch ID 或 Apple Watch 批准之后，Agent 才能拿到。 Secrets steward for a person and their agents.</dd></div>
-              <div><dt>它做什么 · What it does</dt><dd>个人密码库。自己的设备之间端到端加密同步，不经过云账号。 A personal vault. Devices sync end to end, with no cloud account.</dd></div>
-            </dl>
-          </div>
-        </aside>
-      </div>
+      <img src="/media/h/agentkey-owl-296-41c509b2.webp" srcset="/media/h/agentkey-owl-296-41c509b2.webp 1x, /media/h/agentkey-owl-560-b9f8bb63.webp 2x" width="296" height="296" alt="AgentKey 的猫头鹰，举着一把钥匙">
     </div>
   </section>
-  <section class="beastry-dev-section">
-    <div class="wrap">
-      <aside class="beastry-quip">
-        <img src="/media/h/agentkey-owl-72-8cb25171.webp" srcset="/media/h/agentkey-owl-72-8cb25171.webp 1x, /media/h/agentkey-owl-144-0c02a1db.webp 2x" width="88" height="88" alt="">
-        <p><span lang="zh-Hans">钥匙在这。先过你这一关。</span> <span lang="en">Keys stay here. You approve first.</span></p>
-      </aside>
-      <h2>还没审计</h2>
-      <p>README 写明这个项目尚未安全审计。没有 GitHub Release。这一页不额外承诺加密强度或审计结论。</p>
-      <p lang="en">The README says the project is not security-audited yet. There is no GitHub release. This page adds no extra claim about cryptographic strength or an audit result.</p>
+  <section class="beastry-about">
+    <div class="wrap beastry-about-grid">
+      <div class="beastry-mascot-card">
+        <div>
+          <h2>AgentKey 的猫头鹰</h2>
+          <p class="beastry-mascot-line">「钥匙在这。先过你这一关。」</p>
+          <p class="beastry-mascot-note">谨慎、克制，批准这一关从不放过。</p>
+        </div>
+      </div>
+      <div class="beastry-details">
+        <h2>现在的情况</h2>
+        <dl>
+          <div><dt>平台</dt><dd>Apple 设备</dd></div>
+          <div class="beastry-wide"><dt>安全审计</dt><dd><a href="https://github.com/Beastry/AgentKey/blob/main/SECURITY.md">还没有。README 写明尚未经过安全审计</a></dd></div>
+        </dl>
+      </div>
     </div>
   </section>
 </main>
+<footer class="beastry-foot">
+  <div class="beastry-foot-in">
+    <div>
+      <a class="beastry-foot-home" href="/zh"><img src="/media/h/beastry-round-40-9270773b.webp" srcset="/media/h/beastry-round-40-9270773b.webp 1x, /media/h/beastry-round-80-7fc3cad8.webp 2x" alt="" width="28" height="28" loading="lazy">Beastry 的作品</a>
+      <p>页面上的插画和小标志是为本站画的，不是应用图标。</p>
+    </div>
+    <nav aria-label="页脚"><a href="/zh/projects">全部作品</a><a href="https://github.com/Beastry/AgentKey/issues/new?title=Bug%3A%20">反馈问题</a><a href="https://github.com/Beastry/AgentKey/issues/new?title=Suggestion%3A%20">提建议</a></nav>
+  </div>
+</footer>
 </body>
 </html>

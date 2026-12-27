@@ -48,29 +48,30 @@ export const productAliases: readonly ProductAlias[] = [
   { from: '/octoshot/zh-cn', to: '/octoshot/zh/' },
   { from: '/octoshot/zh-cn/', to: '/octoshot/zh/' },
 
-  // These intros are bilingual, so a language guess lands on the same page.
+  // /agentkey/ is the Chinese page and /agentkey/en/ the English one, and so on for the works below.
+  // Keep it that way round: browsers have cached /zh/agentkey -> /agentkey/ as permanent.
   // LetterBee is not in this list. /zh/letterbee and /en/letterbee are the intro.
   // /letterbee/ is the live app on the custom domain and must not be the target.
   { from: '/zh/agentkey', to: '/agentkey/' },
   { from: '/zh/agentkey/', to: '/agentkey/' },
-  { from: '/en/agentkey', to: '/agentkey/' },
-  { from: '/en/agentkey/', to: '/agentkey/' },
+  { from: '/en/agentkey', to: '/agentkey/en/' },
+  { from: '/en/agentkey/', to: '/agentkey/en/' },
   { from: '/zh/splatty', to: '/splatty/' },
   { from: '/zh/splatty/', to: '/splatty/' },
-  { from: '/en/splatty', to: '/splatty/' },
-  { from: '/en/splatty/', to: '/splatty/' },
+  { from: '/en/splatty', to: '/splatty/en/' },
+  { from: '/en/splatty/', to: '/splatty/en/' },
   { from: '/zh/clipboard', to: '/clipboard/' },
   { from: '/zh/clipboard/', to: '/clipboard/' },
-  { from: '/en/clipboard', to: '/clipboard/' },
-  { from: '/en/clipboard/', to: '/clipboard/' },
+  { from: '/en/clipboard', to: '/clipboard/en/' },
+  { from: '/en/clipboard/', to: '/clipboard/en/' },
   { from: '/zh/pdf-reader', to: '/pdf-reader/' },
   { from: '/zh/pdf-reader/', to: '/pdf-reader/' },
-  { from: '/en/pdf-reader', to: '/pdf-reader/' },
-  { from: '/en/pdf-reader/', to: '/pdf-reader/' },
+  { from: '/en/pdf-reader', to: '/pdf-reader/en/' },
+  { from: '/en/pdf-reader/', to: '/pdf-reader/en/' },
   { from: '/zh/jiyi-mianbao', to: '/jiyi-mianbao/' },
   { from: '/zh/jiyi-mianbao/', to: '/jiyi-mianbao/' },
-  { from: '/en/jiyi-mianbao', to: '/jiyi-mianbao/' },
-  { from: '/en/jiyi-mianbao/', to: '/jiyi-mianbao/' },
+  { from: '/en/jiyi-mianbao', to: '/jiyi-mianbao/en/' },
+  { from: '/en/jiyi-mianbao/', to: '/jiyi-mianbao/en/' },
 ];
 
 const aliasTo = new Map(productAliases.map((alias) => [alias.from, alias.to]));

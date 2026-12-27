@@ -50,7 +50,7 @@ test('homepage says what Beastry is in plain words, with a manual product stage'
     '/media/mijiabar-list-light.webp',
     '/media/h/octoshot-zh-hero-home-640-cab055ec.webp',
     '/media/h/octoshot-en-hero-home-640-6f423218.webp',
-    'Stow-0.1.22.dmg',
+    'Stow-0.1.25.dmg',
     'MijiaBar-0.1.16.dmg',
     'Octoshot-v0.3.3-macOS.dmg',
   ]) {
@@ -83,9 +83,8 @@ test('homepage says what Beastry is in plain words, with a manual product stage'
   assert.match(read('docs/asset-sources.md'), /Preview drawing/);
   assert.match(read('docs/asset-sources.md'), /still the blue house/);
   assert.match(read('public/stow/index.html'), /beastry-mascot-card/);
-  assert.match(read('public/stow/index.html'), /Squirrel/);
+  assert.match(read('public/stow/index.html'), /Stow’s squirrel/);
   assert.match(read('public/stow/index.html'), /Peek first\. Unpack when you’re sure\./);
-  assert.match(read('public/stow/index.html'), /先看清楚再解/);
   assert.match(read('public/stow/index.html'), /favicon\.svg/);
   assert.match(read('public/mijiabar/index.html'), /beastry-mascot-card/);
   assert.match(read('public/mijiabar/index.html'), /Home stuff—tap me\./);
@@ -104,7 +103,7 @@ test('homepage says what Beastry is in plain words, with a manual product stage'
   assert.doesNotMatch(read('public/mijiabar/zh-TW.html'), /mijiabar-swallow-icon/);
   assert.doesNotMatch(read('src/data/site.ts'), /mijiabar-swallow-icon/);
   assert.match(read('public/letterbee/index.html'), /\/media\/h\/letterbee-icon-28-/);
-  assert.match(read('public/letterbee/index.html'), /\/media\/h\/letterbee-148-/);
+  assert.match(read('public/letterbee/index.html'), /\/media\/h\/letterbee-296-.*\/media\/h\/letterbee-560-/);
   assert.doesNotMatch(read('public/letterbee/index.html'), /src="\/media\/letterbee-icon\.png"|src="\/media\/letterbee\.png"/);
   assert.notEqual(
     readFileSync(new URL('../public/media/letterbee-icon.png', import.meta.url)).toString('hex'),
@@ -132,25 +131,42 @@ test('homepage says what Beastry is in plain words, with a manual product stage'
   }
 });
 
-test('developing and on-hold intros keep Neil’s lines and do not invent a download', () => {
+test('developing and on-hold intros keep Neil’s lines, one language a page, and do not invent a download', () => {
   const pages = {
-    'public/letterbee/index.html': ['信会到的，慢慢等', 'It’ll arrive. Take the slow way.', '开发中'],
-    'public/zh/letterbee/index.html': ['信会到的，慢慢等', 'It’ll arrive. Take the slow way.', '开发中'],
-    'public/en/letterbee/index.html': ['信会到的，慢慢等', 'It’ll arrive. Take the slow way.', '开发中'],
-    'public/agentkey/index.html': ['钥匙在这。先过你这一关。', 'Keys stay here. You approve first.', '尚未安全审计'],
-    'public/splatty/index.html': ['转一圈，我记住它。', 'Spin it once—I’ll keep the shape.', '早期脚手架'],
-    'public/clipboard/index.html': ['先存着，用的时候再拿。', 'Stash it first. Grab it when you need it.', '暂定名'],
-    'public/pdf-reader/index.html': ['文件在这，我帮你翻。', 'The file’s here. I’ll turn the page.', '暂定名'],
-    'public/jiyi-mianbao/index.html': ['我听完，写成卡片。', 'I listened. Here are your cards.', '搁置'],
+    'public/letterbee/index.html': ['信会到的，慢慢等。', '开发中'],
+    'public/zh/letterbee/index.html': ['信会到的，慢慢等。', '开发中'],
+    'public/en/letterbee/index.html': ['It’ll arrive. Take the slow way.', 'In development'],
+    'public/agentkey/index.html': ['钥匙在这。先过你这一关。', '尚未经过安全审计'],
+    'public/agentkey/en/index.html': ['Keys stay here. You approve first.', 'has not been security-audited'],
+    'public/splatty/index.html': ['转一圈，我记住它。', '早期'],
+    'public/splatty/en/index.html': ['Spin it once—I’ll keep the shape.', 'Early work'],
+    'public/clipboard/index.html': ['先存着，用的时候再拿。', '暂定名'],
+    'public/clipboard/en/index.html': ['Stash it first. Grab it when you need it.', 'temporary name'],
+    'public/pdf-reader/index.html': ['文件在这，我帮你翻。', '暂定名'],
+    'public/pdf-reader/en/index.html': ['The file’s here. I’ll turn the page.', 'temporary name'],
+    'public/jiyi-mianbao/index.html': ['我听完，写成卡片。', '搁置'],
+    'public/jiyi-mianbao/en/index.html': ['I listened. Here are your cards.', 'On hold'],
   };
   for (const [path, lines] of Object.entries(pages)) {
     const html = read(path);
-    for (const line of lines) assert.match(html, new RegExp(line.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), path);
-    assert.match(html, /Personality|性格/, path);
-    assert.match(html, /Catchphrase|口头禅/, path);
-    assert.match(html, /Role|角色/, path);
+    for (const line of lines) assert.equal(html.includes(line), true, `${path} ${line}`);
+    // The mascot and its line appear once, not in every block.
+    assert.equal(html.split(lines[0]).length - 1, 1, path);
+    assert.match(html, /class="beastry-mascot-card"/, path);
+    assert.match(html, /不是应用图标|not an app icon/, path);
     assert.doesNotMatch(html, /\.dmg|releases\/download/i, path);
     assert.doesNotMatch(html, /<h1>[^<]*Clipboard/, path);
+
+    const zh = html.includes('<html lang="zh-CN">');
+    assert.equal(zh, !/\/en\//.test(path), path);
+    // Only names and the language switch may be in the other language.
+    const words = html
+      .slice(html.indexOf('<main'), html.indexOf('</main>'))
+      .replace(/<[^>]+>/g, ' ')
+      .replaceAll('记忆面包', '')
+      .replaceAll('纸短情长', '');
+    if (zh) assert.doesNotMatch(words, /\b(the|and|you|your|is)\b/i, path);
+    else assert.doesNotMatch(words, /\p{Script=Han}/u, path);
   }
   assert.doesNotMatch(read('public/jiyi-mianbao/index.html'), /开发中/);
   assert.match(read('public/stow/index.html'), /src="favicon\.svg"|\/stow\/favicon\.svg/);
@@ -162,7 +178,7 @@ test('developing and on-hold intros keep Neil’s lines and do not invent a down
   for (const href of ['/agentkey/', '/splatty/', '/clipboard/', '/pdf-reader/', '/jiyi-mianbao/']) {
     assert.match(data, new RegExp(`href: '${href.replaceAll('/', '\\/')}'`));
   }
-  assert.match(data, /Stow-0\.1\.22\.dmg/);
+  assert.match(data, /Stow-0\.1\.25\.dmg/);
   assert.match(data, /MijiaBar-0\.1\.16\.dmg/);
   assert.match(data, /Octoshot-v0\.3\.3-macOS\.dmg/);
 });

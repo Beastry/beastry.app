@@ -216,6 +216,12 @@
         "bytes": 42992,
         "width": 296,
         "height": 296
+      },
+      "560": {
+        "url": "/media/h/agentkey-owl-560-b9f8bb63.webp",
+        "bytes": 31520,
+        "width": 560,
+        "height": 560
       }
     },
     "splatty-chameleon": {
@@ -242,6 +248,12 @@
         "bytes": 43878,
         "width": 296,
         "height": 296
+      },
+      "560": {
+        "url": "/media/h/splatty-chameleon-560-58d49732.webp",
+        "bytes": 36022,
+        "width": 560,
+        "height": 560
       }
     },
     "letterbee": {
@@ -268,6 +280,12 @@
         "bytes": 39232,
         "width": 296,
         "height": 296
+      },
+      "560": {
+        "url": "/media/h/letterbee-560-c93c0b75.webp",
+        "bytes": 25774,
+        "width": 560,
+        "height": 560
       }
     },
     "clipboard-kangaroo": {
@@ -294,6 +312,12 @@
         "bytes": 40940,
         "width": 296,
         "height": 296
+      },
+      "560": {
+        "url": "/media/h/clipboard-kangaroo-560-1dd3e8d3.webp",
+        "bytes": 29832,
+        "width": 560,
+        "height": 560
       }
     },
     "pdf-reader-bookworm": {
@@ -320,6 +344,12 @@
         "bytes": 47124,
         "width": 296,
         "height": 296
+      },
+      "560": {
+        "url": "/media/h/pdf-reader-bookworm-560-3c6c8e8a.webp",
+        "bytes": 29240,
+        "width": 560,
+        "height": 560
       }
     },
     "jiyi-elephant": {
@@ -346,6 +376,12 @@
         "bytes": 38874,
         "width": 296,
         "height": 296
+      },
+      "560": {
+        "url": "/media/h/jiyi-elephant-560-6d98356e.webp",
+        "bytes": 24590,
+        "width": 560,
+        "height": 560
       }
     },
     "stow-squirrel": {
@@ -372,6 +408,12 @@
         "bytes": 46382,
         "width": 296,
         "height": 296
+      },
+      "560": {
+        "url": "/media/h/stow-squirrel-560-a2273af1.webp",
+        "bytes": 29140,
+        "width": 560,
+        "height": 560
       }
     },
     "mijiabar-swallow": {
@@ -398,6 +440,12 @@
         "bytes": 31764,
         "width": 296,
         "height": 296
+      },
+      "560": {
+        "url": "/media/h/mijiabar-swallow-560-0f4efbec.webp",
+        "bytes": 23684,
+        "width": 560,
+        "height": 560
       }
     },
     "mijiabar-icon": {
