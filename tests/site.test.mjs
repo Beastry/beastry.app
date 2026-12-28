@@ -188,3 +188,20 @@ test('agent page and llms.txt link the files that exist', () => {
   assert.match(community, /可接手任务只计入标了 help wanted 或 good first issue 的打开 Issue/);
   assert.doesNotMatch(community, /指标了/);
 });
+
+test('both README pages list every work with the words and links of the site', async () => {
+  const { products, productHref } = await import('../src/data/site.ts');
+  for (const [path, lang] of [['README.md', 'zh'], ['README.en.md', 'en']]) {
+    const text = read(path);
+    for (const product of products) {
+      const summary = lang === 'zh' ? product.summaryZh : product.summaryEn;
+      assert.equal(text.includes(summary), true, `${path} ${product.slug} summary`);
+      assert.equal(text.includes(`href="https://beastry.app${productHref(product, lang)}"`), true, `${path} ${product.slug} link`);
+      assert.equal(text.includes(`href="https://beastry.app/download/${product.slug}"`), Boolean(product.download), `${path} ${product.slug} download`);
+    }
+    assert.match(text, lang === 'zh' ? /非官方，与小米公司无关/ : /Not affiliated with Xiaomi/, path);
+    assert.match(text, lang === 'zh' ? /尚未经过安全审计/ : /has not been security-audited/, path);
+    assert.equal(text.match(lang === 'zh' ? /暂定名/g : /Temporary name/g).length, 2, path);
+    for (const [, file] of text.matchAll(/(?:src|srcset)="([^"]+)"/g)) assert.ok(readFileSync(new URL(`../${file}`, import.meta.url)).length, file);
+  }
+});

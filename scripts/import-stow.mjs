@@ -70,7 +70,7 @@ async function main() {
     if (status === 'removed' || status === 'renamed') {
       console.log(`by hand: ${filename} was ${status}`);
     } else if (filename === 'website/index.html') {
-      const [base, theirs] = await Promise.all([record.commit, latest].map(async (commit) => String(await file(commit, filename))));
+      const [base, theirs] = await Promise.all([record.commit, latest].map(async (commit) => String(await file(commit, filename)).replaceAll('{{REPO_URL}}', `https://github.com/${record.repo}`)));
       const { text, conflicts } = mergePage(readFileSync(target, 'utf8'), base, theirs);
       writeFileSync(target, text);
       console.log(conflicts ? `by hand: ${conflicts} conflict(s) marked in public/stow/index.html` : 'merged public/stow/index.html');

@@ -58,6 +58,8 @@ node scripts/import-stow.mjs             # merge those changes into public/stow/
 | `public/_redirects`, `public/_headers`, `public/_routes.json` | Cloudflare Pages redirects, headers, and Function routing |
 | `public/llms.txt` | Stable link index for agents |
 | `docs/asset-sources.md` | Where every product mark, screenshot, and pinned release came from |
+| `README.md`, `README.en.md` | The same page in Chinese and English. A test checks that both list every work with the words and links in `site.ts` |
+| `docs/deploying.md` | Publishing, language negotiation, and download addresses in detail (in Chinese) |
 
 ## Writing pages in two languages
 
@@ -104,7 +106,7 @@ The look is one plain cream ground, charcoal ink, thin lines instead of boxes, a
 
 ## Imported product sites
 
-`public/stow/`, `public/mijiabar/`, and `public/octoshot/` are copies of each product’s own site, plus the shared frame above, a first screen in the same layout, and the link fixes listed in `docs/asset-sources.md`. Keep edits small and in the same spirit; the product repositories own their design and copy. Their licenses are described in `README.md`. Tests lock several strings in these pages. Stow’s own site is <https://beastry.github.io/stow/>; bring its changes over with `scripts/import-stow.mjs`, not by copying the page, so that what this site adds stays.
+`public/stow/`, `public/mijiabar/`, and `public/octoshot/` are copies of each product’s own site, plus the shared frame above, a first screen in the same layout, and the link fixes listed in `docs/asset-sources.md`. Keep edits small and in the same spirit; the product repositories own their design and copy. Their licenses are described in `LICENSES/README.md`. Tests lock several strings in these pages. Stow’s own site is <https://beastry.github.io/stow/>; bring its changes over with `scripts/import-stow.mjs`, not by copying the page, so that what this site adds stays.
 
 ## Tests
 

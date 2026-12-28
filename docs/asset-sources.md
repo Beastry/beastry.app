@@ -109,6 +109,10 @@ Every product page now has the same ground, type, works rail, top bar, first scr
 - The version moved to 0.1.26 (published 2026-12-27 UTC, `Stow-0.1.26.dmg` uploaded), and `public/stow/release-notes/` gained v0.1.26, copied unchanged.
 - The four pictures in `website/assets/readme/` are for Stow’s README, not its site, so they are not copied.
 
+## README pictures, 2026-12-27
+
+`docs/readme/apps-{zh,en}-{light,dark}.webp` are captures of the apps on this site’s home page, 1280px wide at 2x, with rounded corners and a thin outline added. They are for the README only and are not published on the site. Retake them when that part of Home changes.
+
 ## Mascot preview, 2026-11-30
 
 The homepage squirrel and swallow were painterly animal drawings, then a flat geometric pass. The files in the table below are the approved illustrations that replaced that pass: a squirrel leaning over an open box, and a barn swallow in flight. 一酱, on the Octoshot card and in `public/octoshot/brand/logo.svg`, was not redrawn. 一酱’s drawing and copy were not changed. The mother-brand rabbit, cat, and bear were not used.
