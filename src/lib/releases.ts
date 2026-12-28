@@ -15,6 +15,12 @@ export const releaseRepos: Record<ReleasePattern, string> = {
   octoshot: 'Beastry/Octoshot',
 };
 
+/** What each product calls the installer of a release, such as `Stow-0.1.26.dmg` for `v0.1.26`. */
+export function installerName(pattern: ReleasePattern, tag: string): string {
+  if (pattern === 'octoshot') return `Octoshot-${tag}-macOS.dmg`;
+  return `${pattern === 'stow' ? 'Stow' : 'MijiaBar'}-${tag.slice(1)}.dmg`;
+}
+
 interface Asset {
   name?: unknown;
   state?: unknown;
@@ -51,8 +57,7 @@ export function matchRelease(release: unknown, pattern: ReleasePattern): Matched
   const notesUrl = `https://github.com/${repo}/releases/tag/${tag}`;
 
   if (pattern === 'stow' || pattern === 'mijiabar') {
-    const prefix = pattern === 'stow' ? 'Stow' : 'MijiaBar';
-    const assetName = `${prefix}-${tag.slice(1)}.dmg`;
+    const assetName = installerName(pattern, tag);
     const url = `https://github.com/${repo}/releases/download/${tag}/${assetName}`;
     return assets.some((asset) => isUploadedFile(asset, assetName, url))
       ? { url, tag, published, assetName, notesUrl }
