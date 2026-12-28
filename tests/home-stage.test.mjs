@@ -50,7 +50,7 @@ test('homepage says what Beastry is in plain words, with a manual product stage'
     '/media/mijiabar-list-light.webp',
     '/media/h/octoshot-zh-hero-home-640-cab055ec.webp',
     '/media/h/octoshot-en-hero-home-640-6f423218.webp',
-    'Stow-0.1.25.dmg',
+    'Stow-0.1.26.dmg',
     'MijiaBar-0.1.16.dmg',
     'Octoshot-v0.3.3-macOS.dmg',
   ]) {
@@ -178,7 +178,7 @@ test('developing and on-hold intros keep Neil’s lines, one language a page, an
   for (const href of ['/agentkey/', '/splatty/', '/clipboard/', '/pdf-reader/', '/jiyi-mianbao/']) {
     assert.match(data, new RegExp(`href: '${href.replaceAll('/', '\\/')}'`));
   }
-  assert.match(data, /Stow-0\.1\.25\.dmg/);
+  assert.match(data, /Stow-0\.1\.26\.dmg/);
   assert.match(data, /MijiaBar-0\.1\.16\.dmg/);
   assert.match(data, /Octoshot-v0\.3\.3-macOS\.dmg/);
 });

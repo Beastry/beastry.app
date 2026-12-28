@@ -200,9 +200,9 @@ export const products: Product[] = [
       floating: true,
     },
     download: {
-      version: 'v0.1.25',
-      published: '2026-12-26',
-      assetName: 'Stow-0.1.25.dmg',
+      version: 'v0.1.26',
+      published: '2026-12-27',
+      assetName: 'Stow-0.1.26.dmg',
       href: '/download/stow',
       repo: 'Beastry/stow',
       pattern: 'stow',
@@ -216,11 +216,11 @@ export const products: Product[] = [
         '下载 DMG，把 Stow 拖进“应用程序”。也可以用 Homebrew：brew install --cask beastry/tap/stow。',
       installEn:
         'Download the DMG and drag Stow to Applications. Or: brew install --cask beastry/tap/stow.',
-      releaseUrl: 'https://github.com/Beastry/stow/releases/tag/v0.1.25',
+      releaseUrl: 'https://github.com/Beastry/stow/releases/tag/v0.1.26',
       sourceRestZh:
-        '系统要求与安装步骤来自仓库 README。Homebrew cask 于 2026-12-26 核对为 0.1.25，且 depends_on macos: tahoe。',
+        '系统要求与安装步骤来自仓库 README。Homebrew cask 于 2026-12-27 核对为 0.1.26，且 depends_on macos: tahoe。',
       sourceRestEn:
-        'Requirements and install steps are from the repo README. The Homebrew cask was checked on 2026-12-26: version 0.1.25, and it depends on macOS Tahoe.',
+        'Requirements and install steps are from the repo README. The Homebrew cask was checked on 2026-12-27: version 0.1.26, and it depends on macOS Tahoe.',
     },
     ...issueLinks('Beastry/stow'),
     extraLinks: [

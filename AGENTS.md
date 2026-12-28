@@ -37,6 +37,8 @@ Product pages:
 ```bash
 node scripts/product-pages.mjs           # write the shared parts of every product page
 node scripts/product-pages.mjs --check   # list pages that are out of date
+node scripts/import-stow.mjs --check     # say whether Stow's own site has changed since our copy
+node scripts/import-stow.mjs             # merge those changes into public/stow/
 ```
 
 ## Where things live
@@ -102,7 +104,7 @@ The look is one plain cream ground, charcoal ink, thin lines instead of boxes, a
 
 ## Imported product sites
 
-`public/stow/`, `public/mijiabar/`, and `public/octoshot/` are copies of each product’s own site, plus the shared frame above, a first screen in the same layout, and the link fixes listed in `docs/asset-sources.md`. Keep edits small and in the same spirit; the product repositories own their design and copy. Their licenses are described in `README.md`. Tests lock several strings in these pages.
+`public/stow/`, `public/mijiabar/`, and `public/octoshot/` are copies of each product’s own site, plus the shared frame above, a first screen in the same layout, and the link fixes listed in `docs/asset-sources.md`. Keep edits small and in the same spirit; the product repositories own their design and copy. Their licenses are described in `README.md`. Tests lock several strings in these pages. Stow’s own site is <https://beastry.github.io/stow/>; bring its changes over with `scripts/import-stow.mjs`, not by copying the page, so that what this site adds stays.
 
 ## Tests
 

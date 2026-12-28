@@ -37,13 +37,13 @@ The version, date, and filename in the table are what the page shows until the b
 
 | Product | Words on the page | Published |
 | --- | --- | --- |
-| Stow | [Stow-0.1.25.dmg](https://github.com/Beastry/stow/releases/download/v0.1.25/Stow-0.1.25.dmg) | 2026-12-26 |
+| Stow | [Stow-0.1.26.dmg](https://github.com/Beastry/stow/releases/download/v0.1.26/Stow-0.1.26.dmg) | 2026-12-27 |
 | MijiaBar | [MijiaBar-0.1.16.dmg](https://github.com/Beastry/MijiaBar/releases/download/v0.1.16/MijiaBar-0.1.16.dmg) | 2026-11-11 |
 | Octoshot | [Octoshot-v0.3.3-macOS.dmg](https://github.com/Beastry/Octoshot/releases/download/v0.3.3/Octoshot-v0.3.3-macOS.dmg) | 2026-11-14 |
 
-Stow’s own page, the MijiaBar pages, and the Octoshot pages use the same fixed addresses. Their scripts can still replace a button with the direct file after `releases/latest` loads. MijiaBar v0.1.16 and Octoshot v0.3.3 were still the latest non-draft releases on 2026-12-26. Stow’s page text names 0.1.25 until that script runs.
+Stow’s own page, the MijiaBar pages, and the Octoshot pages use the same fixed addresses. Their scripts can still replace a button with the direct file after `releases/latest` loads. MijiaBar v0.1.16 and Octoshot v0.3.3 were still the latest non-draft releases on 2026-12-26. Stow’s page text names 0.1.26 until that script runs.
 
-Requirements and install lines are copied from the Stow README, the MijiaBar README, the Octoshot getting-started page, and the Octoshot README. The Homebrew line is the Stow README command; the cask at [Beastry/homebrew-tap `Casks/stow.rb`](https://github.com/Beastry/homebrew-tap/blob/main/Casks/stow.rb) was version 0.1.25 and `depends_on macos: :tahoe` on 2026-12-26.
+Requirements and install lines are copied from the Stow README, the MijiaBar README, the Octoshot getting-started page, and the Octoshot README. The Homebrew line is the Stow README command; the cask at [Beastry/homebrew-tap `Casks/stow.rb`](https://github.com/Beastry/homebrew-tap/blob/main/Casks/stow.rb) was version 0.1.26 and `depends_on macos: :tahoe` on 2026-12-27.
 
 ## Pull request 3
 
@@ -92,7 +92,7 @@ Beastry/stow v0.1.22 was the latest release (published 2026-12-22 UTC, `Stow-0.1
 
 Every product page now has the same ground, type, works rail, top bar, first screen, mascot card, and footer. `public/brand/product-frame.css` holds the shared look, `src/data/product-pages.ts` holds the words, and `node scripts/product-pages.mjs` writes both into the 33 pages. What one imported page needs on top is in its own `beastry.css` (`public/stow/`, `public/mijiabar/`, `public/octoshot/`).
 
-- `public/stow/index.html` is `website/index.html` at Beastry/stow commit `7f40739` (2026-12-26). The version moved from 0.1.22 to 0.1.25, and `public/stow/release-notes/` gained v0.1.23 to v0.1.25, copied unchanged. This replaces the 2026-12-22 copy described above. One correction since then: Glance opens where it was last left ([0.1.25 release notes](https://github.com/Beastry/stow/releases/tag/v0.1.25)), so the sentence says that and the pointer drawn on its picture is gone.
+- `public/stow/index.html` is `website/index.html` at Beastry/stow commit `7f40739` (2026-12-26). The version moved from 0.1.22 to 0.1.25, and `public/stow/release-notes/` gained v0.1.23 to v0.1.25, copied unchanged. This replaces the 2026-12-22 copy described above.
 - `public/stow/assets/link-preview.png` is new, from the same commit. It is the picture shown when the page is shared. `social-card.png` stays, because its address is already published.
 - This site changes the first screen, top bar, and footer of the imported pages, and adds the mascot card with the Details list. The feature sections, pictures, and questions between them are the products’ own.
 - The MijiaBar pages said 0.1.15 in one place. They now say 0.1.16, the release in the table above.
@@ -100,6 +100,14 @@ Every product page now has the same ground, type, works rail, top bar, first scr
 - `public/octoshot/nav-mobile.css` was removed. No page asks for it now: the shared top bar has the phone menu.
 - `public/media/h/newsreader-latin-62981321.woff2` and `public/media/h/outfit-latin-6c18d579.woff2` are the `latin-wght-normal` files of `@fontsource-variable/newsreader` and `@fontsource-variable/outfit`, byte for byte, the same faces the main site uses. Both are under the SIL Open Font License 1.1.
 - The eight drawings named `*-560-*.webp` that this adds, from `agentkey-owl` to `stow-squirrel`, are 560px copies of the approved PNGs, made by `scripts/size-page-images.mjs`.
+
+## Stow in step with its own site, 2026-12-27
+
+<https://beastry.github.io/stow/> is published from `website/` in Beastry/stow on every push there. `public/stow/` is this site’s copy of it, so it only moves when someone brings a change over. `node scripts/import-stow.mjs --check` says whether there is something new, and the same command without `--check` merges it into our page. `src/data/stow-source.json` records the commit last brought over.
+
+- That commit is `f19b6ed`. Since `7f40739` the page has one change: Glance opens where it was last left ([0.1.25 release notes](https://github.com/Beastry/stow/releases/tag/v0.1.25)), so the sentence says that and the pointer drawn on its picture is gone.
+- The version moved to 0.1.26 (published 2026-12-27 UTC, `Stow-0.1.26.dmg` uploaded), and `public/stow/release-notes/` gained v0.1.26, copied unchanged.
+- The four pictures in `website/assets/readme/` are for Stow’s README, not its site, so they are not copied.
 
 ## Mascot preview, 2026-11-30
 
