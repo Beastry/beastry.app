@@ -1,6 +1,6 @@
 /**
- * Keeps public/stow/ in step with Stow's own site, https://beastry.github.io/stow/,
- * which is published from website/ in Beastry/stow.
+ * Keeps public/stow/ in step with Stow's page, which is made in website/ in Beastry/stow
+ * and public only here, at https://beastry.app/stow/.
  *
  * What changed there since the commit in src/data/stow-source.json is merged into our page line by line,
  * so what this site adds (the frame, the first screen, the mascot card, sized pictures) stays.

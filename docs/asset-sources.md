@@ -101,9 +101,9 @@ Every product page now has the same ground, type, works rail, top bar, first scr
 - `public/media/h/newsreader-latin-62981321.woff2` and `public/media/h/outfit-latin-6c18d579.woff2` are the `latin-wght-normal` files of `@fontsource-variable/newsreader` and `@fontsource-variable/outfit`, byte for byte, the same faces the main site uses. Both are under the SIL Open Font License 1.1.
 - The eight drawings named `*-560-*.webp` that this adds, from `agentkey-owl` to `stow-squirrel`, are 560px copies of the approved PNGs, made by `scripts/size-page-images.mjs`.
 
-## Stow in step with its own site, 2026-12-27
+## Stow in step with its repository, 2026-12-27
 
-<https://beastry.github.io/stow/> is published from `website/` in Beastry/stow on every push there. `public/stow/` is this site’s copy of it, so it only moves when someone brings a change over. `node scripts/import-stow.mjs --check` says whether there is something new, and the same command without `--check` merges it into our page. `src/data/stow-source.json` records the commit last brought over.
+Stow’s page is made in `website/` in Beastry/stow and public only here. <https://beastry.github.io/stow/> used to show it too, and now leads to <https://beastry.app/stow/> ([Beastry/stow#553](https://github.com/Beastry/stow/pull/553)); the rendered docs stay there. `public/stow/` only moves when someone brings a change over. `node scripts/import-stow.mjs --check` says whether there is something new, and the same command without `--check` merges it into our page. `src/data/stow-source.json` records the commit last brought over.
 
 - That commit is `f19b6ed`. Since `7f40739` the page has one change: Glance opens where it was last left ([0.1.25 release notes](https://github.com/Beastry/stow/releases/tag/v0.1.25)), so the sentence says that and the pointer drawn on its picture is gone.
 - The version moved to 0.1.26 (published 2026-12-27 UTC, `Stow-0.1.26.dmg` uploaded), and `public/stow/release-notes/` gained v0.1.26, copied unchanged.
