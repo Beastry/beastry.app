@@ -12,22 +12,18 @@ export function getStaticPaths() {
 const beta = products.filter((product) => product.status === 'beta');
 const later = products.filter((product) => product.status !== 'beta');
 
-const description = 'Beastry 的作品：三款公测可以下载，其余还在开发或先搁着。';
+const description = 'Beastry 的作品：三款应用正在公测，可以下载；其余在开发中或已暂停。';
 const descriptionEn =
-  'Works from Beastry. Three public betas can be downloaded. The others are still in development, or paused.';
+  'Works from Beastry. Three apps are in public beta and can be downloaded. The others are in development or on hold.';
 ---
 
 <Base title="作品" titleEn="Works" description={description} descriptionEn={descriptionEn}>
   <article class="page">
     <div class="wrap">
-      <p class="kicker"><span lang="zh-Hans">作品</span><span lang="en">Works</span></p>
       <h1><span lang="zh-Hans">作品</span><span lang="en">Works</span></h1>
-      <p class="lede" lang="zh-Hans">
-        公测的三款现在可以下载，版本和安装包就在这三款下面。其余还在做，或先搁着，没有安装包。新想法去
-        <a href="/zh/community">参与</a>，问题去 <a href="/zh/help">帮助</a>。
-      </p>
-      <p class="lede en" lang="en">
-        The three public betas can be downloaded now. Versions and installers sit with those three. The others are still being built, or are paused, and have no installer. New ideas go to <a href="/en/community">Take part</a>. Problems go to <a href="/en/help">Help</a>.
+      <p class="lede">
+        <span lang="zh-Hans">三款应用正在公测，现在就能下载；其余在开发中或已暂停。遇到问题，请看<a href="/zh/help">帮助</a>。</span>
+        <span lang="en">Three apps are in public beta and ready to download. The others are in development or on hold. If something goes wrong, see <a href="/en/help">Help</a>.</span>
       </p>
 
       <ol class="project-list">
@@ -37,16 +33,16 @@ const descriptionEn =
       <DownloadList products={products} />
 
       <div class="works-later">
-        <h2 class="status-heading">
-          <span lang="zh-Hans">还在做，或先搁着</span>
-          <span lang="en">In progress, or set aside</span>
+        <h2 class="section-title">
+          <span lang="zh-Hans">其他项目</span>
+          <span lang="en">Other projects</span>
         </h2>
-        <p class="status-lede">
-          <span lang="zh-Hans">这几款没有安装包。</span>
-          <span lang="en">These have no installer.</span>
+        <p class="section-lede">
+          <span lang="zh-Hans">开发中或已暂停，还不能下载。</span>
+          <span lang="en">In development or on hold, with no download yet.</span>
         </p>
         <ol class="project-list">
-          {later.map((product) => <ProjectRow product={product} />)}
+          {later.map((product) => <ProjectRow product={product} headingLevel={3} />)}
         </ol>
       </div>
     </div>

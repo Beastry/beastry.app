@@ -1,4 +1,5 @@
 ---
+import { brand } from '../data/brand-urls';
 import { navLinks } from '../data/site';
 import { isLang, langStorageKey, localize, pick, unlocalize, type Lang } from '../i18n';
 
@@ -15,14 +16,15 @@ const switchTo = (to: Lang) => (lang ? localize(to, rest) : localize(to, '/'));
 const label = (zh: string, en: string) => pick(lang ?? 'zh', zh, en);
 ---
 
-<header class="site-header">
+<header class:list={['site-header', { 'is-home': lang && rest === '/' }]}>
   <div class="wrap header-inner">
     <a class="wordmark" href={lang ? localize(lang, '/') : '/'} aria-label={label('Beastry 首页', 'Beastry home')}>
       <img
         class="brand-mark"
-        src="/brand/mark-64.webp"
-        width="64"
-        height="64"
+        src={brand.mark40}
+        srcset={`${brand.mark40} 1x, ${brand.mark80} 2x`}
+        width="40"
+        height="40"
         alt=""
         decoding="async"
       />
@@ -80,26 +82,6 @@ const label = (zh: string, en: string) => pick(lang ?? 'zh', zh, en);
             stroke-linecap="round"></path>
         </svg>
       </button>
-      <details class="nav-fold">
-        <summary class="nav-toggle">
-          <span lang="zh-Hans">菜单</span>
-          <span lang="en">Menu</span>
-        </summary>
-        <nav class="nav nav-panel" aria-label={label('主导航', 'Main')}>
-          {
-            navLinks.map((link) => (
-              <>
-                <a href={localize('zh', link.href)} lang="zh-Hans" aria-current={current(localize('zh', link.href))}>
-                  {link.zh}
-                </a>
-                <a href={localize('en', link.href)} lang="en" aria-current={current(localize('en', link.href))}>
-                  {link.en}
-                </a>
-              </>
-            ))
-          }
-        </nav>
-      </details>
     </div>
   </div>
 </header>

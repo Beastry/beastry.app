@@ -1,0 +1,404 @@
+/* MijiaBar’s own page in the shared look of /brand/product-frame.css.
+   Only this copy uses it: the page in Beastry/MijiaBar keeps its own colours and top bar. */
+body.beastry-mijiabar {
+  --w: 1120px;
+  --pad: max(var(--gutter), (100cqi - 1120px) / 2);
+  --key: var(--raised);
+  --key-edge: var(--rule);
+  --paddle: var(--plate);
+  --paddle-hover: var(--rule);
+  --paddle-fg: var(--ink);
+  --shot-shadow: 0 0 0 1px var(--rule), 0 14px 32px -18px rgba(70, 44, 24, 0.28);
+}
+
+@media (prefers-color-scheme: dark) {
+  body.beastry-mijiabar {
+    --shot-shadow: 0 0 0 1px var(--rule), 0 14px 32px -18px rgba(0, 0, 0, 0.6);
+  }
+}
+
+.beastry-mijiabar main > section:not([class*='beastry-']) {
+  padding: 0 0 var(--section-gap);
+}
+
+/* The Mac desktop behind the menu, in the colours of the plate the other works stand on. */
+.beastry-mijiabar .desk {
+  --sky-a: #f6dfc8;
+  --sky-b: #f9eadc;
+  --w1a: #f3d5b8;
+  --w1b: #f8e4d0;
+  --w2a: #f7e2cc;
+  --w2b: #fbefe2;
+  --w3a: #fbf1e6;
+  --w3b: #fff8f0;
+  --bar: rgba(255, 252, 248, 0.6);
+  --bar-fg: #2a2421;
+  --bar-sel: rgba(42, 36, 33, 0.1);
+  margin: clamp(2rem, 4.4cqi, 3.6rem) 0 0;
+  max-width: none;
+  border-radius: var(--round);
+  overflow: hidden;
+}
+
+.beastry-mijiabar .desk::after {
+  box-shadow: none;
+}
+
+.beastry-mijiabar .pop {
+  max-width: calc(100% - 24px);
+  box-shadow: 0 0 0 1px rgba(70, 44, 24, 0.12), 0 24px 60px -16px rgba(70, 44, 24, 0.4);
+}
+
+@media (prefers-color-scheme: dark) {
+  .beastry-mijiabar .desk {
+    --sky-a: #342c27;
+    --sky-b: #3b332d;
+    --w1a: #40372f;
+    --w1b: #382f29;
+    --w2a: #3a312b;
+    --w2b: #322a26;
+    --w3a: #302925;
+    --w3b: #2b2522;
+    --bar: rgba(42, 36, 33, 0.55);
+    --bar-fg: #fff6ee;
+    --bar-sel: rgba(255, 246, 238, 0.16);
+  }
+
+  .beastry-mijiabar .pop {
+    box-shadow: 0 0 0 1px rgba(255, 246, 238, 0.12), 0 24px 60px -16px rgba(0, 0, 0, 0.7);
+  }
+}
+
+/* Words */
+.beastry-mijiabar .center {
+  text-align: left;
+}
+
+.beastry-mijiabar .eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: var(--type-small);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.beastry-mijiabar main .lead {
+  max-width: 40rem;
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: var(--type-lede);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.beastry-mijiabar .lead b,
+.beastry-mijiabar .g-item p b {
+  font-weight: 500;
+}
+
+.beastry-mijiabar .more,
+.beastry-mijiabar .faq p a {
+  color: var(--work-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+
+.beastry-mijiabar .more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1.0625rem;
+}
+
+.beastry-mijiabar .more .chev {
+  display: none;
+}
+
+.beastry-mijiabar :is(.fine, .note-mac, .aside, .tile .small, .cutaway figcaption, .lineup span + span, .key, .langs, .levels span, .confirm) {
+  font-size: var(--type-small);
+  letter-spacing: 0;
+}
+
+.beastry-mijiabar .note-mac {
+  margin: 0.9rem 0 0;
+  padding: 0;
+  background: none;
+}
+
+.beastry-mijiabar .cta {
+  justify-content: flex-start;
+}
+
+/* Pictures beside words */
+.beastry-mijiabar .split {
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 2.5rem clamp(2rem, 6cqi, 5rem);
+}
+
+.beastry-mijiabar .split .shot {
+  width: 100%;
+}
+
+.beastry-mijiabar .points {
+  gap: 1.1rem;
+  margin-top: 2rem;
+}
+
+.beastry-mijiabar .points b {
+  font-weight: 600;
+}
+
+.beastry-mijiabar .points svg {
+  width: 26px;
+  height: 26px;
+  stroke: var(--muted);
+}
+
+.beastry-mijiabar .cutaway {
+  margin-top: clamp(2.5rem, 5cqi, 4rem);
+}
+
+.beastry-mijiabar .cutaway picture {
+  border-radius: var(--round);
+  box-shadow: none;
+}
+
+.beastry-mijiabar .cutaway figcaption {
+  max-width: 44rem;
+  margin-top: 0.9rem;
+  text-align: left;
+}
+
+.beastry-mijiabar .gallery {
+  margin-top: 2rem;
+}
+
+.beastry-mijiabar .paddle {
+  width: 44px;
+  height: 44px;
+}
+
+.beastry-mijiabar .lineup {
+  gap: 2rem 0.75rem;
+  margin-top: 2.5rem;
+}
+
+.beastry-mijiabar .lineup span + span {
+  margin-top: 0.6rem;
+  font-weight: 400;
+}
+
+/* Small facts: a line above each instead of a box around it */
+.beastry-mijiabar .tiles {
+  gap: 2rem clamp(1.5rem, 3cqi, 2.75rem);
+  margin-top: 2.25rem;
+}
+
+.beastry-mijiabar .tile {
+  min-height: 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+
+.beastry-mijiabar .tile :is(.ic, .big, .duo),
+.beastry-mijiabar .tile:is(.ic, .big, .duo) {
+  display: none;
+}
+
+.beastry-mijiabar .tile h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.beastry-mijiabar .tile p {
+  max-width: 40rem;
+  margin-top: 0.35rem;
+}
+
+.beastry-mijiabar .tile :is(.chips, .keys) {
+  order: 2;
+  margin: 1rem 0 0;
+}
+
+.beastry-mijiabar .alt .chip,
+.beastry-mijiabar .chip {
+  background: var(--plate);
+  font-weight: 500;
+}
+
+.beastry-mijiabar .key {
+  flex-direction: row;
+  align-items: center;
+}
+
+.beastry-mijiabar kbd,
+.beastry-mijiabar kbd.w {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 0.6rem;
+  border-radius: 8px;
+  font: 500 0.9rem/1 var(--sans);
+}
+
+/* For agents: an ordinary section. Only the terminal stays dark. */
+.beastry-mijiabar .dark {
+  background: none;
+  color: inherit;
+  --fg: var(--ink);
+  --fg2: var(--muted);
+  --fg3: var(--muted);
+  --tile: var(--plate);
+  --hair: var(--rule);
+  --link: var(--work-ink);
+  --focus: var(--work-ink);
+}
+
+.beastry-mijiabar .agent-grid {
+  gap: 2.5rem clamp(2rem, 6cqi, 5rem);
+  margin-top: 2.25rem;
+}
+
+.beastry-mijiabar .term {
+  border-radius: var(--round);
+  background: #1f1a17;
+  box-shadow: none;
+}
+
+.beastry-mijiabar .term .copy {
+  min-height: 44px;
+  margin-block: -6px;
+}
+
+.beastry-mijiabar .perm {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.beastry-mijiabar .perm h3 {
+  font-size: 1.0625rem;
+  letter-spacing: 0;
+}
+
+.beastry-mijiabar .levels {
+  gap: 0;
+  margin-top: 0.9rem;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.beastry-mijiabar .levels li,
+.beastry-mijiabar .levels li.on {
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+  background: none;
+}
+
+.beastry-mijiabar .levels em {
+  padding: 0;
+  background: none;
+  color: var(--work-ink);
+  font-size: var(--type-small);
+  font-weight: 500;
+}
+
+.beastry-mijiabar :is(.levels span, .perm .confirm) {
+  color: var(--muted);
+}
+
+.beastry-mijiabar .perm .confirm {
+  margin-top: 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rule);
+}
+
+.beastry-mijiabar .perm .confirm b {
+  color: var(--ink);
+}
+
+.beastry-mijiabar .switch {
+  background: #2b7d4f;
+}
+
+.beastry-mijiabar .tools code {
+  background: var(--plate);
+  color: var(--ink);
+}
+
+.beastry-mijiabar .agent-more {
+  margin-top: 1.25rem;
+}
+
+.beastry-mijiabar .steps {
+  gap: 1.4rem;
+  margin-top: 1.75rem;
+}
+
+.beastry-mijiabar .steps b {
+  padding-top: 0.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.beastry-mijiabar .steps span {
+  margin-top: 0.1rem;
+}
+
+.beastry-mijiabar .steps li::before {
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+/* Questions: the heading beside the list */
+.beastry-mijiabar #faq > .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 1.75rem clamp(2rem, 6cqi, 5rem);
+  align-items: start;
+}
+
+.beastry-mijiabar .faq {
+  max-width: none;
+  margin: 0;
+}
+
+.beastry-mijiabar .faq summary {
+  padding: 1.1rem 0;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.beastry-mijiabar .final {
+  text-align: left;
+}
+
+.beastry-mijiabar .final .cta {
+  margin-top: 1.5rem;
+}
+
+@container page (width <= 820px) {
+  .beastry-mijiabar .split,
+  .beastry-mijiabar #faq > .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .beastry-mijiabar .split .shot {
+    max-width: 340px;
+    margin: 0;
+  }
+}

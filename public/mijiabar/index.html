@@ -7,8 +7,8 @@
 <title>MijiaBar — Mi Home in your Mac menu bar</title>
 <meta name="description" content="MijiaBar is a free, open-source menu bar app for Xiaomi Mi Home on macOS. Control air conditioners, lights, fans and cameras in a click, and let AI agents help — safely.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fff6ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2421" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://beastry.app/mijiabar/">
 <link rel="alternate" hreflang="en" href="https://beastry.app/mijiabar/">
 <link rel="alternate" hreflang="zh-Hans" href="https://beastry.app/mijiabar/zh-CN.html">
@@ -340,14 +340,19 @@ footer a{color:var(--fg)}
 @keyframes rise{from{opacity:0;transform:translateY(20px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="/brand/product-frame.css">
-<script src="/brand/product-frame.js" defer></script>
+<!-- frame:head -->
+<link rel="stylesheet" href="/brand/product-frame.css?v=adad9617">
+<link rel="stylesheet" href="/mijiabar/beastry.css?v=b40c385d">
+<script src="/brand/product-theme.js?v=30548c93"></script>
+<script src="/brand/product-frame.js?v=33ddd473" defer></script>
+<!-- /frame:head -->
 </head>
-<body class="beastry-with-rail" style="--beastry-bar:#0071e3">
-<a class="skip" href="#main">Skip to content</a>
+<body class="beastry-with-rail beastry-mijiabar" style="--beastry-bar:#0071e3">
+<!-- frame:top -->
+<a class="beastry-skip" href="#main">Skip to content</a>
 <aside class="beastry-rail" aria-label="Beastry works">
   <a class="beastry-home" href="/en">
-    <img src="/brand/mark-64.webp" alt="" width="26" height="26">
+    <img src="/media/h/beastry-round-40-9270773b.webp" srcset="/media/h/beastry-round-40-9270773b.webp 1x, /media/h/beastry-round-80-7fc3cad8.webp 2x" alt="" width="40" height="40">
     <span>Beastry<small>Home</small></span>
   </a>
   <p class="beastry-rail-label">Works</p>
@@ -355,103 +360,41 @@ footer a{color:var(--fg)}
     <a href="/stow/"><img src="/stow/favicon.svg" alt="" width="28" height="28">Stow</a>
     <a href="/mijiabar/" aria-current="page"><img src="/media/h/mijiabar-icon-28-402387cf.webp" srcset="/media/h/mijiabar-icon-28-402387cf.webp 1x, /media/h/mijiabar-icon-56-0236c943.webp 2x" alt="" width="28" height="28">MijiaBar</a>
     <a href="/octoshot/en/"><img src="/octoshot/brand/logo.svg" alt="" width="28" height="28">Octoshot</a>
-    <a href="/agentkey/"><img class="beastry-tool-icon" src="/media/h/agentkey-icon-28-6895e9ac.webp" srcset="/media/h/agentkey-icon-28-6895e9ac.webp 1x, /media/h/agentkey-icon-56-ee22af4b.webp 2x" alt="" width="28" height="28">AgentKey</a>
-    <a href="/splatty/"><img class="beastry-tool-icon" src="/media/h/splatty-icon-28-05cc72d2.webp" srcset="/media/h/splatty-icon-28-05cc72d2.webp 1x, /media/h/splatty-icon-56-b09b4bf6.webp 2x" alt="" width="28" height="28">Splatty</a>
+    <a href="/agentkey/en/"><img class="beastry-tool-icon" src="/media/h/agentkey-icon-28-6895e9ac.webp" srcset="/media/h/agentkey-icon-28-6895e9ac.webp 1x, /media/h/agentkey-icon-56-ee22af4b.webp 2x" alt="" width="28" height="28">AgentKey</a>
+    <a href="/splatty/en/"><img class="beastry-tool-icon" src="/media/h/splatty-icon-28-05cc72d2.webp" srcset="/media/h/splatty-icon-28-05cc72d2.webp 1x, /media/h/splatty-icon-56-b09b4bf6.webp 2x" alt="" width="28" height="28">Splatty</a>
     <a href="/en/letterbee/"><img class="beastry-tool-icon" src="/media/h/letterbee-icon-28-1640d53c.webp" srcset="/media/h/letterbee-icon-28-1640d53c.webp 1x, /media/h/letterbee-icon-56-4ec79a1e.webp 2x" alt="" width="28" height="28">LetterBee</a>
-    <a href="/clipboard/"><img class="beastry-tool-icon" src="/media/h/clipboard-icon-28-a3fd0621.webp" srcset="/media/h/clipboard-icon-28-a3fd0621.webp 1x, /media/h/clipboard-icon-56-8f4e1390.webp 2x" alt="" width="28" height="28">clipboard</a>
-    <a href="/pdf-reader/"><img class="beastry-tool-icon" src="/media/h/pdf-reader-icon-28-8f1f1c04.webp" srcset="/media/h/pdf-reader-icon-28-8f1f1c04.webp 1x, /media/h/pdf-reader-icon-56-29a2a889.webp 2x" alt="" width="28" height="28">pdf-reader</a>
-    <a href="/jiyi-mianbao/"><img class="beastry-tool-icon" src="/media/h/jiyi-icon-28-c122523f.webp" srcset="/media/h/jiyi-icon-28-c122523f.webp 1x, /media/h/jiyi-icon-56-53abaa4f.webp 2x" alt="" width="28" height="28">记忆面包</a>
+    <a href="/clipboard/en/"><img class="beastry-tool-icon" src="/media/h/clipboard-icon-28-a3fd0621.webp" srcset="/media/h/clipboard-icon-28-a3fd0621.webp 1x, /media/h/clipboard-icon-56-8f4e1390.webp 2x" alt="" width="28" height="28">clipboard</a>
+    <a href="/pdf-reader/en/"><img class="beastry-tool-icon" src="/media/h/pdf-reader-icon-28-8f1f1c04.webp" srcset="/media/h/pdf-reader-icon-28-8f1f1c04.webp 1x, /media/h/pdf-reader-icon-56-29a2a889.webp 2x" alt="" width="28" height="28">pdf-reader</a>
+    <a href="/jiyi-mianbao/en/"><img class="beastry-tool-icon" src="/media/h/jiyi-icon-28-c122523f.webp" srcset="/media/h/jiyi-icon-28-c122523f.webp 1x, /media/h/jiyi-icon-56-53abaa4f.webp 2x" alt="" width="28" height="28">记忆面包</a>
   </nav>
 </aside>
-
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="MijiaBar"><img src="/media/h/mijiabar-icon-28-402387cf.webp" srcset="/media/h/mijiabar-icon-28-402387cf.webp 1x, /media/h/mijiabar-icon-56-0236c943.webp 2x" alt="" width="28" height="28">MijiaBar</a>
-    <nav class="nav-links" aria-label="Sections">
-      <a href="#house">House</a>
-      <a href="#devices">Devices</a>
-      <a href="#camera">Camera</a>
-      <a href="#details">Details</a>
-      <a href="#agents">Agents</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <div class="nav-end">
-      <details class="nav-fold">
-        <summary>Menu</summary>
-        <div class="nav-panel">
-          <a href="#house">House</a>
-          <a href="#devices">Devices</a>
-          <a href="#camera">Camera</a>
-          <a href="#details">Details</a>
-          <a href="#agents">Agents</a>
-          <a href="#faq">FAQ</a>
-        </div>
-      </details>
-      <details class="lang" data-lang-menu>
-        <summary><svg viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="6.6"/><ellipse cx="8" cy="8" rx="2.9" ry="6.6"/><path d="M1.6 5.6h12.8M1.6 10.4h12.8"/></g></svg><span class="sr">Language: </span><span class="lang-name">English</span><svg class="caret" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 2.6l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <ul class="lang-list" role="list">
-          <li><a href="./" hreflang="en" lang="en" data-lang="en" aria-current="page">English</a></li>
-          <li><a href="zh-CN.html" hreflang="zh-Hans" lang="zh-CN" data-lang="zh-CN">简体中文</a></li>
-          <li><a href="zh-TW.html" hreflang="zh-Hant" lang="zh-TW" data-lang="zh-TW">繁體中文</a></li>
-        </ul>
-      </details>
-      <a class="btn-sm" href="/download/mijiabar" data-dl>Download</a>
-    </div>
+<header class="beastry-bar" id="nav">
+  <div class="beastry-bar-in">
+    <a class="beastry-bar-name" href="/mijiabar/"><img src="/media/h/mijiabar-icon-28-402387cf.webp" srcset="/media/h/mijiabar-icon-28-402387cf.webp 1x, /media/h/mijiabar-icon-56-0236c943.webp 2x" alt="" width="28" height="28">MijiaBar</a>
+    <nav class="beastry-bar-links" aria-label="On this page"><a href="#devices">Devices</a><a href="#camera">Camera</a><a href="#agents">Agents</a><a href="#faq">FAQ</a><a href="https://github.com/Beastry/MijiaBar">GitHub</a></nav>
+    <nav class="beastry-bar-langs" aria-label="Language"><a lang="zh-CN" hreflang="zh-Hans" data-lang="zh-CN" href="/mijiabar/zh-CN">简体中文</a><a lang="zh-TW" hreflang="zh-Hant" data-lang="zh-TW" href="/mijiabar/zh-TW">繁體中文</a></nav>
+    <a class="beastry-bar-get" data-dl href="/download/mijiabar">Download</a>
+    <details class="beastry-bar-menu"><summary>Menu</summary><div><a href="#devices">Devices</a><a href="#camera">Camera</a><a href="#agents">Agents</a><a href="#faq">FAQ</a><a href="https://github.com/Beastry/MijiaBar">GitHub</a><a lang="zh-CN" hreflang="zh-Hans" data-lang="zh-CN" href="/mijiabar/zh-CN">简体中文</a><a lang="zh-TW" hreflang="zh-Hant" data-lang="zh-TW" href="/mijiabar/zh-TW">繁體中文</a></div></details>
   </div>
 </header>
+<!-- /frame:top -->
 
 <main id="main">
-  <section class="hero" id="top">
-    <div class="wrap beastry-intro">
-      <div class="beastry-identity">
-        <img class="hero-icon beastry-icon rv" style="--i:0" src="/media/h/mijiabar-icon-112-e7855121.webp" srcset="/media/h/mijiabar-icon-112-e7855121.webp 1x, /media/h/mijiabar-icon-224-5c9933a2.webp 2x" alt="" width="112" height="112">
-        <p class="hero-name beastry-name rv" style="--i:1">MijiaBar</p>
-        <h1 class="rv" style="--i:2">Your Mi Home.<br>Right in the menu bar.</h1>
-        <p class="fine beastry-meta rv" style="--i:5">v<span data-ver>0.1.16</span><span class="dot" aria-hidden="true">·</span>macOS 14 or later<span class="dot" aria-hidden="true">·</span>Apple silicon and Intel<span class="dot" aria-hidden="true">·</span><a href="https://github.com/Beastry/MijiaBar/blob/main/LICENSE">GPL-3.0-only</a></p>
-      </div>
-      <div class="beastry-intro-body">
-        <div class="beastry-copy">
-          <p class="hero-sub rv" style="--i:3">A pixel-art home at the top of the list, plus air conditioners, lights, fans and cameras — one click away, without reaching for your phone.</p>
-          <div class="cta rv" style="--i:4">
+  <section class="beastry-hero" id="top">
+    <div class="wrap">
+      <h1>Your Mi Home.<br>Right in the menu bar.</h1>
+      <div class="beastry-hero-row">
+        <p class="beastry-lede">A pixel-art home at the top of the list, plus air conditioners, lights, fans and cameras — one click away, without reaching for your phone.</p>
+        <div>
+          <div class="beastry-get">
             <a class="btn" href="/download/mijiabar" data-dl>Download for Mac</a>
-            <a class="more" href="https://github.com/Beastry/MijiaBar">View on GitHub<svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5l5 5.5-5 5.5"/></svg></a>
+            <a class="beastry-link" href="https://github.com/Beastry/MijiaBar">View on GitHub</a>
           </div>
+          <p class="beastry-meta">Free and open source, for macOS 14 or later. Not affiliated with Xiaomi.</p>
           <p class="note-mac" data-not-mac hidden>MijiaBar is a Mac app. Open this page on your Mac to download it.</p>
         </div>
-        <aside class="beastry-details" aria-labelledby="mijiabar-details-title">
-          <h2 id="mijiabar-details-title">Details</h2>
-          <dl>
-            <div><dt>Version</dt><dd>v<span data-ver>0.1.16</span></dd></div>
-            <div><dt>Minimum macOS</dt><dd>macOS 14 or later</dd></div>
-            <div><dt>Compatibility</dt><dd>Apple silicon and Intel</dd></div>
-            <div><dt>License</dt><dd><a href="https://github.com/Beastry/MijiaBar/blob/main/LICENSE">GPL-3.0-only</a></dd></div>
-          </dl>
-          <div class="beastry-details-links">
-            <a data-dl href="/download/mijiabar">Download MijiaBar-0.1.16.dmg</a>
-            <a href="https://github.com/Beastry/MijiaBar">GitHub</a>
-          </div>
-        </aside>
       </div>
-      <div class="beastry-character">
-        <aside class="beastry-mascot-card" aria-labelledby="mijiabar-mascot-title">
-          <img src="/media/h/mijiabar-swallow-148-75877c6f.webp" srcset="/media/h/mijiabar-swallow-148-75877c6f.webp 1x, /media/h/mijiabar-swallow-296-93570cc2.webp 2x" width="148" height="148" alt="Barn swallow in flight, with a dark blue back, rust-red throat, and pale belly. MijiaBar’s illustration on this site.">
-          <div>
-            <p class="beastry-mascot-kicker">Mascot</p>
-            <h2 id="mijiabar-mascot-title">MijiaBar’s swallow</h2>
-            <dl>
-              <div><dt>Species</dt><dd>Barn swallow. Dark blue back, rust-red throat, cream belly, forked tail.</dd></div>
-              <div><dt>Personality</dt><dd>Brisk and attentive. A nest-keeper who checks the house from the menu bar.</dd></div>
-              <div><dt>Catchphrase</dt><dd>“Home stuff—tap me.”</dd></div>
-              <div><dt>Role</dt><dd>Menu-bar Mi Home attendant.</dd></div>
-              <div><dt>What it does</dt><dd>Mi Home in the menu bar: a pixel-art home at the top of the list, plus air conditioners, lights, fans and cameras.</dd></div>
-              <div><dt>App icon</dt><dd>The swallow beside this text is an illustration. The app icon, and the app you download, is the blue house icon.</dd></div>
-            </dl>
-          </div>
-        </aside>
-      </div>
-    </div>
-    <div class="wrap">
-      <figure class="desk rv" style="--i:6">
+      <figure class="desk beastry-stage">
         <svg class="wall" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
             <linearGradient id="wl0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky-a)"/><stop offset="1" style="stop-color:var(--sky-b)"/></linearGradient>
@@ -485,10 +428,31 @@ footer a{color:var(--fg)}
     </div>
   </section>
 
-  <aside class="beastry-quip" aria-label="MijiaBar’s swallow">
-    <img src="/media/h/mijiabar-swallow-72-131e7f71.webp" srcset="/media/h/mijiabar-swallow-72-131e7f71.webp 1x, /media/h/mijiabar-swallow-144-48849d6c.webp 2x" width="88" height="88" alt="">
-    <p>“Home stuff—tap me.”</p>
-  </aside>
+  <section class="beastry-about" aria-label="MijiaBar">
+    <div class="wrap beastry-about-grid">
+      <div class="beastry-mascot-card">
+        <img src="/media/h/mijiabar-swallow-148-75877c6f.webp" srcset="/media/h/mijiabar-swallow-148-75877c6f.webp 1x, /media/h/mijiabar-swallow-296-93570cc2.webp 2x" width="148" height="148" loading="lazy" decoding="async" alt="A swallow in flight, with a deep blue back and a rust-red throat, drawn for this site.">
+        <div>
+          <h2>MijiaBar’s swallow</h2>
+          <p class="beastry-mascot-line">“Home stuff—tap me.”</p>
+          <p class="beastry-mascot-note">Nimble and watchful. It is a drawing for this site. The app itself uses the blue house icon.</p>
+        </div>
+      </div>
+      <div class="beastry-details">
+        <h2>Details</h2>
+        <dl>
+          <div><dt>Version</dt><dd><span data-ver>0.1.16</span></dd></div>
+          <div><dt>License</dt><dd><a href="https://github.com/Beastry/MijiaBar/blob/main/LICENSE">GPL-3.0-only</a></dd></div>
+          <div><dt>System</dt><dd>macOS 14 or later</dd></div>
+          <div><dt>Chip</dt><dd>Apple silicon and Intel</dd></div>
+        </dl>
+        <div class="beastry-details-links">
+          <a data-dl href="/download/mijiabar">Download MijiaBar-0.1.16.dmg</a>
+          <a href="https://github.com/Beastry/MijiaBar/releases">Release notes</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section id="house">
     <div class="wrap split">
@@ -703,37 +667,28 @@ Don&#x27;t change any device&#x27;s state without my consent.</pre>
 
   <section class="final">
     <div class="wrap rv">
-      <img src="/media/h/mijiabar-icon-96-2742be69.webp" srcset="/media/h/mijiabar-icon-96-2742be69.webp 1x, /media/h/mijiabar-icon-192-febdde9e.webp 2x" alt="" width="96" height="96" loading="lazy">
       <h2 class="h2">Put your home in the menu bar.</h2>
       <div class="cta">
         <a class="btn" href="/download/mijiabar" data-dl>Download for Mac</a>
         <a class="more" href="https://github.com/Beastry/MijiaBar/releases">Release notes<svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5l5 5.5-5 5.5"/></svg></a>
       </div>
-      <p class="fine">Version <span data-ver>0.1.15</span><span hidden><span class="dot" aria-hidden="true">·</span></span><span data-size hidden></span><span class="dot" aria-hidden="true">·</span>Notarized by Apple</p>
+      <p class="fine">Version <span data-ver>0.1.16</span><span hidden><span class="dot" aria-hidden="true">·</span></span><span data-size hidden></span><span class="dot" aria-hidden="true">·</span>Notarized by Apple</p>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <p class="disc">MijiaBar is an independent open-source project and is not affiliated with or endorsed by Xiaomi. Xiaomi and Mi Home are trademarks of their respective owners.</p>
-    <div class="foot-row">
-      <ul class="foot-links" role="list">
-        <li><a href="https://github.com/Beastry/MijiaBar">GitHub</a></li>
-        <li><a href="https://github.com/Beastry/MijiaBar/releases">Releases</a></li>
-        <li><a href="https://github.com/Beastry/MijiaBar/blob/main/docs/AGENT_SETUP.md">Agent setup guide</a></li>
-        <li><a href="https://github.com/Beastry/MijiaBar/issues">Report an issue</a></li>
-        <li><a href="https://github.com/Beastry/MijiaBar/blob/main/LICENSE">GPL-3.0-only</a></li>
-      </ul>
-      <nav aria-label="Language"><ul class="foot-langs" role="list">
-        <li><a href="./" hreflang="en" lang="en" data-lang="en" aria-current="page">English</a></li>
-        <li><a href="zh-CN.html" hreflang="zh-Hans" lang="zh-CN" data-lang="zh-CN">简体中文</a></li>
-        <li><a href="zh-TW.html" hreflang="zh-Hant" lang="zh-TW" data-lang="zh-TW">繁體中文</a></li>
-      </ul></nav>
+<!-- frame:foot -->
+<footer class="beastry-foot">
+  <div class="beastry-foot-in">
+    <div>
+      <a class="beastry-foot-home" href="/en"><img src="/media/h/beastry-round-40-9270773b.webp" srcset="/media/h/beastry-round-40-9270773b.webp 1x, /media/h/beastry-round-80-7fc3cad8.webp 2x" alt="" width="28" height="28" loading="lazy">Part of Beastry</a>
+      <p>MijiaBar is an independent open-source project and is not affiliated with or endorsed by Xiaomi. Xiaomi and Mi Home are trademarks of their respective owners.</p>
+      <p>Copyright © 2026 neardws and contributors.</p>
     </div>
-    <p>Copyright © 2026 neardws and contributors.</p>
+    <nav aria-label="Footer"><a href="https://github.com/Beastry/MijiaBar/releases">Releases</a><a href="https://github.com/Beastry/MijiaBar/blob/main/docs/AGENT_SETUP.md">Agent setup guide</a><a href="https://github.com/Beastry/MijiaBar/issues">Report an issue</a><a href="https://github.com/Beastry/MijiaBar/blob/main/LICENSE">License</a></nav>
   </div>
 </footer>
+<!-- /frame:foot -->
 
 <script>
 (function(){
@@ -741,9 +696,6 @@ Don&#x27;t change any device&#x27;s state without my consent.</pre>
   root.classList.add('js');
   // 记住用户在语言菜单里的选择；根页面据此（或浏览器语言）跳转
   d.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(KEY,a.dataset.lang)}catch(e){}})});
-  var menu=d.querySelector('[data-lang-menu]');
-  d.addEventListener('click',function(e){if(menu.open&&!menu.contains(e.target))menu.open=false});
-  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
 
   // 非 Mac 访客：提示在 Mac 上下载
   var ua=navigator.userAgent,isMac=/Macintosh|Mac OS X/.test(ua)&&!(navigator.maxTouchPoints>1);

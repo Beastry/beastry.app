@@ -1,18 +1,37 @@
 <!DOCTYPE html>
+<!-- Written by scripts/product-pages.mjs. Edit src/data/site.ts or src/data/product-pages.ts, then run it again. -->
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>记忆面包</title>
-  <meta name="description" content="记忆面包：一条哔哩哔哩链接或本地字幕，生成带时间戳的 Anki 卡组和小红书卡片。本站标为搁置。没有安装包。">
-  <link rel="icon" href="/media/h/jiyi-icon-32-c45ef6f0.png">
-  <link rel="stylesheet" href="/brand/product-frame.css">
-  <script src="/brand/product-frame.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>记忆面包：把 B 站视频做成 Anki 卡组和小红书卡片</title>
+<meta name="description" content="把 B 站视频做成 Anki 卡组和小红书卡片。Anki 卡组从视频字幕生成，带时间戳。也可以从本地字幕文件开始。">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fff6ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2421" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://beastry.app/jiyi-mianbao/">
+<link rel="alternate" hreflang="zh-Hans" href="https://beastry.app/jiyi-mianbao/">
+<link rel="alternate" hreflang="en" href="https://beastry.app/jiyi-mianbao/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beastry">
+<meta property="og:title" content="记忆面包：把 B 站视频做成 Anki 卡组和小红书卡片">
+<meta property="og:description" content="Anki 卡组从视频字幕生成，带时间戳。也可以从本地字幕文件开始。">
+<meta property="og:url" content="https://beastry.app/jiyi-mianbao/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://beastry.app/media/h/beastry-share-1200-dca22d67.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/media/h/jiyi-icon-32-c45ef6f0.png">
+<link rel="stylesheet" href="/brand/product-frame.css?v=adad9617">
+<script src="/brand/product-theme.js?v=30548c93"></script>
+<script src="/brand/product-frame.js?v=33ddd473" defer></script>
 </head>
 <body class="beastry-with-rail beastry-dev" style="--beastry-bar:#1F8A6A">
-<aside class="beastry-rail" aria-label="Beastry works">
+<a class="beastry-skip" href="#main">跳到正文</a>
+<aside class="beastry-rail" aria-label="Beastry 的作品">
   <a class="beastry-home" href="/zh">
-    <img src="/brand/mark-64.webp" alt="" width="26" height="26">
+    <img src="/media/h/beastry-round-40-9270773b.webp" srcset="/media/h/beastry-round-40-9270773b.webp 1x, /media/h/beastry-round-80-7fc3cad8.webp 2x" alt="" width="40" height="40">
     <span>Beastry<small>回首页</small></span>
   </a>
   <p class="beastry-rail-label">作品</p>
@@ -28,66 +47,54 @@
     <a href="/jiyi-mianbao/" aria-current="page"><img class="beastry-tool-icon" src="/media/h/jiyi-icon-28-c122523f.webp" srcset="/media/h/jiyi-icon-28-c122523f.webp 1x, /media/h/jiyi-icon-56-53abaa4f.webp 2x" alt="" width="28" height="28">记忆面包</a>
   </nav>
 </aside>
-<main>
-  <section>
+<header class="beastry-bar beastry-bar-plain" id="nav">
+  <div class="beastry-bar-in">
+    <a class="beastry-bar-name" href="/jiyi-mianbao/"><img class="beastry-tool-icon" src="/media/h/jiyi-icon-28-c122523f.webp" srcset="/media/h/jiyi-icon-28-c122523f.webp 1x, /media/h/jiyi-icon-56-53abaa4f.webp 2x" alt="" width="28" height="28">记忆面包</a>
+    <nav class="beastry-bar-langs" aria-label="语言"><a lang="en" hreflang="en" href="/jiyi-mianbao/en/">English</a></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="beastry-hero">
     <div class="wrap beastry-intro">
-      <div class="beastry-identity">
-        <img class="beastry-icon beastry-tool-icon" src="/media/h/jiyi-icon-112-82098b88.webp" srcset="/media/h/jiyi-icon-112-82098b88.webp 1x, /media/h/jiyi-icon-224-0b1f6f6f.webp 2x" width="112" height="112" alt="记忆面包的卡片标志，本站预览">
-        <p class="beastry-name">记忆面包 · jiyi-mianbao</p>
-        <h1>我听完，写成卡片。</h1>
-        <p class="beastry-meta" lang="en">I listened. Here are your cards.</p>
-        <p class="beastry-meta">搁置 · On hold · 没有安装包 · No installer</p>
-      </div>
-      <div class="beastry-intro-body">
-        <div class="beastry-copy">
-          <p class="lede">我是记忆面包的大象。一条哔哩哔哩链接，或一份本地字幕，我听完，写成带时间戳的 Anki 卡，也整理成小红书卡片。本站把这个仓库标为搁置。</p>
-          <p class="lede" lang="en">I’m 记忆面包’s elephant. One Bilibili link, or a local subtitle file: I listen, then write timestamped Anki cards and Xiaohongshu-style cards. This site lists the repo as on hold.</p>
-          <p><a class="beastry-btn" href="https://github.com/Beastry/jiyi-mianbao">GitHub</a></p>
+      <div>
+        <p class="beastry-status">记忆面包 · jiyi-mianbao<br>搁置，没有安装包</p>
+        <h1>把 B 站视频做成 Anki 卡组和小红书卡片。</h1>
+        <p class="beastry-lede">Anki 卡组从视频字幕生成，带时间戳。也可以从本地字幕文件开始。</p>
+        <div class="beastry-get">
+          <a class="beastry-btn" href="https://github.com/Beastry/jiyi-mianbao">在 GitHub 上查看</a>
         </div>
-        <aside class="beastry-details" aria-labelledby="jiyi-details-title">
-          <h2 id="jiyi-details-title">说明 · Details</h2>
-          <dl>
-              <div><dt>本站状态 · Status here</dt><dd>搁置。仓库 README 仍有使用说明，没有写“已搁置”，也没有 Release。</dd></div>
-              <div><dt>形态 · Form</dt><dd>Python。README 写需要 Python 3.10 或更高。</dd></div>
-              <div><dt>许可 · License</dt><dd><a href="https://github.com/Beastry/jiyi-mianbao/blob/main/LICENSE">GPL-3.0-only</a></dd></div>
-          </dl>
-          <div class="beastry-details-links">
-            <a href="https://github.com/Beastry/jiyi-mianbao">GitHub</a>
-            <a href="https://github.com/Beastry/jiyi-mianbao/blob/main/README.md">README</a>
-            <a href="/en">English home</a>
-          </div>
-        </aside>
       </div>
-      <div class="beastry-character">
-        <aside class="beastry-mascot-card" aria-labelledby="jiyi-mascot-title">
-          <img src="/media/h/jiyi-elephant-148-b66b1cb2.webp" srcset="/media/h/jiyi-elephant-148-b66b1cb2.webp 1x, /media/h/jiyi-elephant-296-d2c5a0a7.webp 2x" width="148" height="148" alt="记忆面包的大象，用鼻子举着一张卡片">
-          <div>
-            <p class="beastry-mascot-kicker">角色卡 · Character card</p>
-            <h2 id="jiyi-mascot-title">记忆面包的大象</h2>
-            <p class="beastry-mascot-name" lang="en">记忆面包’s elephant</p>
-            <dl>
-              <div><dt>物种 · Species</dt><dd>大象 · Elephant</dd></div>
-              <div><dt>性格 · Personality</dt><dd>先听仔细，再复述成学习卡片。高兴，但不拿音量当卖点。 Listens carefully, then recites it as study cards. Cheerful, without turning the volume up into a pitch.</dd></div>
-              <div><dt>口头禅 · Catchphrase</dt><dd>「我听完，写成卡片。」 “I listened. Here are your cards.”</dd></div>
-              <div><dt>角色 · Role</dt><dd>把字幕收成卡片的同伴。 Companion that turns subtitles into cards.</dd></div>
-              <div><dt>它做什么 · What it does</dt><dd>一条 B 站链接，或本地字幕，生成带时间戳的 Anki 卡组，并同时整理小红书卡片。 One Bilibili link, or local subtitles, becomes a timestamped Anki deck and Xiaohongshu-style cards.</dd></div>
-            </dl>
-          </div>
-        </aside>
-      </div>
+      <img src="/media/h/jiyi-elephant-296-d2c5a0a7.webp" srcset="/media/h/jiyi-elephant-296-d2c5a0a7.webp 1x, /media/h/jiyi-elephant-560-6d98356e.webp 2x" width="296" height="296" alt="记忆面包的大象，用鼻子举着一张卡片">
     </div>
   </section>
-  <section class="beastry-dev-section">
-    <div class="wrap">
-      <aside class="beastry-quip">
-        <img src="/media/h/jiyi-elephant-72-1d3dc42a.webp" srcset="/media/h/jiyi-elephant-72-1d3dc42a.webp 1x, /media/h/jiyi-elephant-144-e4ab41e4.webp 2x" width="88" height="88" alt="">
-        <p><span lang="zh-Hans">我听完，写成卡片。</span> <span lang="en">I listened. Here are your cards.</span></p>
-      </aside>
-      <h2>本站标为搁置</h2>
-      <p>README 仍说明怎么从哔哩哔哩或本地字幕生成卡片，并写明第一方代码是 GPL-3.0-only。README 没有写“已搁置”，也没有 Release。这一页按本站的搁置来介绍，不提供安装包。</p>
-      <p lang="en">The README still explains how to make the cards from Bilibili or a local subtitle file, and it licenses the first-party code as GPL-3.0-only. The README does not say “on hold,” and there is no release. This page follows the site’s on-hold label and offers no installer.</p>
+  <section class="beastry-about">
+    <div class="wrap beastry-about-grid">
+      <div class="beastry-mascot-card">
+        <div>
+          <h2>记忆面包的大象</h2>
+          <p class="beastry-mascot-line">「我听完，写成卡片。」</p>
+          <p class="beastry-mascot-note">先听仔细，再一张一张讲给你听。</p>
+        </div>
+      </div>
+      <div class="beastry-details">
+        <h2>现在的情况</h2>
+        <dl>
+          <div class="beastry-wide"><dt>状态</dt><dd><a href="https://github.com/Beastry/jiyi-mianbao/blob/main/README.md">本站标为搁置。README 里仍有使用说明</a></dd></div>
+          <div><dt>平台</dt><dd>Python 3.10 或更高</dd></div>
+          <div><dt>许可证</dt><dd><a href="https://github.com/Beastry/jiyi-mianbao/blob/main/LICENSE">GPL-3.0-only</a></dd></div>
+        </dl>
+      </div>
     </div>
   </section>
 </main>
+<footer class="beastry-foot">
+  <div class="beastry-foot-in">
+    <div>
+      <a class="beastry-foot-home" href="/zh"><img src="/media/h/beastry-round-40-9270773b.webp" srcset="/media/h/beastry-round-40-9270773b.webp 1x, /media/h/beastry-round-80-7fc3cad8.webp 2x" alt="" width="28" height="28" loading="lazy">Beastry 的作品</a>
+      <p>页面上的插画和小标志是为本站画的，不是应用图标。</p>
+    </div>
+    <nav aria-label="页脚"><a href="/zh/projects">全部作品</a><a href="https://github.com/Beastry/jiyi-mianbao/issues/new?title=Bug%3A%20">反馈问题</a><a href="https://github.com/Beastry/jiyi-mianbao/issues/new?title=Suggestion%3A%20">提建议</a></nav>
+  </div>
+</footer>
 </body>
 </html>

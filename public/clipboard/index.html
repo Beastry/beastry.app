@@ -1,18 +1,37 @@
 <!DOCTYPE html>
+<!-- Written by scripts/product-pages.mjs. Edit src/data/site.ts or src/data/product-pages.ts, then run it again. -->
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>clipboard（暂定名）</title>
-  <meta name="description" content="clipboard 是暂定名。方向是原生 macOS 剪贴板管理，类 Paste。仓库还只有 README 标题，没有安装包。">
-  <link rel="icon" href="/media/h/clipboard-icon-32-4f1f6685.png">
-  <link rel="stylesheet" href="/brand/product-frame.css">
-  <script src="/brand/product-frame.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>clipboard：剪贴板管理工具</title>
+<meta name="description" content="剪贴板管理工具。计划做成类似 Paste 的原生 macOS 应用。仓库目前只有 README 标题。">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fff6ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2421" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://beastry.app/clipboard/">
+<link rel="alternate" hreflang="zh-Hans" href="https://beastry.app/clipboard/">
+<link rel="alternate" hreflang="en" href="https://beastry.app/clipboard/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beastry">
+<meta property="og:title" content="clipboard：剪贴板管理工具">
+<meta property="og:description" content="计划做成类似 Paste 的原生 macOS 应用。仓库目前只有 README 标题。">
+<meta property="og:url" content="https://beastry.app/clipboard/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://beastry.app/media/h/beastry-share-1200-dca22d67.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/media/h/clipboard-icon-32-4f1f6685.png">
+<link rel="stylesheet" href="/brand/product-frame.css?v=adad9617">
+<script src="/brand/product-theme.js?v=30548c93"></script>
+<script src="/brand/product-frame.js?v=33ddd473" defer></script>
 </head>
 <body class="beastry-with-rail beastry-dev" style="--beastry-bar:#E3944F">
-<aside class="beastry-rail" aria-label="Beastry works">
+<a class="beastry-skip" href="#main">跳到正文</a>
+<aside class="beastry-rail" aria-label="Beastry 的作品">
   <a class="beastry-home" href="/zh">
-    <img src="/brand/mark-64.webp" alt="" width="26" height="26">
+    <img src="/media/h/beastry-round-40-9270773b.webp" srcset="/media/h/beastry-round-40-9270773b.webp 1x, /media/h/beastry-round-80-7fc3cad8.webp 2x" alt="" width="40" height="40">
     <span>Beastry<small>回首页</small></span>
   </a>
   <p class="beastry-rail-label">作品</p>
@@ -28,65 +47,53 @@
     <a href="/jiyi-mianbao/"><img class="beastry-tool-icon" src="/media/h/jiyi-icon-28-c122523f.webp" srcset="/media/h/jiyi-icon-28-c122523f.webp 1x, /media/h/jiyi-icon-56-53abaa4f.webp 2x" alt="" width="28" height="28">记忆面包</a>
   </nav>
 </aside>
-<main>
-  <section>
+<header class="beastry-bar beastry-bar-plain" id="nav">
+  <div class="beastry-bar-in">
+    <a class="beastry-bar-name" href="/clipboard/"><img class="beastry-tool-icon" src="/media/h/clipboard-icon-28-a3fd0621.webp" srcset="/media/h/clipboard-icon-28-a3fd0621.webp 1x, /media/h/clipboard-icon-56-8f4e1390.webp 2x" alt="" width="28" height="28">clipboard</a>
+    <nav class="beastry-bar-langs" aria-label="语言"><a lang="en" hreflang="en" href="/clipboard/en/">English</a></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="beastry-hero">
     <div class="wrap beastry-intro">
-      <div class="beastry-identity">
-        <img class="beastry-icon beastry-tool-icon" src="/media/h/clipboard-icon-112-31ada270.webp" srcset="/media/h/clipboard-icon-112-31ada270.webp 1x, /media/h/clipboard-icon-224-8ca77894.webp 2x" width="112" height="112" alt="clipboard 的剪贴板标志，本站预览。名字仍是暂定。">
-        <p class="beastry-name">clipboard · 暂定名</p>
-        <h1>先存着，用的时候再拿。</h1>
-        <p class="beastry-meta" lang="en">Stash it first. Grab it when you need it.</p>
-        <p class="beastry-meta">开发中 · In development · 没有安装包 · No installer</p>
-      </div>
-      <div class="beastry-intro-body">
-        <div class="beastry-copy">
-          <p class="lede">我是这只袋鼠。名字还没定，仓库也还只有一个标题。方向是原生 macOS 的剪贴板，管最近复制过的东西，有点像 Paste。我先收进育儿袋。</p>
-          <p class="lede" lang="en">I’m this kangaroo. The name is not final, and the repo is still only a title. The direction is a native macOS clipboard, a Paste-like place for things just copied. I’ll keep them in the pouch.</p>
-          <p><a class="beastry-btn" href="https://github.com/Beastry/clipboard">GitHub</a></p>
+      <div>
+        <p class="beastry-status">clipboard · 暂定名<br>开发中，还没有安装包</p>
+        <h1>剪贴板管理工具。</h1>
+        <p class="beastry-lede">计划做成类似 Paste 的原生 macOS 应用。仓库目前只有 README 标题。</p>
+        <div class="beastry-get">
+          <a class="beastry-btn" href="https://github.com/Beastry/clipboard">在 GitHub 上查看</a>
         </div>
-        <aside class="beastry-details" aria-labelledby="clipboard-details-title">
-          <h2 id="clipboard-details-title">说明 · Details</h2>
-          <dl>
-              <div><dt>名称 · Name</dt><dd>暂定。仓库名是 clipboard，GitHub 描述写着「暂定名」。</dd></div>
-              <div><dt>状态 · Status</dt><dd>开发中。没有 GitHub Release，这一页不提供下载。</dd></div>
-              <div><dt>仓库 · Repo</dt><dd>目前只有 README 标题，没有许可证文件。</dd></div>
-          </dl>
-          <div class="beastry-details-links">
-            <a href="https://github.com/Beastry/clipboard">GitHub</a>
-            <a href="/en">English home</a>
-          </div>
-        </aside>
       </div>
-      <div class="beastry-character">
-        <aside class="beastry-mascot-card" aria-labelledby="clipboard-mascot-title">
-          <img src="/media/h/clipboard-kangaroo-148-efeb5244.webp" srcset="/media/h/clipboard-kangaroo-148-efeb5244.webp 1x, /media/h/clipboard-kangaroo-296-cc7defdc.webp 2x" width="148" height="148" alt="clipboard 的袋鼠，直立，育儿袋里有一张纸片。名字仍是暂定。">
-          <div>
-            <p class="beastry-mascot-kicker">角色卡 · Character card</p>
-            <h2 id="clipboard-mascot-title">clipboard 的袋鼠</h2>
-            <p class="beastry-mascot-name" lang="en">clipboard’s kangaroo</p>
-            <dl>
-              <div><dt>物种 · Species</dt><dd>袋鼠 · Kangaroo</dd></div>
-              <div><dt>性格 · Personality</dt><dd>爱收纳的收藏者。育儿袋里装着刚复制的片段，有点急着先存下来。 A tidy collector. The pouch holds recent snippets, and it is a bit eager to stash them.</dd></div>
-              <div><dt>口头禅 · Catchphrase</dt><dd>「先存着，用的时候再拿。」 “Stash it first. Grab it when you need it.”</dd></div>
-              <div><dt>角色 · Role</dt><dd>暂定名下的剪贴板同伴。先把刚复制的收好，要用时再拿出来。 Clipboard companion under a temporary name.</dd></div>
-              <div><dt>它做什么 · What it does</dt><dd>GitHub 描述是「剪贴板 / 复制粘贴管理（类 Paste，暂定名）」，方向是原生 macOS。仓库还没有写出具体功能。 The GitHub description is a Paste-like clipboard manager, aimed at native macOS. The repo has not written specific features yet.</dd></div>
-            </dl>
-          </div>
-        </aside>
-      </div>
+      <img src="/media/h/clipboard-kangaroo-296-cc7defdc.webp" srcset="/media/h/clipboard-kangaroo-296-cc7defdc.webp 1x, /media/h/clipboard-kangaroo-560-1dd3e8d3.webp 2x" width="296" height="296" alt="clipboard 的袋鼠，育儿袋里有一张纸片">
     </div>
   </section>
-  <section class="beastry-dev-section">
-    <div class="wrap">
-      <aside class="beastry-quip">
-        <img src="/media/h/clipboard-kangaroo-72-a722c4e2.webp" srcset="/media/h/clipboard-kangaroo-72-a722c4e2.webp 1x, /media/h/clipboard-kangaroo-144-db713830.webp 2x" width="88" height="88" alt="">
-        <p><span lang="zh-Hans">先存着，用的时候再拿。</span> <span lang="en">Stash it first. Grab it when you need it.</span></p>
-      </aside>
-      <h2>名字还没定</h2>
-      <p>不要把 clipboard 当成已经定下的产品名。仓库描述是剪贴板 / 复制粘贴管理，类 Paste，并标明暂定名。README 只有标题。没有 Release，也没有许可证文件，所以这里不写版本，也不写许可证。</p>
-      <p lang="en">Do not treat clipboard as a finished product name. The GitHub description says it is a Paste-like clipboard manager and marks the name as temporary. The README is only a title. There is no release and no license file, so this page states neither a version nor a license.</p>
+  <section class="beastry-about">
+    <div class="wrap beastry-about-grid">
+      <div class="beastry-mascot-card">
+        <div>
+          <h2>clipboard 的袋鼠</h2>
+          <p class="beastry-mascot-line">「先存着，用的时候再拿。」</p>
+          <p class="beastry-mascot-note">爱收纳，总是急着把刚复制的东西先放进育儿袋。</p>
+        </div>
+      </div>
+      <div class="beastry-details">
+        <h2>现在的情况</h2>
+        <dl>
+          <div><dt>平台</dt><dd>计划用于 macOS</dd></div>
+          <div><dt>许可证</dt><dd>仓库里还没有许可证文件</dd></div>
+        </dl>
+      </div>
     </div>
   </section>
 </main>
+<footer class="beastry-foot">
+  <div class="beastry-foot-in">
+    <div>
+      <a class="beastry-foot-home" href="/zh"><img src="/media/h/beastry-round-40-9270773b.webp" srcset="/media/h/beastry-round-40-9270773b.webp 1x, /media/h/beastry-round-80-7fc3cad8.webp 2x" alt="" width="28" height="28" loading="lazy">Beastry 的作品</a>
+      <p>页面上的插画和小标志是为本站画的，不是应用图标。</p>
+    </div>
+    <nav aria-label="页脚"><a href="/zh/projects">全部作品</a><a href="https://github.com/Beastry/clipboard/issues/new?title=Bug%3A%20">反馈问题</a><a href="https://github.com/Beastry/clipboard/issues/new?title=Suggestion%3A%20">提建议</a></nav>
+  </div>
+</footer>
 </body>
 </html>

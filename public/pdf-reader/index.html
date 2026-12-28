@@ -1,18 +1,37 @@
 <!DOCTYPE html>
+<!-- Written by scripts/product-pages.mjs. Edit src/data/site.ts or src/data/product-pages.ts, then run it again. -->
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>pdf-reader（暂定名）</title>
-  <meta name="description" content="pdf-reader 是暂定名。方向是 PDF 管理、阅读和编辑。仓库还只有 README 标题，没有安装包。">
-  <link rel="icon" href="/media/h/pdf-reader-icon-32-33c0735b.png">
-  <link rel="stylesheet" href="/brand/product-frame.css">
-  <script src="/brand/product-frame.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pdf-reader：管理、阅读和编辑 PDF</title>
+<meta name="description" content="管理、阅读和编辑 PDF。仓库目前只有 README 标题，还没有写在哪些平台上运行。">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fff6ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2421" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://beastry.app/pdf-reader/">
+<link rel="alternate" hreflang="zh-Hans" href="https://beastry.app/pdf-reader/">
+<link rel="alternate" hreflang="en" href="https://beastry.app/pdf-reader/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beastry">
+<meta property="og:title" content="pdf-reader：管理、阅读和编辑 PDF">
+<meta property="og:description" content="仓库目前只有 README 标题，还没有写在哪些平台上运行。">
+<meta property="og:url" content="https://beastry.app/pdf-reader/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://beastry.app/media/h/beastry-share-1200-dca22d67.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/media/h/pdf-reader-icon-32-33c0735b.png">
+<link rel="stylesheet" href="/brand/product-frame.css?v=adad9617">
+<script src="/brand/product-theme.js?v=30548c93"></script>
+<script src="/brand/product-frame.js?v=33ddd473" defer></script>
 </head>
 <body class="beastry-with-rail beastry-dev" style="--beastry-bar:#5C8F4E">
-<aside class="beastry-rail" aria-label="Beastry works">
+<a class="beastry-skip" href="#main">跳到正文</a>
+<aside class="beastry-rail" aria-label="Beastry 的作品">
   <a class="beastry-home" href="/zh">
-    <img src="/brand/mark-64.webp" alt="" width="26" height="26">
+    <img src="/media/h/beastry-round-40-9270773b.webp" srcset="/media/h/beastry-round-40-9270773b.webp 1x, /media/h/beastry-round-80-7fc3cad8.webp 2x" alt="" width="40" height="40">
     <span>Beastry<small>回首页</small></span>
   </a>
   <p class="beastry-rail-label">作品</p>
@@ -28,65 +47,53 @@
     <a href="/jiyi-mianbao/"><img class="beastry-tool-icon" src="/media/h/jiyi-icon-28-c122523f.webp" srcset="/media/h/jiyi-icon-28-c122523f.webp 1x, /media/h/jiyi-icon-56-53abaa4f.webp 2x" alt="" width="28" height="28">记忆面包</a>
   </nav>
 </aside>
-<main>
-  <section>
+<header class="beastry-bar beastry-bar-plain" id="nav">
+  <div class="beastry-bar-in">
+    <a class="beastry-bar-name" href="/pdf-reader/"><img class="beastry-tool-icon" src="/media/h/pdf-reader-icon-28-8f1f1c04.webp" srcset="/media/h/pdf-reader-icon-28-8f1f1c04.webp 1x, /media/h/pdf-reader-icon-56-29a2a889.webp 2x" alt="" width="28" height="28">pdf-reader</a>
+    <nav class="beastry-bar-langs" aria-label="语言"><a lang="en" hreflang="en" href="/pdf-reader/en/">English</a></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="beastry-hero">
     <div class="wrap beastry-intro">
-      <div class="beastry-identity">
-        <img class="beastry-icon beastry-tool-icon" src="/media/h/pdf-reader-icon-112-dfa1ca67.webp" srcset="/media/h/pdf-reader-icon-112-dfa1ca67.webp 1x, /media/h/pdf-reader-icon-224-d639de49.webp 2x" width="112" height="112" alt="pdf-reader 的文档标志，本站预览。名字仍是暂定。">
-        <p class="beastry-name">pdf-reader · 暂定名</p>
-        <h1>文件在这，我帮你翻。</h1>
-        <p class="beastry-meta" lang="en">The file’s here. I’ll turn the page.</p>
-        <p class="beastry-meta">开发中 · In development · 没有安装包 · No installer</p>
-      </div>
-      <div class="beastry-intro-body">
-        <div class="beastry-copy">
-          <p class="lede">我是这只书虫。名字还没定。仓库描述的方向是 PDF 的管理、阅读和编辑。文件在的时候，我帮你翻到那一页。</p>
-          <p class="lede" lang="en">I’m this bookworm. The name is not final. The repo’s direction is managing, reading, and editing PDFs. When the file is here, I’ll turn the page.</p>
-          <p><a class="beastry-btn" href="https://github.com/Beastry/pdf-reader">GitHub</a></p>
+      <div>
+        <p class="beastry-status">pdf-reader · 暂定名<br>开发中，还没有安装包</p>
+        <h1>管理、阅读和编辑 PDF。</h1>
+        <p class="beastry-lede">仓库目前只有 README 标题，还没有写在哪些平台上运行。</p>
+        <div class="beastry-get">
+          <a class="beastry-btn" href="https://github.com/Beastry/pdf-reader">在 GitHub 上查看</a>
         </div>
-        <aside class="beastry-details" aria-labelledby="pdf-reader-details-title">
-          <h2 id="pdf-reader-details-title">说明 · Details</h2>
-          <dl>
-              <div><dt>名称 · Name</dt><dd>暂定。仓库名是 pdf-reader，GitHub 描述写着「暂定名」。</dd></div>
-              <div><dt>状态 · Status</dt><dd>开发中。没有 GitHub Release，这一页不提供下载。</dd></div>
-              <div><dt>仓库 · Repo</dt><dd>目前只有 README 标题，没有许可证文件，也没有写运行平台。</dd></div>
-          </dl>
-          <div class="beastry-details-links">
-            <a href="https://github.com/Beastry/pdf-reader">GitHub</a>
-            <a href="/en">English home</a>
-          </div>
-        </aside>
       </div>
-      <div class="beastry-character">
-        <aside class="beastry-mascot-card" aria-labelledby="pdf-reader-mascot-title">
-          <img src="/media/h/pdf-reader-bookworm-148-bac3e8ed.webp" srcset="/media/h/pdf-reader-bookworm-148-bac3e8ed.webp 1x, /media/h/pdf-reader-bookworm-296-b1537d64.webp 2x" width="148" height="148" alt="pdf-reader 的书虫，绿色毛虫在翻一页。名字仍是暂定。">
-          <div>
-            <p class="beastry-mascot-kicker">角色卡 · Character card</p>
-            <h2 id="pdf-reader-mascot-title">pdf-reader 的书虫</h2>
-            <p class="beastry-mascot-name" lang="en">pdf-reader’s bookworm</p>
-            <dl>
-              <div><dt>物种 · Species</dt><dd>书虫 · Bookworm</dd></div>
-              <div><dt>性格 · Personality</dt><dd>安静、较真的翻页人。找得到，也翻得准。不把等待本身当成乐趣。 Calm and precise. Good at finding a page and turning it. Not a celebration of waiting.</dd></div>
-              <div><dt>口头禅 · Catchphrase</dt><dd>「文件在这，我帮你翻。」 “The file’s here. I’ll turn the page.”</dd></div>
-              <div><dt>角色 · Role</dt><dd>暂定名下的 PDF 同伴。文件在，就帮你翻。 PDF companion under a temporary name.</dd></div>
-              <div><dt>它做什么 · What it does</dt><dd>GitHub 描述是「PDF 管理 / 阅读 / 编辑（暂定名）」。仓库还没有写出具体功能。 The GitHub description is PDF management, reading, and editing. The repo has not written specific features yet.</dd></div>
-            </dl>
-          </div>
-        </aside>
-      </div>
+      <img src="/media/h/pdf-reader-bookworm-296-b1537d64.webp" srcset="/media/h/pdf-reader-bookworm-296-b1537d64.webp 1x, /media/h/pdf-reader-bookworm-560-3c6c8e8a.webp 2x" width="296" height="296" alt="pdf-reader 的书虫，一条正在翻页的绿色毛虫">
     </div>
   </section>
-  <section class="beastry-dev-section">
-    <div class="wrap">
-      <aside class="beastry-quip">
-        <img src="/media/h/pdf-reader-bookworm-72-651474f1.webp" srcset="/media/h/pdf-reader-bookworm-72-651474f1.webp 1x, /media/h/pdf-reader-bookworm-144-53fc8d64.webp 2x" width="88" height="88" alt="">
-        <p><span lang="zh-Hans">文件在这，我帮你翻。</span> <span lang="en">The file’s here. I’ll turn the page.</span></p>
-      </aside>
-      <h2>名字还没定</h2>
-      <p>不要把 pdf-reader 当成已经定下的产品名。仓库描述是 PDF 管理、阅读和编辑，并标明暂定名。README 只有标题。没有 Release，也没有许可证文件。</p>
-      <p lang="en">Do not treat pdf-reader as a finished product name. The GitHub description says PDF management, reading, and editing, and marks the name as temporary. The README is only a title. There is no release and no license file.</p>
+  <section class="beastry-about">
+    <div class="wrap beastry-about-grid">
+      <div class="beastry-mascot-card">
+        <div>
+          <h2>pdf-reader 的书虫</h2>
+          <p class="beastry-mascot-line">「文件在这，我帮你翻。」</p>
+          <p class="beastry-mascot-note">安静、较真。找得到那一页，也翻得准。</p>
+        </div>
+      </div>
+      <div class="beastry-details">
+        <h2>现在的情况</h2>
+        <dl>
+          <div><dt>平台</dt><dd>还没有写明</dd></div>
+          <div><dt>许可证</dt><dd>仓库里还没有许可证文件</dd></div>
+        </dl>
+      </div>
     </div>
   </section>
 </main>
+<footer class="beastry-foot">
+  <div class="beastry-foot-in">
+    <div>
+      <a class="beastry-foot-home" href="/zh"><img src="/media/h/beastry-round-40-9270773b.webp" srcset="/media/h/beastry-round-40-9270773b.webp 1x, /media/h/beastry-round-80-7fc3cad8.webp 2x" alt="" width="28" height="28" loading="lazy">Beastry 的作品</a>
+      <p>页面上的插画和小标志是为本站画的，不是应用图标。</p>
+    </div>
+    <nav aria-label="页脚"><a href="/zh/projects">全部作品</a><a href="https://github.com/Beastry/pdf-reader/issues/new?title=Bug%3A%20">反馈问题</a><a href="https://github.com/Beastry/pdf-reader/issues/new?title=Suggestion%3A%20">提建议</a></nav>
+  </div>
+</footer>
 </body>
 </html>

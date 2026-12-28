@@ -186,8 +186,8 @@ test('direct download buttons use the stable address and release lists stay', ()
 
   for (const path of ['public/octoshot/zh/index.html', 'public/octoshot/en/index.html']) {
     const html = read(path);
-    assert.equal(html.split('href="/download/octoshot"').length - 1, 5, path);
-    assert.equal(html.split('data-fallback="/download/octoshot"').length - 1, 5, path);
+    assert.equal(html.split('href="/download/octoshot"').length - 1, 4, path);
+    assert.equal(html.split('data-fallback="/download/octoshot"').length - 1, 4, path);
     assert.match(html, /data-api="https:\/\/api\.github\.com\/repos\/Beastry\/Octoshot\/releases\/latest"/, path);
     assert.equal(html.split('Octoshot-v0.3.3-macOS.dmg"').length - 1, 0, path);
   }

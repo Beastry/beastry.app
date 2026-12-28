@@ -1,0 +1,310 @@
+/* Octoshot’s own pages in the shared look of /brand/product-frame.css.
+   Only this copy uses it: the site in Beastry/Octoshot keeps its own colours and top bar. */
+body.beastry-octoshot {
+  --brand-red: var(--muted);
+  --shot-shadow: 0 0 0 1px var(--rule);
+  /* The site’s stylesheet copies its colours into these names at the root, before ours apply. */
+  --color-mb-bg: var(--ground);
+  --color-mb-bg-alt: var(--ground);
+  --color-mb-tile: var(--plate);
+  --color-mb-tile-on-alt: var(--plate);
+  --color-mb-fg: var(--ink);
+  --color-mb-fg2: var(--muted);
+  --color-mb-fg3: var(--muted);
+  --color-mb-hair: var(--rule);
+  --color-mb-line: var(--rule);
+  --color-mb-link: var(--work-ink);
+  --color-mb-brand-red: var(--muted);
+  /* The site keeps Chinese phrases whole, which leaves lines of very different lengths. */
+  word-break: normal;
+}
+
+.beastry-octoshot main > .section-pad {
+  padding-block: 0 var(--section-gap);
+}
+
+.beastry-octoshot main .h2 {
+  text-align: left;
+}
+
+.beastry-octoshot main .text-center {
+  text-align: left;
+}
+
+.beastry-octoshot main .items-center.flex-col {
+  align-items: flex-start;
+}
+
+.beastry-octoshot main :is(p, ol).mx-auto {
+  margin-inline: 0;
+}
+
+.beastry-octoshot main .max-w-narrow {
+  max-width: 40rem;
+}
+
+.beastry-octoshot main .h2 + p {
+  color: var(--muted);
+  font-size: var(--type-lede);
+  line-height: 1.6;
+}
+
+/* Screenshots */
+.beastry-octoshot #gallery > .wrap {
+  margin-bottom: 1.75rem;
+}
+
+.beastry-octoshot #gallery > .flex {
+  padding-inline: max(var(--gutter), (100cqi - 1120px) / 2);
+  scroll-padding-inline: max(var(--gutter), (100cqi - 1120px) / 2);
+}
+
+.beastry-octoshot #gallery .snap-center {
+  scroll-snap-align: start;
+}
+
+.beastry-octoshot #gallery .shot-frame {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.beastry-octoshot #gallery .shot-frame > :first-child {
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--plate);
+}
+
+.beastry-octoshot #gallery .shot-frame > :last-child {
+  padding: 0.75rem 0 0;
+  border: 0;
+}
+
+.beastry-octoshot #gallery .shot-frame p {
+  margin: 0;
+  font-size: var(--type-small);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.beastry-octoshot #gallery .shot-frame p:first-child {
+  font-weight: 600;
+}
+
+/* What it does, and how agents use it: a line above each instead of a box around it */
+.beastry-octoshot #features .grid,
+.beastry-octoshot #agent .grid {
+  gap: 2rem clamp(1.5rem, 3cqi, 2.75rem);
+  margin-top: 2.25rem;
+}
+
+.beastry-octoshot #agent .grid .grid {
+  gap: 1.25rem;
+  margin-top: 0;
+}
+
+.beastry-octoshot :is(#features .rounded-tile, .tile-dark) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+  background: none;
+}
+
+.beastry-octoshot :is(#features .rounded-tile, .tile-dark, ol) h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.beastry-octoshot :is(#features .rounded-tile, .tile-dark, ol) p {
+  max-width: 40rem;
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+
+.beastry-octoshot #features .rounded-tile > p:first-of-type {
+  order: 3;
+  margin-top: 0.6rem;
+  font-size: var(--type-small);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.beastry-octoshot .dark-section {
+  background: none;
+  color: inherit;
+}
+
+.beastry-octoshot .dark-section .h2 {
+  color: var(--ink);
+}
+
+.beastry-octoshot .terminal {
+  border-radius: var(--round);
+  background: #1f1a17;
+}
+
+.beastry-octoshot main ol {
+  margin-top: 1.75rem;
+}
+
+.beastry-octoshot main ol .rounded-full {
+  border: 0;
+  background: var(--plate);
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+/* Questions: the heading beside the list */
+.beastry-octoshot #faq > .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 1.75rem clamp(2rem, 6cqi, 5rem);
+  align-items: start;
+  max-width: none;
+}
+
+.beastry-octoshot .faq {
+  margin: 0;
+}
+
+.beastry-octoshot .faq details {
+  padding: 0;
+}
+
+.beastry-octoshot .faq summary {
+  padding: 1.1rem 0;
+  font-weight: 500;
+}
+
+.beastry-octoshot .faq details p {
+  margin: 0;
+  padding: 0 2rem 1.4rem 0;
+}
+
+.beastry-octoshot main a.underline {
+  color: var(--work-ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.beastry-octoshot main .btn.mt-10 {
+  margin-top: 1.5rem;
+}
+
+/* Guide pages */
+.beastry-guide main {
+  padding-block: clamp(1.4rem, 4vw, 3.2rem) var(--section-gap);
+}
+
+.beastry-guide main > .wrap {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 1.5rem clamp(2rem, 6cqi, 5rem);
+  align-items: start;
+}
+
+.beastry-guide .guide-sidebar {
+  position: sticky;
+  top: 92px;
+}
+
+.beastry-guide .guide-sidebar li {
+  margin: 0;
+}
+
+.beastry-guide .guide-sidebar a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.beastry-guide .guide-sidebar a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .beastry-guide .guide-sidebar a:hover {
+    background: none;
+    color: var(--ink);
+  }
+}
+
+.beastry-guide .prose-doc {
+  max-width: 44rem;
+}
+
+.beastry-guide main .prose-doc h1 {
+  margin: 0 0 1rem;
+  font-size: var(--type-title);
+}
+
+.beastry-guide main .prose-doc h2 {
+  margin: 2rem 0 0.5rem;
+  font-size: var(--type-name);
+}
+
+.beastry-guide .prose-doc :is(p, li) {
+  margin-top: 0.65rem;
+  color: var(--ink);
+}
+
+.beastry-guide .prose-doc a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.beastry-guide .prose-doc table {
+  display: block;
+  overflow-x: auto;
+  font-size: 1rem;
+}
+
+.beastry-guide .prose-doc :is(th, td) {
+  padding: 0.65rem 1.5rem 0.65rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.beastry-guide .prose-doc th {
+  color: var(--muted);
+  font-size: var(--type-small);
+  font-weight: 400;
+}
+
+@container page (width <= 820px) {
+  .beastry-octoshot #faq > .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .beastry-guide main > .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .beastry-guide .guide-sidebar {
+    position: static;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .beastry-guide .guide-sidebar ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+  }
+}

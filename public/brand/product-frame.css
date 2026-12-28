@@ -1,43 +1,229 @@
-/* Shared intro frame for the product sites.
-   The works rail sits on the page: a short tick list of Beastry's own products,
-   plus a quiet mark back to the brand home. It does not restyle the product. */
+/* The shared look of every product page: ground, type, works rail, top bar, first screen,
+   mascot and facts, footer, and the intro pages for works that have no site of their own.
+   What one product page needs on top of this is in that product's own beastry.css.
 
-body.beastry-with-rail {
-  padding-left: 208px;
+   The colours and type steps are those of src/styles/global.css. Change them in both places.
+   Pages load this file with ?v=<hash>, written by scripts/product-pages.mjs. Run it after an edit:
+   /brand/* is cached for a week, so new styles need a new address. */
+
+@font-face {
+  font-family: 'Newsreader Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('/media/h/newsreader-latin-62981321.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
 }
 
+@font-face {
+  font-family: 'Outfit Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/media/h/outfit-latin-6c18d579.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+
+/* ------------------------------------------------------------------
+   Tokens. A product page names its colours in its own way (--bg, --fg2,
+   --ink-3, …). All of those names are set here, once, to the site's colours.
+   ------------------------------------------------------------------ */
+:root {
+  color-scheme: light dark;
+  scroll-padding-top: 92px;
+}
+
+body.beastry-with-rail {
+  /* As on the main site. Two products turn smoothing on, which made their text look thinner than the rest. */
+  -webkit-font-smoothing: auto;
+  --ground: #fff6ee;
+  --ink: #2a2421;
+  --muted: #6b625b;
+  --rule: #eadfd4;
+  --plate: #f9eadc;
+  --raised: #fffcf8;
+  --bar: color-mix(in srgb, var(--ground) 88%, transparent);
+
+  /* The work's own colour: filled in one place, its main button. */
+  --work: var(--beastry-bar, #6b625b);
+  --work-fill: var(--ink);
+  --work-on: var(--ground);
+  --work-ink: var(--ink);
+
+  --sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC',
+    'Source Han Sans SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+  --serif: var(--sans);
+  --heading-weight: 600;
+  --heading-track: 0em;
+  --heading-leading: 1.34;
+  --body-leading: 1.75;
+  --type-hero: clamp(2rem, 4.6cqi, 3.2rem);
+  --type-title: clamp(1.6rem, 2.9cqi, 2.15rem);
+  --type-name: 1.4rem;
+  --type-lede: 1.2rem;
+  --type-small: 0.9rem;
+
+  --gutter: 24px;
+  --page: min(1120px, 100% - 2 * var(--gutter));
+  --section-gap: clamp(4.5rem, 9cqi, 7.5rem);
+  --round: 20px;
+
+  /* Names used by the product pages. */
+  --bg: var(--ground);
+  --bg-alt: var(--ground);
+  --bg-2: var(--plate);
+  --tile: var(--plate);
+  --tile-on-alt: var(--plate);
+  --surface: var(--raised);
+  --fg: var(--ink);
+  --fg2: var(--muted);
+  --fg3: var(--muted);
+  --ink-2: var(--muted);
+  --ink-3: var(--muted);
+  --hair: var(--rule);
+  --line: var(--rule);
+  --line-2: var(--rule);
+  --link: var(--work-ink);
+  --focus: var(--work-ink);
+  --btn: var(--work-fill);
+  --btn-hover: var(--work-fill);
+  --accent-fill: var(--work-fill);
+  --accent-ink: var(--work-ink);
+  --font: var(--sans);
+  --font-display: var(--serif);
+
+  margin: 0;
+  padding-left: 208px;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: var(--body-leading);
+  letter-spacing: 0;
+}
+
+:root:lang(en) body.beastry-with-rail {
+  --sans: 'Outfit Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --serif: 'Newsreader Variable', 'Iowan Old Style', Palatino, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', serif;
+  --heading-weight: 500;
+  --heading-track: -0.022em;
+  --heading-leading: 1.12;
+  --body-leading: 1.58;
+  --type-hero: clamp(2.5rem, 5.4cqi, 3.9rem);
+  --type-title: clamp(1.85rem, 3.3cqi, 2.4rem);
+}
+
+:root:lang(zh-TW) body.beastry-with-rail {
+  --sans: -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Hiragino Sans CNS', 'Noto Sans CJK TC',
+    'Microsoft JhengHei', 'Segoe UI', sans-serif;
+}
+
+body.beastry-stow { --work-fill: #b3581a; --work-on: #fffaf6; --work-ink: #98490f; }
+body.beastry-mijiabar { --work-fill: #0a68cc; --work-on: #fffaf6; --work-ink: #0a5cb4; }
+body.beastry-octoshot { --work-fill: #c23030; --work-on: #fffaf6; --work-ink: #b02727; }
+
+@media (prefers-color-scheme: dark) {
+  body.beastry-with-rail {
+    --ground: #2a2421;
+    --ink: #fff6ee;
+    --muted: #c9bdb3;
+    --rule: #4a403a;
+    --plate: #362f2a;
+    --raised: #403732;
+  }
+
+  body.beastry-stow { --work-ink: #f0ab70; }
+  body.beastry-mijiabar { --work-ink: #8cc0ff; }
+  body.beastry-octoshot { --work-ink: #ff9d92; }
+}
+
+@media (max-width: 720px) {
+  body.beastry-with-rail { --gutter: 20px; }
+}
+
+/* The page column, not the window, decides how things are laid out: the rail takes 208px of it. */
+body.beastry-with-rail main {
+  container: page / inline-size;
+}
+
+body.beastry-with-rail .wrap {
+  box-sizing: border-box;
+  width: var(--page);
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+.beastry-skip {
+  position: fixed;
+  z-index: 100;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--ground);
+  text-decoration: none;
+  translate: 0 -200%;
+}
+
+.beastry-skip:focus {
+  translate: none;
+}
+
+body.beastry-with-rail :is(h1, h2) {
+  font-family: var(--serif);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-track);
+  line-height: var(--heading-leading);
+}
+
+/* Chinese headings break after punctuation or at a space, not inside a word. */
+:root:lang(zh) body.beastry-with-rail main :is(h1, h2) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+body.beastry-with-rail main h3 {
+  font-family: var(--sans);
+}
+
+body.beastry-with-rail main :focus-visible,
+.beastry-bar a:focus-visible,
+.beastry-bar summary:focus-visible,
+.beastry-foot a:focus-visible {
+  outline: 2px solid var(--work-ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ------------------------------------------------------------------
+   Works rail: a short tick list on the page, with the way back home.
+   ------------------------------------------------------------------ */
 .beastry-rail {
   --beastry-rail-tick: 16px;
-  --beastry-rail-icon: 28px;
   position: fixed;
   z-index: 60;
-  left: 0;
-  top: 0;
-  bottom: 0;
+  inset: 0 auto 0 0;
   width: 208px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 0;
   margin: 0;
-  padding: 1.2rem 0.85rem 1.4rem 0.9rem;
+  padding: 0 0.85rem 1.4rem 0.9rem;
   overflow: auto;
-  background: var(--bg, Canvas);
-  color: CanvasText;
-  border: 0;
-  box-shadow: none;
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--sans);
   letter-spacing: 0;
 }
 
 .beastry-rail a {
+  box-sizing: border-box;
   color: inherit;
   letter-spacing: 0;
-  text-decoration: none;
-}
-
-.beastry-rail a:hover {
   text-decoration: none;
 }
 
@@ -48,376 +234,602 @@ body.beastry-with-rail {
     translate 200ms cubic-bezier(0.4, 0, 0.2, 1),
     color 200ms cubic-bezier(0.4, 0, 0.2, 1),
     background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),
-    width 200ms cubic-bezier(0.4, 0, 0.2, 1),
-    height 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    width 200ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .beastry-rail a:focus-visible {
-  outline: 2px solid var(--beastry-bar, CanvasText);
-  outline-offset: 3px;
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
   border-radius: 8px;
 }
 
+/* As tall as the top bar, so the two logos sit on one line. */
 .beastry-home {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
-  width: max-content;
-  max-width: 100%;
-  margin: 0 0 1.15rem;
-  padding: 0.1rem 0.15rem;
-  border-radius: 8px;
-  color: color-mix(in srgb, CanvasText 68%, Canvas);
-  font-size: 0.82rem;
-  font-weight: 500;
-  line-height: 1.15;
+  gap: 0.6rem;
+  flex: none;
+  height: 68px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 .beastry-home img {
-  width: 26px;
-  height: 26px;
-  flex: 0 0 auto;
-  border-radius: 8px;
-  object-fit: cover;
-  background: transparent;
+  width: 40px;
+  height: 40px;
+  flex: none;
 }
 
 .beastry-home small {
   display: block;
-  margin-top: 0.08rem;
-  font-size: 0.68rem;
+  color: var(--muted);
+  font-size: 0.78rem;
   font-weight: 400;
-  letter-spacing: 0;
-  text-transform: none;
-  color: color-mix(in srgb, CanvasText 50%, Canvas);
 }
 
 .beastry-rail-label {
-  margin: 0 0 0.28rem;
+  margin: 0.6rem 0 0.2rem;
   padding-left: calc(var(--beastry-rail-tick) + 0.55rem);
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
   text-transform: none;
-  color: color-mix(in srgb, CanvasText 46%, Canvas);
 }
 
 .beastry-rail nav {
   display: flex;
   flex-direction: column;
-  gap: 0.05rem;
 }
 
 .beastry-rail nav a {
   display: grid;
-  grid-template-columns: var(--beastry-rail-tick) var(--beastry-rail-icon) minmax(0, 1fr);
+  grid-template-columns: var(--beastry-rail-tick) 28px minmax(0, 1fr);
   column-gap: 0.55rem;
   align-items: center;
-  min-height: 38px;
-  padding: 0.12rem 0.2rem 0.12rem 0;
-  border-radius: 8px;
-  color: color-mix(in srgb, CanvasText 76%, Canvas);
-  font-size: 0.9rem;
-  font-weight: 400;
-  line-height: 1.15;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.2;
 }
 
 .beastry-rail nav a::before {
   content: "";
   width: 10px;
   height: 1px;
-  justify-self: start;
-  border-radius: 1px;
-  background: color-mix(in srgb, CanvasText 28%, transparent);
+  background: color-mix(in srgb, var(--ink) 28%, transparent);
 }
 
 .beastry-rail nav a img {
-  width: var(--beastry-rail-icon);
-  height: var(--beastry-rail-icon);
+  width: 28px;
+  height: 28px;
   max-width: none;
-  flex: 0 0 auto;
   border-radius: 7px;
   object-fit: cover;
-  background: transparent;
-  box-shadow: 0 0 0 0.5px color-mix(in srgb, CanvasText 14%, transparent);
 }
 
 .beastry-rail nav a img.beastry-tool-icon {
   border-radius: 0;
   object-fit: contain;
-  box-shadow: none;
-  background: transparent;
 }
 
-.beastry-rail nav a[aria-current="page"] {
-  background: none;
-  box-shadow: none;
-  color: CanvasText;
-  font-weight: 700;
+.beastry-rail nav a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
 }
 
+.beastry-rail nav a[aria-current="true"]::before,
 .beastry-rail nav a[aria-current="page"]::before {
   width: var(--beastry-rail-tick);
-  height: 2.5px;
-  background: var(--beastry-bar, CanvasText);
+  height: 2px;
+  background: var(--beastry-bar, var(--ink));
 }
 
-.beastry-home:hover {
-  color: CanvasText;
-  translate: 1px 0;
-}
-
-.beastry-rail nav a:hover {
-  background: none;
-  color: CanvasText;
-  translate: 1px 0;
-  text-shadow: 0 0 0.45px currentColor;
-}
-
-.beastry-rail nav a:hover::before {
-  width: 12px;
-  height: 1.5px;
-  background: color-mix(in srgb, CanvasText 55%, transparent);
-}
-
-.beastry-rail nav a[aria-current="page"]:hover {
-  background: none;
-}
-
-.beastry-rail nav a[aria-current="page"]:hover::before {
-  width: var(--beastry-rail-tick);
-  height: 2.5px;
-  background: var(--beastry-bar, CanvasText);
+@media (hover: hover) and (pointer: fine) {
+  .beastry-home:hover,
+  .beastry-rail nav a:hover {
+    color: var(--ink);
+    translate: 1px 0;
+  }
 }
 
 @media (prefers-contrast: more) {
   .beastry-rail nav a::before {
-    height: 1.5px;
-    background: color-mix(in srgb, CanvasText 62%, transparent);
-  }
-
-  .beastry-rail nav a[aria-current="page"]::before {
-    height: 3px;
+    background: var(--ink);
   }
 }
 
-.beastry-intro {
+/* ------------------------------------------------------------------
+   Top bar: the same on every product page.
+   ------------------------------------------------------------------ */
+.beastry-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bar);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.beastry-bar-in {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: var(--page);
+  height: 68px;
   margin-inline: auto;
-  max-width: 980px;
 }
 
-.beastry-identity {
-  text-align: center;
+.beastry-bar a,
+.beastry-bar summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-.beastry-identity picture,
-.beastry-identity .brand-mark,
-.beastry-identity h1 {
-  margin-inline: auto;
+.beastry-bar .beastry-bar-name {
+  gap: 0.6rem;
+  margin-right: auto;
+  font-size: 1.15rem;
+  font-weight: 600;
 }
 
-.beastry-identity picture,
-.beastry-identity .brand-mark {
+.beastry-bar-name img {
   display: block;
-  width: max-content;
-  max-width: 100%;
+  width: 28px;
+  height: 28px;
 }
 
-.beastry-identity .beastry-icon,
-.beastry-identity .hero-icon {
-  display: block;
-  width: 112px;
-  height: 112px;
-  margin: 0 auto 0.35rem;
-  border-radius: 26px;
-  object-fit: cover;
+.beastry-bar-links,
+.beastry-bar-langs {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 1.7vw, 1.6rem);
 }
 
-.beastry-identity .beastry-icon.beastry-tool-icon {
-  border-radius: 0;
-  object-fit: contain;
-  background: transparent;
+.beastry-bar-links a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.5em;
 }
 
-.beastry-name {
+.beastry-bar-langs {
+  margin-left: clamp(1rem, 1.7vw, 1.6rem);
+}
+
+.beastry-bar-langs a {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.beastry-bar .beastry-bar-get {
+  margin-left: clamp(1rem, 1.7vw, 1.6rem);
+  color: var(--work-ink);
+  font-weight: 600;
+}
+
+.beastry-bar-menu {
+  display: none;
+}
+
+.beastry-bar-menu summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.beastry-bar-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .beastry-bar-links a:hover,
+  .beastry-bar-langs a:hover,
+  .beastry-bar-get:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.5em;
+  }
+
+  .beastry-bar-langs a:hover {
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 860px) {
+  .beastry-bar:not(.beastry-bar-plain) .beastry-bar-links,
+  .beastry-bar:not(.beastry-bar-plain) .beastry-bar-langs {
+    display: none;
+  }
+
+  .beastry-bar-menu {
+    display: block;
+    margin-left: 1.4rem;
+  }
+
+  .beastry-bar-menu[open] > div {
+    position: absolute;
+    inset: 100% calc(-1 * var(--gutter)) auto;
+    display: flex;
+    flex-direction: column;
+    padding: 0.2rem var(--gutter) 0.9rem;
+    background: var(--ground);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .beastry-bar-menu > div a + a {
+    border-top: 1px solid var(--rule);
+  }
+}
+
+/* ------------------------------------------------------------------
+   First screen: the headline, one sentence beside the button, then the picture.
+   ------------------------------------------------------------------ */
+body.beastry-with-rail main h1 {
   margin: 0;
-  font-size: 1.35rem;
-  font-weight: 650;
+  max-width: 18em;
+  font-size: var(--type-hero);
+  text-align: left;
+  text-wrap: balance;
+}
+
+body.beastry-with-rail main h2 {
+  font-size: var(--type-title);
+}
+
+.beastry-hero {
+  padding: clamp(2.2rem, 5cqi, 4.2rem) 0 0;
+}
+
+.beastry-hero-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem clamp(2rem, 6cqi, 5rem);
+  align-items: start;
+  margin-top: clamp(1.2rem, 2.2cqi, 1.8rem);
+}
+
+.beastry-lede {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--type-lede);
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.beastry-get {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
 }
 
 .beastry-meta {
-  margin: 0.7rem auto 0;
-  max-width: 36rem;
-  color: color-mix(in srgb, CanvasText 68%, Canvas);
-  font-size: 0.92rem;
+  margin: 0.9rem 0 0;
+  color: var(--muted);
+  font-size: var(--type-small);
+  font-variant-numeric: tabular-nums;
 }
 
-.beastry-character {
-  display: flex;
-  justify-content: center;
-  margin-top: 1.6rem;
-}
-
-.beastry-character > * {
-  width: min(100%, 340px);
-}
-
-.beastry-character > .beastry-mascot-card {
-  width: min(100%, 560px);
-  display: grid;
-  grid-template-columns: 148px minmax(0, 1fr);
-  gap: 0.85rem 1.15rem;
+.beastry-btn,
+body.beastry-with-rail main .btn {
+  display: inline-flex;
   align-items: center;
-  margin: 0;
-  padding: 1rem 1.05rem 1.1rem;
-  border: 1px solid color-mix(in srgb, CanvasText 14%, transparent);
-  border-radius: 18px;
-  background: color-mix(in srgb, Canvas 94%, CanvasText 6%);
-  color: CanvasText;
-  text-align: start;
+  justify-content: center;
+  box-sizing: border-box;
+  height: auto;
+  min-height: 48px;
+  padding: 0.45rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--work-fill);
+  color: var(--work-on);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: none;
+  transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1), background-color 200ms ease;
 }
 
-.beastry-mascot-card img {
-  width: 148px;
+.beastry-btn:active,
+body.beastry-with-rail main .btn:active {
+  transform: scale(0.97);
+}
+
+.beastry-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--work-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .beastry-btn:hover,
+  body.beastry-with-rail main .btn:hover {
+    background: color-mix(in srgb, var(--work-fill) 88%, var(--ink));
+    transform: translateY(-2px);
+  }
+
+  .beastry-link:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+.beastry-stage {
+  margin: clamp(2rem, 4.4cqi, 3.6rem) 0 0;
+  overflow: hidden;
+  border-radius: var(--round);
+  background: var(--plate);
+}
+
+.beastry-stage img {
+  display: block;
+  width: 100%;
   height: auto;
 }
 
-.beastry-mascot-card p,
-.beastry-mascot-card h2 {
-  margin: 0;
+@container page (width <= 820px) {
+  .beastry-hero-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
-.beastry-mascot-card .beastry-mascot-kicker {
-  font-size: 0.75rem;
-  font-weight: 600;
-  opacity: 0.62;
+/* ------------------------------------------------------------------
+   Mascot and facts: one band under the first picture, held by two hairlines.
+   ------------------------------------------------------------------ */
+.beastry-about {
+  padding: clamp(2.2rem, 4.4cqi, 3.6rem) 0 var(--section-gap);
 }
 
-.beastry-mascot-card h2 {
-  margin-top: 0.15rem;
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
-.beastry-mascot-card .beastry-mascot-name {
-  margin-top: 0.15rem;
-  font-size: 0.95rem;
-}
-
-.beastry-mascot-card dl {
-  margin: 0.75rem 0 0;
-}
-
-.beastry-mascot-card dl > div + div {
-  margin-top: 0.65rem;
-}
-
-.beastry-mascot-card dt {
-  font-size: 0.75rem;
-  font-weight: 600;
-  opacity: 0.62;
-}
-
-.beastry-mascot-card dd {
-  margin: 0.12rem 0 0;
-  font-size: 0.95rem;
-  font-weight: 600;
-}
-
-.beastry-intro-body {
+.beastry-about-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(220px, 300px);
-  gap: 1.4rem 2rem;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 2rem clamp(2rem, 6cqi, 5rem);
   align-items: start;
-  margin-top: 1.6rem;
-  text-align: start;
+  padding-block: clamp(1.6rem, 2.8cqi, 2.2rem);
+  border-block: 1px solid var(--rule);
 }
 
-.beastry-details {
+.beastry-mascot-card {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
   margin: 0;
-  padding: 1rem 1.05rem 1.1rem;
-  border: 1px solid color-mix(in srgb, CanvasText 14%, transparent);
-  border-radius: 18px;
-  background: color-mix(in srgb, Canvas 94%, CanvasText 6%);
-  color: CanvasText;
 }
 
-.beastry-details h2 {
-  margin: 0 0 0.7rem;
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0;
+.beastry-mascot-card:not(:has(img)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.beastry-mascot-card img {
+  display: block;
+  width: 124px;
+  height: auto;
+}
+
+body.beastry-with-rail main .beastry-about h2 {
+  margin: 0;
+  font-size: var(--type-name);
+  text-align: left;
+}
+
+.beastry-mascot-line,
+.beastry-mascot-note {
+  margin: 0.45rem 0 0;
+  max-width: 30rem;
+  text-wrap: pretty;
+}
+
+.beastry-mascot-note {
+  color: var(--muted);
+  font-size: var(--type-small);
+  line-height: 1.6;
 }
 
 .beastry-details dl {
-  margin: 0;
-}
-
-.beastry-details dl > div + div {
-  margin-top: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.5rem;
+  margin: 0.9rem 0 0;
 }
 
 .beastry-details dt {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  opacity: 0.62;
+  color: var(--muted);
+  font-size: var(--type-small);
+  font-weight: 400;
+  line-height: 1.4;
 }
 
 .beastry-details dd {
-  margin: 0.12rem 0 0;
-  font-size: 0.95rem;
-  font-weight: 600;
+  margin: 0.1rem 0 0;
+  line-height: 1.5;
 }
 
-.beastry-details a {
+.beastry-details .beastry-wide {
+  grid-column: 1 / -1;
+}
+
+.beastry-details dd a {
   color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
 }
 
 .beastry-details-links {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.45rem;
-  margin-top: 0.95rem;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-top: 0.5rem;
 }
 
 .beastry-details-links a {
-  font-weight: 650;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-
-.beastry-details-links a {
-  transition: translate 200ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.beastry-details-links a:hover {
-  translate: 0 -1px;
-  text-decoration: underline;
-}
-
-.stow-lang {
   display: inline-flex;
   align-items: center;
-  gap: 0.15rem;
-  margin-right: 0.35rem;
+  min-height: 44px;
+  color: var(--work-ink);
+  font-size: var(--type-small);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
 }
 
-.stow-lang a {
-  min-height: 32px;
-  padding: 0.2rem 0.45rem;
-  border-radius: 999px;
-  color: inherit;
-  font-size: 0.82rem;
+@container page (width <= 820px) {
+  .beastry-about-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container page (width <= 520px) {
+  .beastry-mascot-card {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 1.1rem;
+    align-items: start;
+  }
+
+  .beastry-mascot-card img {
+    width: 88px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Footer.
+   ------------------------------------------------------------------ */
+.beastry-foot {
+  padding: 0 0 3rem;
+  background: none;
+  color: var(--muted);
+  font-size: var(--type-small);
+  line-height: 1.6;
+}
+
+.beastry-foot-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.75rem 3rem;
+  width: var(--page);
+  margin-inline: auto;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--rule);
+}
+
+.beastry-foot p {
+  max-width: 40rem;
+  margin: 0.3rem 0 0;
+}
+
+.beastry-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
   text-decoration: none;
 }
 
-.stow-lang a[aria-current='page'] {
-  background: color-mix(in srgb, var(--accent, #d97b2b) 18%, transparent);
+.beastry-foot .beastry-foot-home {
+  gap: 0.6rem;
+  color: var(--ink);
+  font-weight: 500;
 }
 
+.beastry-foot-home img {
+  width: 28px;
+  height: 28px;
+}
+
+.beastry-foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.4rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .beastry-foot a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Intro pages, for works without a site or a download of their own.
+   ------------------------------------------------------------------ */
+body.beastry-dev {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
+}
+
+body.beastry-dev main {
+  flex: 1 0 auto;
+}
+
+.beastry-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2rem clamp(2rem, 6cqi, 5rem);
+  align-items: center;
+}
+
+.beastry-intro .beastry-status {
+  margin: 0 0 0.9rem;
+  color: var(--muted);
+  font-size: var(--type-small);
+}
+
+.beastry-intro .beastry-lede {
+  margin-top: 1.25rem;
+}
+
+.beastry-intro .beastry-get {
+  margin-top: 1.75rem;
+}
+
+.beastry-intro > img {
+  display: block;
+  width: clamp(200px, 26cqi, 280px);
+  height: auto;
+}
+
+@container page (width <= 760px) {
+  .beastry-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .beastry-intro > img {
+    order: -1;
+    width: 148px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Narrow windows: the rail becomes one row above the page.
+   ------------------------------------------------------------------ */
 @media (max-width: 1160px) {
   body.beastry-with-rail {
     padding-left: 0;
@@ -425,54 +837,41 @@ body.beastry-with-rail {
 
   .beastry-rail {
     position: relative;
-    top: auto;
-    right: auto;
-    bottom: auto;
-    left: auto;
+    inset: auto;
     width: auto;
-    height: auto;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas:
-      "home home"
-      "label nav";
+    flex-direction: row;
     align-items: center;
-    column-gap: 0.75rem;
-    row-gap: 0.15rem;
-    padding: 0.7rem 0.95rem 0.55rem;
-    overflow: visible;
-    border-bottom: 1px solid color-mix(in srgb, CanvasText 10%, transparent);
+    gap: 1rem;
+    padding: 0 0 0 max(var(--gutter), (100% - 1120px) / 2);
+    overflow: hidden;
+    border-bottom: 1px solid var(--rule);
   }
 
   .beastry-home {
-    grid-area: home;
-    margin: 0;
-    padding: 0;
-    border: 0;
+    height: 60px;
   }
 
-  .beastry-home small {
-    display: block;
+  .beastry-home img {
+    width: 36px;
+    height: 36px;
   }
 
+  .beastry-home small,
   .beastry-rail-label {
-    grid-area: label;
-    margin: 0;
-    padding: 0;
-    white-space: nowrap;
+    display: none;
   }
 
   .beastry-rail nav {
-    grid-area: nav;
+    flex: 1;
     flex-direction: row;
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 0.1rem;
+    gap: 1.15rem;
     min-width: 0;
+    padding: 0 var(--gutter) 0 0.25rem;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
-    padding-block: 3px;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
   }
 
   .beastry-rail nav::-webkit-scrollbar {
@@ -480,222 +879,67 @@ body.beastry-with-rail {
   }
 
   .beastry-rail nav a {
-    flex: 0 0 auto;
-    min-height: 36px;
-    padding-right: 0.4rem;
+    display: flex;
+    flex: none;
+    gap: 0.45rem;
+    position: relative;
+    min-height: 60px;
+  }
+
+  .beastry-rail nav a img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .beastry-rail nav a::before {
+    position: absolute;
+    inset: auto 0 0;
+    width: auto;
+    background: none;
+  }
+
+  .beastry-rail nav a[aria-current="page"]::before,
+  .beastry-rail nav a[aria-current="true"]::before {
+    width: auto;
   }
 }
 
-@media (max-width: 900px) {
-  .beastry-intro-body {
-    grid-template-columns: 1fr;
+/* A phone shows the mark alone; its name stays for screen readers. */
+@media (max-width: 560px) {
+  .beastry-home span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
-}
-
-.beastry-quip {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  width: min(920px, calc(100% - 2.4rem));
-  margin: 0.2rem auto 1.4rem;
-  padding: 0.75rem 1rem;
-  border-radius: 18px;
-  background: color-mix(in srgb, var(--beastry-bar, CanvasText) 14%, Canvas);
-  color: CanvasText;
-}
-
-.beastry-quip img {
-  width: 72px;
-  height: auto;
-  flex: none;
-}
-
-.beastry-quip p {
-  margin: 0;
-  font-size: 1.05rem;
-  font-weight: 650;
-}
-
-body.beastry-dev {
-  margin: 0;
-  background: Canvas;
-  color: CanvasText;
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
-  line-height: 1.55;
-}
-
-body.beastry-dev main {
-  padding: 2.2rem 0 3.2rem;
-}
-
-body.beastry-dev .wrap {
-  width: min(920px, calc(100% - 2.4rem));
-  margin-inline: auto;
-}
-
-body.beastry-dev h1 {
-  margin: 0.35rem auto 0;
-  max-width: 14em;
-  font-size: clamp(1.8rem, 4vw, 2.7rem);
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-}
-
-body.beastry-dev .lede {
-  margin: 0 0 0.75rem;
-  font-size: 1.05rem;
-}
-
-body.beastry-dev .beastry-btn {
-  display: inline-block;
-  margin-top: 0.35rem;
-  padding: 0.55rem 0.95rem;
-  border-radius: 999px;
-  background: var(--beastry-bar, CanvasText);
-  color: Canvas;
-  font-weight: 650;
-  text-decoration: none;
-}
-
-body.beastry-dev .beastry-dev-section {
-  margin-top: 0.6rem;
-}
-
-body.beastry-dev .beastry-dev-section h2 {
-  margin: 0 0 0.35rem;
-  font-size: 1.2rem;
-}
-
-body.beastry-dev .beastry-dev-section p {
-  margin: 0 0 0.7rem;
-}
-
-@media (max-width: 640px) {
-  .beastry-character > .beastry-mascot-card {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
-  }
-}
-
-@media (max-width: 640px) {
-  .beastry-rail {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "home"
-      "label"
-      "nav";
-    row-gap: 0.2rem;
-    padding-inline: 0.8rem;
-  }
-
-  .beastry-rail-label {
-    justify-self: start;
-    margin: 0.2rem 0 0;
-    padding-left: 0;
-  }
-
-  .beastry-rail nav a {
-    column-gap: 0.45rem;
-    padding-right: 0.2rem;
-  }
-}
-
-/* Quiet hover on product screenshots and the main actions.
-   The product pages keep their own color. This only moves them. */
-body .btn,
-body .btn-sm,
-body .download-btn {
-  transition:
-    transform 250ms cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1),
-    background-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-body .stage.stage-shot img,
-body .tour-frame img,
-body .shot img,
-body .shot-frame img,
-body .hero-desk img {
-  transform-origin: center;
-  transition: transform 400ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-body .stage.stage-shot,
-body .tour-frame,
-body .shot,
-body .shot-frame,
-body .hero-desk {
-  overflow: hidden;
-}
-
-body .btn:hover,
-body .btn-sm:hover,
-body .download-btn:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 8px 18px rgba(42, 36, 33, 0.12);
-}
-
-body .stage.stage-shot:hover img,
-body .tour-frame:hover img,
-body .shot:hover img,
-body .shot-frame:hover img,
-body .hero-desk:hover img {
-  transform: scale(1.05);
-}
-
-body .btn:active,
-body .btn-sm:active,
-body .download-btn:active {
-  transform: translateY(0) scale(0.98);
-}
-
-body .stage.stage-shot:active img,
-body .tour-frame:active img,
-body .shot:active img,
-body .shot-frame:active img,
-body .hero-desk:active img {
-  transform: scale(0.95);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .beastry-home,
   .beastry-rail nav a,
   .beastry-rail nav a::before,
-  .beastry-details-links a,
-  body .btn,
-  body .btn-sm,
-  body .download-btn,
-  body .stage.stage-shot img,
-  body .tour-frame img,
-  body .shot img,
-  body .shot-frame img,
-  body .hero-desk img {
+  .beastry-btn,
+  body.beastry-with-rail main .btn {
     transition: none;
   }
 
   .beastry-home:hover,
   .beastry-rail nav a:hover,
-  .beastry-details-links a:hover,
-  body .btn:hover,
-  body .btn:active,
-  body .btn-sm:hover,
-  body .btn-sm:active,
-  body .download-btn:hover,
-  body .download-btn:active,
-  body .stage.stage-shot:hover img,
-  body .stage.stage-shot:active img,
-  body .tour-frame:hover img,
-  body .tour-frame:active img,
-  body .shot:hover img,
-  body .shot:active img,
-  body .shot-frame:hover img,
-  body .shot-frame:active img,
-  body .hero-desk:hover img,
-  body .hero-desk:active img {
+  .beastry-btn:hover,
+  .beastry-btn:active,
+  body.beastry-with-rail main .btn:hover,
+  body.beastry-with-rail main .btn:active {
     transform: none;
     translate: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .beastry-bar {
+    background: var(--ground);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }

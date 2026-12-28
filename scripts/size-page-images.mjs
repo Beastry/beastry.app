@@ -66,6 +66,9 @@ for (const [id, from] of icons) {
 }
 for (const [id, from] of mascots) {
   await sizes(id, from, [72, 144, 148, 296], { lossless: true });
+  // The intro pages show the drawing at up to 280px, so this is its 2x copy.
+  made[id][560] = await publish(from, 560, { stem: id, lossless: false });
+  console.log(made[id][560].url, made[id][560].bytes);
 }
 await sizes('mijiabar-icon', 'public/mijiabar/assets/icon.png', [28, 56, 96, 192, 112, 224], { lossless: true });
 await sizes('octoshot-icon', 'public/octoshot/brand/icon-512.png', [28, 56, 72, 88, 112, 144, 168, 176, 336], { lossless: true });

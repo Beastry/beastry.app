@@ -1,20 +1,37 @@
 <!DOCTYPE html>
+<!-- Written by scripts/product-pages.mjs. Edit src/data/site.ts or src/data/product-pages.ts, then run it again. -->
 <html lang="zh-CN">
 <head>
-  <link rel="alternate" hreflang="zh-Hans" href="https://beastry.app/zh/letterbee/">
-  <link rel="alternate" hreflang="en" href="https://beastry.app/en/letterbee/">
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LetterBee · 纸短情长</title>
-  <meta name="description" content="LetterBee 还在开发。慢信：写信、寄出、按路程等待、再拆开。没有安装包。">
-  <link rel="icon" href="/media/h/letterbee-icon-32-346cc8d9.png">
-  <link rel="stylesheet" href="/brand/product-frame.css">
-  <script src="/brand/product-frame.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LetterBee：一款写信的网页应用，信要过一阵才会送到</title>
+<meta name="description" content="一款写信的网页应用，信要过一阵才会送到。写信、寄出、按距离等待，再拆信。它故意不快。">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fff6ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2421" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://beastry.app/zh/letterbee/">
+<link rel="alternate" hreflang="zh-Hans" href="https://beastry.app/zh/letterbee/">
+<link rel="alternate" hreflang="en" href="https://beastry.app/en/letterbee/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beastry">
+<meta property="og:title" content="LetterBee：一款写信的网页应用，信要过一阵才会送到">
+<meta property="og:description" content="写信、寄出、按距离等待，再拆信。它故意不快。">
+<meta property="og:url" content="https://beastry.app/zh/letterbee/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://beastry.app/media/h/beastry-share-1200-dca22d67.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/media/h/letterbee-icon-32-346cc8d9.png">
+<link rel="stylesheet" href="/brand/product-frame.css?v=adad9617">
+<script src="/brand/product-theme.js?v=30548c93"></script>
+<script src="/brand/product-frame.js?v=33ddd473" defer></script>
 </head>
 <body class="beastry-with-rail beastry-dev" style="--beastry-bar:#E0A020">
-<aside class="beastry-rail" aria-label="Beastry works">
+<a class="beastry-skip" href="#main">跳到正文</a>
+<aside class="beastry-rail" aria-label="Beastry 的作品">
   <a class="beastry-home" href="/zh">
-    <img src="/brand/mark-64.webp" alt="" width="26" height="26">
+    <img src="/media/h/beastry-round-40-9270773b.webp" srcset="/media/h/beastry-round-40-9270773b.webp 1x, /media/h/beastry-round-80-7fc3cad8.webp 2x" alt="" width="40" height="40">
     <span>Beastry<small>回首页</small></span>
   </a>
   <p class="beastry-rail-label">作品</p>
@@ -30,66 +47,54 @@
     <a href="/jiyi-mianbao/"><img class="beastry-tool-icon" src="/media/h/jiyi-icon-28-c122523f.webp" srcset="/media/h/jiyi-icon-28-c122523f.webp 1x, /media/h/jiyi-icon-56-53abaa4f.webp 2x" alt="" width="28" height="28">记忆面包</a>
   </nav>
 </aside>
-<main>
-  <section>
+<header class="beastry-bar beastry-bar-plain" id="nav">
+  <div class="beastry-bar-in">
+    <a class="beastry-bar-name" href="/zh/letterbee/"><img class="beastry-tool-icon" src="/media/h/letterbee-icon-28-1640d53c.webp" srcset="/media/h/letterbee-icon-28-1640d53c.webp 1x, /media/h/letterbee-icon-56-4ec79a1e.webp 2x" alt="" width="28" height="28">LetterBee</a>
+    <nav class="beastry-bar-langs" aria-label="语言"><a lang="en" hreflang="en" href="/en/letterbee/">English</a></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="beastry-hero">
     <div class="wrap beastry-intro">
-      <div class="beastry-identity">
-        <img class="beastry-icon beastry-tool-icon" src="/media/h/letterbee-icon-112-efe97d9c.webp" srcset="/media/h/letterbee-icon-112-efe97d9c.webp 1x, /media/h/letterbee-icon-224-e62e0e43.webp 2x" width="112" height="112" alt="LetterBee 的信封标志，本站预览">
-        <p class="beastry-name">LetterBee · 纸短情长</p>
-        <h1>信会到的，慢慢等。</h1>
-        <p class="beastry-meta" lang="en">It’ll arrive. Take the slow way.</p>
-        <p class="beastry-meta">开发中 · In development · 没有安装包 · No installer</p>
-      </div>
-      <div class="beastry-intro-body">
-        <div class="beastry-copy">
-          <p class="lede">我是 LetterBee 的蜜蜂。写信、寄出、按路程等一等、再拆开。慢，是这封信的一部分。</p>
-          <p class="lede" lang="en">I’m LetterBee’s bee. Write, send, wait the distance, then open it. The wait is part of the letter.</p>
-          <p><a class="beastry-btn" href="https://github.com/Beastry/LetterBee">GitHub</a></p>
+      <div>
+        <p class="beastry-status">LetterBee · 纸短情长<br>开发中，还没有发布版本</p>
+        <h1>一款写信的网页应用，信要过一阵才会送到。</h1>
+        <p class="beastry-lede">写信、寄出、按距离等待，再拆信。它故意不快。</p>
+        <div class="beastry-get">
+          <a class="beastry-btn" href="https://github.com/Beastry/LetterBee">在 GitHub 上查看</a>
+          <a class="beastry-link" href="https://github.com/Beastry/LetterBee/blob/main/docs/development-plan.md">开发规划</a>
         </div>
-        <aside class="beastry-details" aria-labelledby="letterbee-details-title">
-          <h2 id="letterbee-details-title">说明 · Details</h2>
-          <dl>
-              <div><dt>状态 · Status</dt><dd>开发中。没有 GitHub Release，这一页不提供下载。</dd></div>
-              <div><dt>形态 · Form</dt><dd>Web</dd></div>
-              <div><dt>依据 · Source</dt><dd>开发规划写的是先做能内测的 Web App。</dd></div>
-          </dl>
-          <div class="beastry-details-links">
-            <a href="https://github.com/Beastry/LetterBee">GitHub</a>
-            <a href="https://github.com/Beastry/LetterBee/blob/main/docs/development-plan.md">开发规划 · Development plan</a>
-            <a href="/en">English home</a>
-          </div>
-        </aside>
       </div>
-      <div class="beastry-character">
-        <aside class="beastry-mascot-card" aria-labelledby="letterbee-mascot-title">
-          <img src="/media/h/letterbee-148-dea5e38c.webp" srcset="/media/h/letterbee-148-dea5e38c.webp 1x, /media/h/letterbee-296-590b11ab.webp 2x" width="148" height="148" alt="LetterBee 的蜜蜂，抱着一封信">
-          <div>
-            <p class="beastry-mascot-kicker">角色卡 · Character card</p>
-            <h2 id="letterbee-mascot-title">LetterBee 的蜜蜂</h2>
-            <p class="beastry-mascot-name" lang="en">LetterBee’s bee</p>
-            <dl>
-              <div><dt>物种 · Species</dt><dd>蜜蜂 · Honeybee</dd></div>
-              <div><dt>性格 · Personality</dt><dd>耐心、不赶、温和。等待本身就值得。 Patient, unhurried, and gentle. Waiting is part of the point.</dd></div>
-              <div><dt>口头禅 · Catchphrase</dt><dd>「信会到的，慢慢等。」 “It’ll arrive. Take the slow way.”</dd></div>
-              <div><dt>角色 · Role</dt><dd>慢信的同伴：写信、寄出、等待、拆开。 Slow-mail companion for write, send, wait, and open.</dd></div>
-              <div><dt>它做什么 · What it does</dt><dd>Web 端慢通讯。把写信、寄出、按距离等待、再拆信做成一件完整的事。 A web app for writing, sending, waiting, and opening letters.</dd></div>
-            </dl>
-          </div>
-        </aside>
-      </div>
+      <img src="/media/h/letterbee-296-590b11ab.webp" srcset="/media/h/letterbee-296-590b11ab.webp 1x, /media/h/letterbee-560-c93c0b75.webp 2x" width="296" height="296" alt="LetterBee 的蜜蜂，抱着一封信">
     </div>
   </section>
-  <section class="beastry-dev-section">
-    <div class="wrap">
-      <aside class="beastry-quip">
-        <img src="/media/h/letterbee-72-bc6c0951.webp" srcset="/media/h/letterbee-72-bc6c0951.webp 1x, /media/h/letterbee-144-1ce15f58.webp 2x" width="88" height="88" alt="">
-        <p><span lang="zh-Hans">信会到的，慢慢等。</span> <span lang="en">It’ll arrive. Take the slow way.</span></p>
-      </aside>
-      <h2>仓库里写到的</h2>
-      <p>开发规划的目标是先做出能内测的 Web App。这一页没有安装包，也不写还没发布的版本号。</p>
-      <p lang="en">The development plan aims at an internal-test web app first. This page has no installer and no version number that has not been released.</p>
+  <section class="beastry-about">
+    <div class="wrap beastry-about-grid">
+      <div class="beastry-mascot-card">
+        <div>
+          <h2>LetterBee 的蜜蜂</h2>
+          <p class="beastry-mascot-line">「信会到的，慢慢等。」</p>
+          <p class="beastry-mascot-note">耐心、温和、不赶时间。它觉得等待也是信的一部分。</p>
+        </div>
+      </div>
+      <div class="beastry-details">
+        <h2>现在的情况</h2>
+        <dl>
+          <div><dt>平台</dt><dd>网页</dd></div>
+          <div><dt>下一步</dt><dd><a href="https://github.com/Beastry/LetterBee/blob/main/docs/development-plan.md">先做一个能内测的网页版</a></dd></div>
+        </dl>
+      </div>
     </div>
   </section>
 </main>
+<footer class="beastry-foot">
+  <div class="beastry-foot-in">
+    <div>
+      <a class="beastry-foot-home" href="/zh"><img src="/media/h/beastry-round-40-9270773b.webp" srcset="/media/h/beastry-round-40-9270773b.webp 1x, /media/h/beastry-round-80-7fc3cad8.webp 2x" alt="" width="28" height="28" loading="lazy">Beastry 的作品</a>
+      <p>页面上的插画和小标志是为本站画的，不是应用图标。</p>
+    </div>
+    <nav aria-label="页脚"><a href="/zh/projects">全部作品</a><a href="https://github.com/Beastry/LetterBee/issues/new?title=Bug%3A%20">反馈问题</a><a href="https://github.com/Beastry/LetterBee/issues/new?title=Suggestion%3A%20">提建议</a></nav>
+  </div>
+</footer>
 </body>
 </html>

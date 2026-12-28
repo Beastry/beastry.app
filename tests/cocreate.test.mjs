@@ -210,8 +210,10 @@ test('the community page does not store votes or ship sample issues', () => {
   assert.match(page, /href="\/llms\.txt"/);
   assert.match(page, /阅读 https:\/\/beastry\.app\/llms\.txt，从这一页还开着的条目开始。/);
   assert.match(page, /Read https:\/\/beastry\.app\/llms\.txt and start from an open item on the Take part page\./);
-  assert.match(page, /有一些事还开着/);
-  assert.match(page, /Some things are still open/);
+  // The heading matches the menu, and the introduction says what a visitor can do and needs.
+  assert.match(page, /<h1><span lang="zh-Hans">参与<\/span><span lang="en">Take part<\/span><\/h1>/);
+  assert.match(page, /需要一个 GitHub 账号/);
+  assert.match(page, /you need a GitHub account/);
   assert.match(page, /不决定优先级/);
   assert.match(page, /does not set priority/);
   assert.match(page, /不是把它收成正式品牌资产/);

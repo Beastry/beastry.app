@@ -1,0 +1,37 @@
+---
+import { brand } from '../data/brand-urls';
+
+/**
+ * The full Beastry logo. Light and dark pages get the same drawing at the same size and place;
+ * only the lettering changes from charcoal to cream. The hidden copy is never downloaded or read out.
+ */
+interface Props {
+  class?: string;
+  alt: string;
+  sizes: string;
+}
+
+const { class: className, alt, sizes } = Astro.props;
+const versions = [
+  { name: 'on-light', small: brand.lockup420, large: brand.lockup840 },
+  { name: 'on-dark', small: brand.lockupDark420, large: brand.lockupDark840 },
+];
+---
+
+<span class:list={['lockup', className]}>
+  {
+    versions.map((version) => (
+      <img
+        class={version.name}
+        src={version.small}
+        srcset={`${version.small} 420w, ${version.large} 840w`}
+        sizes={sizes}
+        width={brand.lockupWidth}
+        height={brand.lockupHeight}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+      />
+    ))
+  }
+</span>
