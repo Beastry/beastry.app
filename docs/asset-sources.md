@@ -37,13 +37,13 @@ The version, date, and filename in the table are what the page shows until the b
 
 | Product | Words on the page | Published |
 | --- | --- | --- |
-| Stow | [Stow-0.1.26.dmg](https://github.com/Beastry/stow/releases/download/v0.1.26/Stow-0.1.26.dmg) | 2026-12-27 |
+| Stow | [Stow-0.1.27.dmg](https://github.com/Beastry/stow/releases/download/v0.1.27/Stow-0.1.27.dmg) | 2026-12-28 |
 | MijiaBar | [MijiaBar-0.1.16.dmg](https://github.com/Beastry/MijiaBar/releases/download/v0.1.16/MijiaBar-0.1.16.dmg) | 2026-11-11 |
 | Octoshot | [Octoshot-v0.3.3-macOS.dmg](https://github.com/Beastry/Octoshot/releases/download/v0.3.3/Octoshot-v0.3.3-macOS.dmg) | 2026-11-14 |
 
-Stow’s own page, the MijiaBar pages, and the Octoshot pages use the same fixed addresses. Their scripts can still replace a button with the direct file after `releases/latest` loads. MijiaBar v0.1.16 and Octoshot v0.3.3 were still the latest non-draft releases on 2026-12-26. Stow’s page text names 0.1.26 until that script runs.
+Stow’s own page, the MijiaBar pages, and the Octoshot pages use the same fixed addresses. Their scripts can still replace a button with the direct file after `releases/latest` loads. MijiaBar v0.1.16 and Octoshot v0.3.3 were still the latest non-draft releases on 2026-12-26. Stow’s page text names 0.1.27 until that script runs.
 
-Requirements and install lines are copied from the Stow README, the MijiaBar README, the Octoshot getting-started page, and the Octoshot README. The Homebrew line is the Stow README command; the cask at [Beastry/homebrew-tap `Casks/stow.rb`](https://github.com/Beastry/homebrew-tap/blob/main/Casks/stow.rb) was version 0.1.26 and `depends_on macos: :tahoe` on 2026-12-27.
+Requirements and install lines are copied from the Stow README, the MijiaBar README, the Octoshot getting-started page, and the Octoshot README. The Homebrew line is the Stow README command; the cask at [Beastry/homebrew-tap `Casks/stow.rb`](https://github.com/Beastry/homebrew-tap/blob/main/Casks/stow.rb) was version 0.1.27 and `depends_on macos: :tahoe` on 2026-12-29.
 
 ## Pull request 3
 
@@ -101,12 +101,12 @@ Every product page now has the same ground, type, works rail, top bar, first scr
 - `public/media/h/newsreader-latin-62981321.woff2` and `public/media/h/outfit-latin-6c18d579.woff2` are the `latin-wght-normal` files of `@fontsource-variable/newsreader` and `@fontsource-variable/outfit`, byte for byte, the same faces the main site uses. Both are under the SIL Open Font License 1.1.
 - The eight drawings named `*-560-*.webp` that this adds, from `agentkey-owl` to `stow-squirrel`, are 560px copies of the approved PNGs, made by `scripts/size-page-images.mjs`.
 
-## Stow in step with its repository, 2026-12-27
+## Stow in step with its repository, 2026-12-29
 
 Stow’s page is made in `website/` in Beastry/stow and public only here. <https://beastry.github.io/stow/> used to show it too, and now leads to <https://beastry.app/stow/> ([Beastry/stow#553](https://github.com/Beastry/stow/pull/553)); the rendered docs stay there. `public/stow/` only moves when someone brings a change over. `node scripts/import-stow.mjs --check` says whether there is something new, and the same command without `--check` merges it into our page. `src/data/stow-source.json` records the commit last brought over.
 
-- That commit is `f19b6ed`. Since `7f40739` the page has one change: Glance opens where it was last left ([0.1.25 release notes](https://github.com/Beastry/stow/releases/tag/v0.1.25)), so the sentence says that and the pointer drawn on its picture is gone.
-- The version moved to 0.1.26 (published 2026-12-27 UTC, `Stow-0.1.26.dmg` uploaded), and `public/stow/release-notes/` gained v0.1.26, copied unchanged.
+- That commit is `d567498`. Since `7f40739` the page has one change: Glance opens where it was last left ([0.1.25 release notes](https://github.com/Beastry/stow/releases/tag/v0.1.25)), so the sentence says that and the pointer drawn on its picture is gone.
+- The version moved to 0.1.27 (published 2026-12-28 UTC, `Stow-0.1.27.dmg` uploaded), and `public/stow/release-notes/` gained v0.1.26 and v0.1.27, copied unchanged.
 - The four pictures in `website/assets/readme/` are for Stow’s README, not its site, so they are not copied.
 
 ## README pictures, 2026-12-27
