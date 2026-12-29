@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { downloadRedirect, downloadRoutes, latestReleasePage } from '../src/lib/download.ts';
+import { downloadRedirect, downloadRoutes, latestReleasePage, releaseFromLatestLink } from '../src/lib/download.ts';
 import { onRequest } from '../functions/download/[product].ts';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -129,28 +129,148 @@ test('the function follows GitHub once and then uses the edge cache', async () =
   }
 });
 
-test('a GitHub failure is retried once and then redirects to the release page', async () => {
-  const previous = globalThis.fetch;
+const repos = { stow: 'Beastry/stow', mijiabar: 'Beastry/MijiaBar', octoshot: 'Beastry/Octoshot' };
+const names = {
+  stow: ['v0.1.17', 'Stow-0.1.17.dmg'],
+  mijiabar: ['v0.1.16', 'MijiaBar-0.1.16.dmg'],
+  octoshot: ['v0.3.3', 'Octoshot-v0.3.3-macOS.dmg'],
+};
+
+/** Runs `body` with a pretend GitHub and edge cache. `answer` gets each address asked for. */
+async function withGitHub(answer, body) {
+  const previousFetch = globalThis.fetch;
   const previousCaches = globalThis.caches;
-  let calls = 0;
-  globalThis.caches = undefined;
-  globalThis.fetch = async () => {
-    calls += 1;
-    return new Response('no', { status: 403 });
+  const store = new Map();
+  const asked = [];
+  globalThis.fetch = async (url, init) => {
+    asked.push(url);
+    return answer(url, init);
   };
+  globalThis.caches = {
+    default: {
+      async match(request) {
+        return store.has(request.url) ? new Response(store.get(request.url).body) : undefined;
+      },
+      async put(request, response) {
+        store.set(request.url, { body: await response.text(), control: response.headers.get('cache-control') });
+      },
+    },
+  };
+  const get = (slug) =>
+    onRequest({ request: new Request(`https://beastry.app/download/${slug}`), params: { product: slug } });
   try {
-    const response = await onRequest({
-      request: new Request('https://beastry.app/download/octoshot'),
-      params: { product: 'octoshot' },
+    await body({ get, store, asked });
+  } finally {
+    globalThis.fetch = previousFetch;
+    globalThis.caches = previousCaches;
+  }
+}
+
+const refused = () => new Response('rate limit', { status: 403 });
+const leadsTo = (location) => new Response(null, { status: 302, headers: { location } });
+
+/** GitHub with its API refusing, and `releases/latest` leading to `tag`. */
+function linkOnly(slug, tag, installerStatus = 302) {
+  return (url, init) => {
+    if (url.startsWith('https://api.github.com/')) return refused();
+    assert.equal(init.method, 'HEAD');
+    assert.equal(init.redirect, 'manual');
+    if (url.endsWith('/releases/latest')) return leadsTo(`https://github.com/${repos[slug]}/releases/tag/${tag}`);
+    return new Response(null, { status: installerStatus });
+  };
+}
+
+test('when the API refuses, the latest-release link still finds the installer', async () => {
+  for (const [slug, [tag, name]] of Object.entries(names)) {
+    await withGitHub(linkOnly(slug, tag), async ({ get, asked }) => {
+      const installer = `https://github.com/${repos[slug]}/releases/download/${tag}/${name}`;
+      const first = await get(slug);
+      assert.equal(first.status, 302, slug);
+      assert.equal(first.headers.get('location'), installer, slug);
+      assert.equal(first.headers.get('cache-control'), 'public, max-age=300', slug);
+      assert.equal(first.headers.get('x-release-from'), 'link', slug);
+      assert.deepEqual(asked, [
+        `https://api.github.com/repos/${repos[slug]}/releases/latest`,
+        `https://github.com/${repos[slug]}/releases/latest`,
+        installer,
+      ]);
+      const second = await get(slug);
+      assert.equal(second.headers.get('location'), installer, slug);
+      assert.equal(second.headers.get('x-release-from'), 'cache', slug);
+      assert.equal(asked.length, 3, slug);
     });
-    assert.equal(calls, 2);
+  }
+});
+
+test('the link is only believed when it names a release of that product with its installer', async () => {
+  await withGitHub(linkOnly('stow', 'v0.1.17', 404), async ({ get, store }) => {
+    assert.equal((await get('stow')).headers.get('location'), latestReleasePage('stow'));
+    assert.equal(store.size, 0);
+  });
+  assert.equal(releaseFromLatestLink('stow', null), null);
+  for (const location of [
+    'https://github.com/Beastry/stow/releases',
+    'https://github.com/Beastry/stow/releases/tag/nightly',
+    'https://github.com/Beastry/stow/releases/tag/v0.1.17/../../../evil',
+    'https://github.com/Beastry/MijiaBar/releases/tag/v0.1.16',
+    'https://evil.example/Beastry/stow/releases/tag/v0.1.17',
+  ]) {
+    assert.equal(releaseFromLatestLink('stow', location), null, location);
+  }
+});
+
+test('the last installer is remembered for when GitHub does not answer at all', async () => {
+  const body = release('stow', 'v0.1.17', 'Stow-0.1.17.dmg');
+  let down = false;
+  const answer = () => {
+    if (down) throw new Error('GitHub is down');
+    return new Response(JSON.stringify(body), { status: 200 });
+  };
+  await withGitHub(answer, async ({ get, store }) => {
+    assert.equal((await get('stow')).headers.get('x-release-from'), 'api');
+    const fresh = 'https://api.github.com/repos/Beastry/stow/releases/latest';
+    assert.equal(store.get(fresh).control, 'public, max-age=300');
+    assert.equal(store.get(`${fresh}?remembered`).control, 'public, max-age=604800');
+
+    down = true;
+    store.delete(fresh);
+    const response = await get('stow');
+    assert.equal(response.headers.get('location'), body.url);
+    assert.equal(response.headers.get('x-release-from'), 'remembered');
+    assert.equal(store.has(fresh), false);
+    assert.equal((await get('mijiabar')).headers.get('location'), latestReleasePage('mijiabar'));
+  });
+});
+
+test('a release that has no installer yet does not hide the last one', async () => {
+  const old = release('stow', 'v0.1.17', 'Stow-0.1.17.dmg');
+  let published = old;
+  const answer = (url) => {
+    if (url.startsWith('https://api.github.com/')) return new Response(JSON.stringify(published), { status: 200 });
+    if (url.endsWith('/releases/latest')) return leadsTo('https://github.com/Beastry/stow/releases/tag/v0.1.18');
+    return new Response(null, { status: 404 });
+  };
+  await withGitHub(answer, async ({ get, store }) => {
+    await get('stow');
+    published = { ...release('stow', 'v0.1.18', 'Stow-0.1.18.dmg'), assets: [] };
+    store.delete('https://api.github.com/repos/Beastry/stow/releases/latest');
+    assert.equal((await get('stow')).headers.get('location'), old.url);
+  });
+});
+
+test('with no answer and nothing remembered, the release page is still the way out', async () => {
+  await withGitHub(refused, async ({ get, asked }) => {
+    globalThis.caches = undefined;
+    const response = await get('octoshot');
+    assert.deepEqual(asked, [
+      'https://api.github.com/repos/Beastry/Octoshot/releases/latest',
+      'https://github.com/Beastry/Octoshot/releases/latest',
+    ]);
     assert.equal(response.status, 302);
     assert.equal(response.headers.get('location'), 'https://github.com/Beastry/Octoshot/releases/latest');
     assert.equal(response.headers.get('cache-control'), 'no-store');
-  } finally {
-    globalThis.fetch = previous;
-    globalThis.caches = previousCaches;
-  }
+    assert.equal(response.headers.get('x-release-from'), 'nowhere');
+  });
 });
 
 test('download routes are invoked and product pages are not', () => {

@@ -31,7 +31,7 @@ On 2026-11-23, AgentKey, Splatty, LetterBee, and 记忆面包 had no product sit
 
 ## Releases shown until the browser can read GitHub
 
-The download button address is `/download/stow`, `/download/mijiabar`, or `/download/octoshot`. `functions/download/[product].ts` reads the latest non-draft, non-prerelease GitHub release and redirects to its DMG. If that lookup fails, or the release has no matching installer, the same address redirects to that repository’s `releases/latest` page. It does not 404.
+The download button address is `/download/stow`, `/download/mijiabar`, or `/download/octoshot`. `functions/download/[product].ts` reads the latest non-draft, non-prerelease GitHub release and redirects to its DMG. GitHub’s API answers 60 anonymous requests an hour for each address, so it can refuse. Then the function follows the `releases/latest` link on github.com, works out the installer’s name from the tag, and checks that the file is there. After that it uses the last installer it found, remembered for up to seven days. Only when all of that fails does the same address redirect to that repository’s `releases/latest` page. It does not 404. The `X-Release-From` header says which way was used (`cache`, `api`, `link`, `remembered`, or `nowhere`).
 
 The version, date, and filename in the table are what the page shows until the browser reads `releases/latest`. They are not the button address. A product release does not require a new unversioned filename.
 
