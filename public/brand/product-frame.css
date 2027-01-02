@@ -816,6 +816,84 @@ body.beastry-dev main {
   height: auto;
 }
 
+/* A drawing in dark ink sits on the work's own colour, in light and dark alike. */
+.beastry-intro > .beastry-tile {
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  padding: 3.2%;
+  border-radius: var(--round);
+  background: var(--beastry-bar);
+  object-fit: contain;
+}
+
+/* Small pictures of the app in a row, each with a line of text. */
+.beastry-shots {
+  display: grid;
+  grid-template-columns: minmax(0, 452px) repeat(2, minmax(0, 1fr));
+  gap: 2rem clamp(1.25rem, 2.6cqi, 2.5rem);
+  margin: clamp(2rem, 4.4cqi, 3.6rem) 0 0;
+  padding: clamp(1.25rem, 3.2cqi, 2.25rem);
+  border-radius: var(--round);
+  background: var(--plate);
+  list-style: none;
+}
+
+.beastry-shots picture {
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+}
+
+.beastry-shots img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.beastry-shots p {
+  max-width: 24rem;
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: var(--type-small);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.beastry-shots strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+@container page (width <= 900px) {
+  .beastry-shots {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
+    padding: 1rem;
+  }
+
+  .beastry-shots picture {
+    min-height: 0;
+  }
+}
+
+@container page (560px < width <= 900px) {
+  .beastry-shots {
+    padding: 1.5rem;
+  }
+
+  .beastry-shots li {
+    display: grid;
+    grid-template-columns: minmax(0, 452px) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .beastry-shots p {
+    margin: 0;
+  }
+}
+
 @container page (width <= 760px) {
   .beastry-intro {
     grid-template-columns: minmax(0, 1fr);

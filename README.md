@@ -54,6 +54,13 @@
 ### 开发中
 
 <p>
+  <img src="public/media/h/mimbird-icon-717b8833.svg" width="28" height="28" align="absmiddle" alt="">&nbsp;
+  <a href="https://beastry.app/mimbird/"><b>Mimbird</b></a><br>
+  按住 Fn 键，开口说话，文字就出现在光标处。到目前为止，只用合成语音和模拟的 App 测试过。<br>
+  <sub><a href="https://github.com/Beastry/mimbird">源码</a></sub>
+</p>
+
+<p>
   <img src="public/media/agentkey-icon-144.webp" width="28" height="28" align="absmiddle" alt="">&nbsp;
   <a href="https://beastry.app/agentkey/"><b>AgentKey</b></a><br>
   给你和 AI Agent 用的密码库。README 写明尚未经过安全审计。<br>
@@ -97,7 +104,7 @@
   <sub><a href="https://github.com/Beastry/jiyi-mianbao">源码</a></sub>
 </p>
 
-开发中和搁置的作品，图标是为本站画的，不是仓库里的正式标志。
+除了 Mimbird，开发中和搁置的作品，图标是为本站画的，不是仓库里的正式标志。
 
 ## 一起参与
 

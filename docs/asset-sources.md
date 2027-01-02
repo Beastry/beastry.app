@@ -109,6 +109,22 @@ Stow’s page is made in `website/` in Beastry/stow and public only here. <https
 - The version moved to 0.1.27 (published 2026-12-28 UTC, `Stow-0.1.27.dmg` uploaded), and `public/stow/release-notes/` gained v0.1.26 and v0.1.27, copied unchanged.
 - The four pictures in `website/assets/readme/` are for Stow’s README, not its site, so they are not copied.
 
+## Mimbird, 2027-01-02
+
+[Beastry/mimbird](https://github.com/Beastry/mimbird) became public on 2027-01-02. Its facts were read from the README and the code at commit `a6cb039`. There is no release, so there is no download address and no version. It is under the GPL-3.0 since [Beastry/mimbird#16](https://github.com/Beastry/mimbird/pull/16), merged the same day as `547b162`; its `LICENSE` is the same file as this site’s. What has not been tested yet is in [Beastry/mimbird#14](https://github.com/Beastry/mimbird/issues/14).
+
+Unlike the other works in development, Mimbird has its own mark. These files were copied unchanged from that commit to `public/media/h/`, under names that carry their hash:
+
+| File on this site | Source in Beastry/mimbird |
+| --- | --- |
+| `mimbird-icon-*.svg` | `Website/assets/icon.svg`, the app icon |
+| `mimbird-bird-*.svg` | `Website/art/bird.svg`, a Northern Mockingbird (小嘲鸫) whose tail is the text cursor. The page sets it on Mimbird’s yellow, `#F3DC5B`, because the tail cannot be seen on a dark page. |
+| `mimbird-{zh,en}-words-{light,dark}-*.webp` | `Website/assets/recorder/<zh-Hans or en>-<light or dark>-04-words.webp` |
+| `mimbird-{zh,en}-inserted-{light,dark}-*.webp` | the same, `09-inserted` |
+| `mimbird-{zh,en}-sent-{light,dark}-*.webp` | the same, `11-sent` |
+
+`mimbird-icon-32-*.png` is the app icon drawn at 32px for the browser tab. The recorder picture `12-copied-focus-moved` is not used: its example mixes Chinese and English in one sentence, which recognition on the Mac itself cannot do.
+
 ## README pictures, 2026-12-27
 
 `docs/readme/apps-{zh,en}-{light,dark}.webp` are captures of the apps on this site’s home page, 1280px wide at 2x, with rounded corners and a thin outline added. They are for the README only and are not published on the site. Retake them when that part of Home changes.

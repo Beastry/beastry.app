@@ -10,7 +10,7 @@ This file covers this repository only. Each product repository (Stow, MijiaBar, 
 - The mother site is published twice: Chinese under `/zh/…`, English under `/en/…`.
 - `/` and the old unprefixed paths (`/projects`, `/help`, `/community`, `/about`, `/agents`) are answered by a Pages Function (`functions/_middleware.ts`) with a **302** chosen from the `beastry-lang` cookie, then `Accept-Language`, else `/zh`. `public/_routes.json` limits which paths reach that function.
 - `/download/stow`, `/download/mijiabar`, and `/download/octoshot` are answered by a second Pages Function (`functions/download/[product].ts`) with a **302** to the newest release’s DMG, or to that repository’s `releases/latest` page when no installer can be found. GitHub’s API may refuse, so the function has two more ways to find it. If a product changes how it names its DMG, change `installerName()` in `src/lib/releases.ts`. Download buttons link to these addresses.
-- `public/` also carries imported product sites (`stow/`, `mijiabar/`, `octoshot/`) and generated intro pages for products that have no site yet (`agentkey/`, `splatty/`, `letterbee/`, `zh/letterbee/`, `en/letterbee/`, `clipboard/`, `pdf-reader/`, `jiyi-mianbao/`, with English at `<name>/en/`). All of them share one frame; see “Product pages” below.
+- `public/` also carries imported product sites (`stow/`, `mijiabar/`, `octoshot/`) and generated intro pages for products that have no site yet (`mimbird/`, `agentkey/`, `splatty/`, `letterbee/`, `zh/letterbee/`, `en/letterbee/`, `clipboard/`, `pdf-reader/`, `jiyi-mianbao/`, with English at `<name>/en/`). All of them share one frame; see “Product pages” below.
 
 ## Setup and commands
 
@@ -76,7 +76,7 @@ node scripts/import-stow.mjs             # merge those changes into public/stow/
 - Do not invent download counts, ratings, forums, accounts, security promises, or a product mark that was not verified. Tests check for some of these.
 - The version, date, and filename in `site.ts` are what the page shows until the browser reads the latest GitHub release. Keep them those of a real, uploaded asset. The button itself uses `/download/<slug>`, never a versioned file.
 - MijiaBar is unofficial and not affiliated with Xiaomi. AgentKey has not been security-audited. `clipboard` and `pdf-reader` are temporary names. Keep those notes wherever the product appears.
-- Product drawings on this site (squirrel, swallow, 一酱, and the preview animals) are website art, not app icons. The mother-brand mark (book with the pink rabbit, blue cat, and yellow bear) stands for Beastry only.
+- Product drawings on this site (squirrel, swallow, 一酱, and the preview animals) are website art, not app icons. Mimbird’s bird is the exception: it is the app’s own mark, so it is never redrawn or recoloured. Keep the note that Mimbird has only been tested with synthetic speech and simulated apps wherever its status appears, until its repository says otherwise. The mother-brand mark (book with the pink rabbit, blue cat, and yellow bear) stands for Beastry only.
 
 ## Images
 
@@ -102,7 +102,7 @@ The look is one plain cream ground, charcoal ink, thin lines instead of boxes, a
 - The works rail, top bar, footer, and the `?v=` addresses of shared files are written by `scripts/product-pages.mjs` between the `<!-- frame:… -->` comments of an imported page. The intro pages are written whole. Do not edit those parts by hand: change `src/data/site.ts` or `src/data/product-pages.ts`, then run the script. `npm test` fails when a page is out of date.
 - Run the script after any change to `public/brand/product-frame.css`, `product-frame.js`, `product-theme.js`, or a product’s `beastry.css`. Those files are cached, and the script gives them a new `?v=`.
 - Shared look goes in `product-frame.css`. Something only one product needs goes in that product’s `beastry.css`. The colours are the ones in `global.css`; a test compares them.
-- One language a page. `/agentkey/` is Chinese and `/agentkey/en/` is English, and the same for `splatty`, `clipboard`, `pdf-reader`, and `jiyi-mianbao`. Do not swap them: browsers have cached `/zh/agentkey` → `/agentkey/` as permanent.
+- One language a page. `/agentkey/` is Chinese and `/agentkey/en/` is English, and the same for `mimbird`, `splatty`, `clipboard`, `pdf-reader`, and `jiyi-mianbao`. Do not swap them: browsers have cached `/zh/agentkey` → `/agentkey/` as permanent.
 
 ## Imported product sites
 

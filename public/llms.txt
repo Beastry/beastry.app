@@ -19,6 +19,7 @@
 - [Stow issues](https://github.com/Beastry/stow/issues)
 - [MijiaBar issues](https://github.com/Beastry/MijiaBar/issues)
 - [Octoshot issues](https://github.com/Beastry/Octoshot/issues)
+- [Mimbird issues](https://github.com/Beastry/mimbird/issues)
 - [AgentKey issues](https://github.com/Beastry/AgentKey/issues)
 - [Splatty issues](https://github.com/Beastry/Splatty/issues)
 - [LetterBee issues](https://github.com/Beastry/LetterBee/issues)
@@ -36,11 +37,12 @@
 - [MijiaBar agent setup, English](https://github.com/Beastry/MijiaBar/blob/main/docs/AGENT_SETUP.md)
 - [Splatty CONTRIBUTING.md](https://github.com/Beastry/Splatty/blob/main/CONTRIBUTING.md)
 - [Splatty architecture](https://github.com/Beastry/Splatty/blob/main/docs/architecture.md)
+- [Mimbird AGENTS.md](https://github.com/Beastry/mimbird/blob/main/AGENTS.md)
 - [AgentKey SECURITY.md](https://github.com/Beastry/AgentKey/blob/main/SECURITY.md)
 - [LetterBee development plan](https://github.com/Beastry/LetterBee/blob/main/docs/development-plan.md)
 - [beastry.app AGENTS.md](https://github.com/Beastry/beastry.app/blob/main/AGENTS.md): build, layout, and change rules for this website only
 
-On 2026-11-23, AGENTS.md was found only in Stow and MijiaBar. CONTRIBUTING.md was found only in Splatty. Octoshot, AgentKey, LetterBee, jiyi-mianbao, and beastry.app did not have either file. On 2026-12-07, beastry.app added its own AGENTS.md for this website.
+On 2026-11-23, AGENTS.md was found only in Stow and MijiaBar. CONTRIBUTING.md was found only in Splatty. Octoshot, AgentKey, LetterBee, jiyi-mianbao, and beastry.app did not have either file. On 2026-12-07, beastry.app added its own AGENTS.md for this website. Mimbird’s repository became public on 2027-01-02 with an AGENTS.md.
 
 ## People
 

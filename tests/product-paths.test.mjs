@@ -20,6 +20,8 @@ const live = [
   '/zh/letterbee/',
   '/en/letterbee',
   '/en/letterbee/',
+  '/mimbird/',
+  '/mimbird/en/',
   '/agentkey/',
   '/splatty/',
   '/clipboard/',
@@ -49,6 +51,8 @@ test('language-prefixed product guesses redirect to the live page for that langu
   assert.equal(productAliasLocation('/mijiabar/zh-TW'), null);
   assert.equal(productAliasLocation('/octoshot/zh-CN'), '/octoshot/zh/');
   assert.equal(productAliasLocation('/stow/zh'), '/stow/');
+  assert.equal(productAliasLocation('/zh/mimbird'), '/mimbird/');
+  assert.equal(productAliasLocation('/en/mimbird/'), '/mimbird/en/');
   assert.equal(productAliasLocation('/zh/agentkey'), '/agentkey/');
   assert.equal(productAliasLocation('/en/agentkey'), '/agentkey/en/');
   assert.equal(productAliasLocation('/zh/letterbee'), null);
@@ -85,12 +89,13 @@ test('product intro pages share a works rail and a details rail', () => {
     ['public/letterbee/index.html', '/zh', '/letterbee/'],
     ['public/zh/letterbee/index.html', '/zh', '/zh/letterbee/'],
     ['public/en/letterbee/index.html', '/en', '/en/letterbee/'],
+    ['public/mimbird/index.html', '/zh', '/mimbird/'],
     ['public/agentkey/index.html', '/zh', '/agentkey/'],
     ['public/splatty/index.html', '/zh', '/splatty/'],
     ['public/clipboard/index.html', '/zh', '/clipboard/'],
     ['public/pdf-reader/index.html', '/zh', '/pdf-reader/'],
     ['public/jiyi-mianbao/index.html', '/zh', '/jiyi-mianbao/'],
-    ...['agentkey', 'splatty', 'clipboard', 'pdf-reader', 'jiyi-mianbao'].map((slug) => [
+    ...['mimbird', 'agentkey', 'splatty', 'clipboard', 'pdf-reader', 'jiyi-mianbao'].map((slug) => [
       `public/${slug}/en/index.html`, '/en', `/${slug}/en/`,
     ]),
   ];
@@ -126,7 +131,7 @@ test('the works rail is a tick list on the page, not a filled sidebar slab', () 
   assert.match(css, /translateY\(-2px\)/);
   assert.match(css, /prefers-reduced-motion: reduce[\s\S]*translate: none/);
   assert.doesNotMatch(css, /beastry-rail nav a:hover \{[^}]*CanvasText 8%/);
-  const order = ['Stow', 'MijiaBar', 'Octoshot', 'AgentKey', 'Splatty', 'LetterBee', 'clipboard', 'pdf-reader', '记忆面包'];
+  const order = ['Stow', 'MijiaBar', 'Octoshot', 'Mimbird', 'AgentKey', 'Splatty', 'LetterBee', 'clipboard', 'pdf-reader', '记忆面包'];
   const rails = [
     ['public/stow/index.html', 'en'],
     ['public/mijiabar/index.html', 'en'],
@@ -134,6 +139,8 @@ test('the works rail is a tick list on the page, not a filled sidebar slab', () 
     ['public/mijiabar/zh-TW.html', 'zh'],
     ['public/octoshot/en/index.html', 'en'],
     ['public/octoshot/zh/index.html', 'zh'],
+    ['public/mimbird/index.html', 'zh'],
+    ['public/mimbird/en/index.html', 'en'],
     ['public/agentkey/index.html', 'zh'],
     ['public/splatty/index.html', 'zh'],
     ['public/clipboard/index.html', 'zh'],
@@ -156,6 +163,7 @@ test('the works rail is a tick list on the page, not a filled sidebar slab', () 
     assert.match(nav, /src="\/stow\/favicon\.svg"/, path);
     assert.match(nav, /src="\/media\/h\/mijiabar-icon-28-/, path);
     assert.match(nav, /src="\/octoshot\/brand\/logo\.svg"/, path);
+    assert.match(nav, /src="\/media\/h\/mimbird-icon-[0-9a-f]{8}\.svg"/, path);
     assert.match(nav, /src="\/media\/h\/agentkey-icon-28-/, path);
     assert.match(nav, /src="\/media\/h\/splatty-icon-28-/, path);
     assert.match(nav, /src="\/media\/h\/letterbee-icon-28-/, path);
@@ -170,7 +178,7 @@ test('the works rail is a tick list on the page, not a filled sidebar slab', () 
     if (lang === 'en') {
       assert.match(nav, /href="\/mijiabar\/"/, path);
       assert.match(nav, /href="\/octoshot\/en\/"/, path);
-      for (const slug of ['agentkey', 'splatty', 'clipboard', 'pdf-reader', 'jiyi-mianbao']) {
+      for (const slug of ['mimbird', 'agentkey', 'splatty', 'clipboard', 'pdf-reader', 'jiyi-mianbao']) {
         assert.equal(nav.includes(`href="/${slug}/en/"`), true, `${path} ${slug}`);
       }
     } else {
@@ -184,7 +192,7 @@ test('the works rail is a tick list on the page, not a filled sidebar slab', () 
 test('the shared parts of every product page are the ones the script writes', () => {
   assert.deepEqual(stalePages(), [], 'run node scripts/product-pages.mjs');
   const pages = [...productPages()];
-  assert.equal(pages.length, 33);
+  assert.equal(pages.length, 35);
   for (const [file, html] of pages) {
     assert.equal(html.match(/<h1[\s>]/g)?.length, 1, `${file} h1`);
     const levels = [...html.matchAll(/<h([1-6])[\s>]/g)].map((match) => Number(match[1]));

@@ -54,6 +54,13 @@ This repository is the source of the website [beastry.app](https://beastry.app).
 ### In development
 
 <p>
+  <img src="public/media/h/mimbird-icon-717b8833.svg" width="28" height="28" align="absmiddle" alt="">&nbsp;
+  <a href="https://beastry.app/mimbird/en/"><b>Mimbird</b></a><br>
+  Hold Fn, talk, and the text appears where you were typing. So far, tested only with synthetic speech and simulated apps.<br>
+  <sub><a href="https://github.com/Beastry/mimbird">Source</a></sub>
+</p>
+
+<p>
   <img src="public/media/agentkey-icon-144.webp" width="28" height="28" align="absmiddle" alt="">&nbsp;
   <a href="https://beastry.app/agentkey/en/"><b>AgentKey</b></a><br>
   A password vault for you and your AI agents. Its README says it has not been security-audited.<br>
@@ -97,7 +104,7 @@ This repository is the source of the website [beastry.app](https://beastry.app).
   <sub><a href="https://github.com/Beastry/jiyi-mianbao">Source</a></sub>
 </p>
 
-The icons of the projects in development and on hold were drawn for this site. They are not official marks from those repositories.
+Apart from Mimbird’s, the icons of the projects in development and on hold were drawn for this site. They are not official marks from those repositories.
 
 ## Take part
 
