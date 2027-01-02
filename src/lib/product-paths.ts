@@ -52,6 +52,10 @@ export const productAliases: readonly ProductAlias[] = [
   // Keep it that way round: browsers have cached /zh/agentkey -> /agentkey/ as permanent.
   // LetterBee is not in this list. /zh/letterbee and /en/letterbee are the intro.
   // /letterbee/ is the live app on the custom domain and must not be the target.
+  { from: '/zh/mimbird', to: '/mimbird/' },
+  { from: '/zh/mimbird/', to: '/mimbird/' },
+  { from: '/en/mimbird', to: '/mimbird/en/' },
+  { from: '/en/mimbird/', to: '/mimbird/en/' },
   { from: '/zh/agentkey', to: '/agentkey/' },
   { from: '/zh/agentkey/', to: '/agentkey/' },
   { from: '/en/agentkey', to: '/agentkey/en/' },

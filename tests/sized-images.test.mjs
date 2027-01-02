@@ -92,7 +92,7 @@ test('pages show the approved logo at a readable size, and old logo addresses st
     assert.match(text(page), /rel="icon" href=\{brand\.icon32\}/, page);
     assert.doesNotMatch(text(page), /\/favicon\.svg|og-1200x630/, page);
   }
-  for (const page of ['stow', 'mijiabar', 'octoshot/zh', 'octoshot/en', 'agentkey', 'splatty', 'letterbee', 'clipboard', 'pdf-reader', 'jiyi-mianbao']) {
+  for (const page of ['stow', 'mijiabar', 'octoshot/zh', 'octoshot/en', 'mimbird', 'agentkey', 'splatty', 'letterbee', 'clipboard', 'pdf-reader', 'jiyi-mianbao']) {
     const html = text(`public/${page}/index.html`);
     assert.equal(html.includes(`<img src="${urls.mark40}" srcset="${urls.mark40} 1x, ${urls.mark80} 2x" alt="" width="40" height="40">`), true, page);
   }

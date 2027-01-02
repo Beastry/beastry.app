@@ -36,7 +36,7 @@ const railIcons = {
   stow: { src: '/stow/favicon.svg' },
   mijiabar: { id: 'mijiabar-icon' },
   octoshot: { src: '/octoshot/brand/logo.svg' },
-  ...Object.fromEntries(introPages.map((page) => [page.slug, { id: page.icon, tool: true }])),
+  ...Object.fromEntries(introPages.map((page) => [page.slug, page.icon.startsWith('/') ? { src: page.icon } : { id: page.icon, tool: true }])),
 };
 
 function icon(slug, { lazy = false } = {}) {
@@ -129,6 +129,19 @@ function imported(page) {
   return fill(html, 'foot', foot(page), page.file);
 }
 
+function shots(page, key) {
+  const items = page.shots.map(({ name, text, alt, [key]: shot }) => `        <li>
+          <picture><source media="(prefers-color-scheme: dark)" srcset="${shot.dark}"><img src="${shot.light}" width="${shot.width}" height="${shot.height}" alt="${escape(alt[key])}"></picture>
+          <p><strong>${escape(name[key])}</strong> ${escape(text[key])}</p>
+        </li>`);
+  return `
+    <div class="wrap">
+      <ul class="beastry-shots">
+${items.join('\n')}
+      </ul>
+    </div>`;
+}
+
 function intro(page, lang, path) {
   const zh = lang === 'zh-CN';
   const key = zh ? 'zh' : 'en';
@@ -137,7 +150,8 @@ function intro(page, lang, path) {
   const summary = zh ? product.summaryZh : product.summaryEn;
   const detail = zh ? product.detailZh : product.detailEn;
   const title = `${product.name}${zh ? '：' : ': '}${summary.replace(/[。.]$/, '')}`;
-  const drawing = sized[page.drawing];
+  const own = page.drawing.startsWith('/');
+  const drawing = own ? `src="${page.drawing}"` : `src="${sized[page.drawing][296].url}" srcset="${sized[page.drawing][296].url} 1x, ${sized[page.drawing][560].url} 2x"`;
   const address = `${site.url}/${zh ? page.zh[0] : page.en}`;
   const frame = {
     slug: page.slug,
@@ -150,9 +164,10 @@ function intro(page, lang, path) {
         : { href: `/${page.zh[0]}`, label: '中文', attrs: 'lang="zh-Hans" hreflang="zh-Hans"' },
     ],
     note: [
-      zh
-        ? '页面上的插画和小标志是为本站画的，不是应用图标。'
-        : 'The drawing and the small mark were made for this site. They are not an app icon.',
+      page.note?.[key] ??
+        (zh
+          ? '页面上的插画和小标志是为本站画的，不是应用图标。'
+          : 'The drawing and the small mark were made for this site. They are not an app icon.'),
     ],
     footLinks: [
       { href: `/${key}/projects`, label: zh ? '全部作品' : 'All works' },
@@ -160,12 +175,25 @@ function intro(page, lang, path) {
       { href: product.suggestUrl, label: zh ? '提建议' : 'Suggest something' },
     ],
   };
-  const facts = page.facts.map(({ label, value, href }) => {
+  const list = (facts) => facts.map(({ label, value, href }) => {
     const text = escape(value[key]);
     // A long answer takes the whole width; short ones sit in pairs.
     const wide = value.en.length > 40 ? ' class="beastry-wide"' : '';
     return `          <div${wide}><dt>${escape(label[key])}</dt><dd>${href ? `<a href="${href}">${text}</a>` : text}</dd></div>`;
-  });
+  }).join('\n');
+  const details = (title, facts) => `      <div class="beastry-details">
+        <h2>${escape(title)}</h2>
+        <dl>
+${list(facts)}
+        </dl>
+      </div>`;
+  const mascot = page.mascot && `      <div class="beastry-mascot-card">
+        <div>
+          <h2>${escape(page.mascot.name[key])}</h2>
+          <p class="beastry-mascot-line">${escape(page.mascot.line[key])}</p>
+          <p class="beastry-mascot-note">${escape(page.mascot.about[key])}</p>
+        </div>
+      </div>`;
   const more = (product.extraLinks ?? []).map((item) => {
     const href = linkHref(item, key);
     return `\n          <a class="beastry-link" href="${href}">${escape(zh ? item.zh : item.en)}</a>`;
@@ -194,7 +222,7 @@ function intro(page, lang, path) {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${sized[page.icon][32].url}">
+<link rel="icon" href="${page.favicon ?? sized[page.icon][32].url}">
 ${head({})}
 </head>
 <body class="beastry-with-rail beastry-dev" style="--beastry-bar:${page.bar}">
@@ -210,24 +238,13 @@ ${top(frame)}
           <a class="beastry-btn" href="${product.github}">${zh ? '在 GitHub 上查看' : 'View on GitHub'}</a>${more.join('')}
         </div>
       </div>
-      <img src="${drawing[296].url}" srcset="${drawing[296].url} 1x, ${drawing[560].url} 2x" width="296" height="296" alt="${escape(page.alt[key])}">
-    </div>
+      <img${page.tile ? ' class="beastry-tile"' : ''} ${drawing} width="296" height="296" alt="${escape(page.alt[key])}">
+    </div>${page.shots ? shots(page, key) : ''}
   </section>
   <section class="beastry-about">
     <div class="wrap beastry-about-grid">
-      <div class="beastry-mascot-card">
-        <div>
-          <h2>${escape(page.mascot[key])}</h2>
-          <p class="beastry-mascot-line">${escape(page.line[key])}</p>
-          <p class="beastry-mascot-note">${escape(page.about[key])}</p>
-        </div>
-      </div>
-      <div class="beastry-details">
-        <h2>${zh ? '现在的情况' : 'Where it stands'}</h2>
-        <dl>
-${facts.join('\n')}
-        </dl>
-      </div>
+${mascot ?? details(page.more.title[key], page.more.facts)}
+${details(zh ? '现在的情况' : 'Where it stands', page.facts)}
     </div>
   </section>
 </main>

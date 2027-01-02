@@ -49,6 +49,10 @@
 # Bilingual intro pages. A language guess lands on the same page. The live URLs are not listed.
 # /zh/letterbee and /en/letterbee are the website intro. They must not 301 to /letterbee/:
 # the Cloudflare zone Worker owns /letterbee and /letterbee/* on the custom domain.
+/zh/mimbird /mimbird/ 301
+/zh/mimbird/ /mimbird/ 301
+/en/mimbird /mimbird/en/ 301
+/en/mimbird/ /mimbird/en/ 301
 /zh/agentkey /agentkey/ 301
 /zh/agentkey/ /agentkey/ 301
 /en/agentkey /agentkey/en/ 301

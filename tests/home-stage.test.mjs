@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -175,12 +176,38 @@ test('developing and on-hold intros keep Neil’s lines, one language a page, an
   assert.match(data, /href: '\/zh\/letterbee\/'/);
   assert.match(data, /hrefEn: '\/en\/letterbee\/'/);
   assert.doesNotMatch(data, /href: '\/letterbee\/'/);
-  for (const href of ['/agentkey/', '/splatty/', '/clipboard/', '/pdf-reader/', '/jiyi-mianbao/']) {
+  for (const href of ['/mimbird/', '/agentkey/', '/splatty/', '/clipboard/', '/pdf-reader/', '/jiyi-mianbao/']) {
     assert.match(data, new RegExp(`href: '${href.replaceAll('/', '\\/')}'`));
   }
   assert.match(data, /Stow-0\.1\.27\.dmg/);
   assert.match(data, /MijiaBar-0\.1\.16\.dmg/);
   assert.match(data, /Octoshot-v0\.3\.3-macOS\.dmg/);
+});
+
+test('Mimbird’s pages show its own mark, say what is untested, and offer no download', () => {
+  const pages = {
+    'public/mimbird/index.html': ['按住 Fn 键，开口说话，文字就出现在光标处。', '只用合成语音和模拟的 App 测试过', '图标和小嘲鸫是 Mimbird 自己的标志'],
+    'public/mimbird/en/index.html': ['Hold Fn, talk, and the text appears where you were typing.', 'tested only with synthetic speech and simulated apps', 'The icon and the bird are Mimbird’s own'],
+  };
+  for (const [path, lines] of Object.entries(pages)) {
+    const html = read(path);
+    for (const line of lines) assert.equal(html.includes(line), true, `${path} ${line}`);
+    assert.doesNotMatch(html, /\.dmg|releases\/download|\/download\/mimbird|不是应用图标|not an app icon/i, path);
+    assert.match(html, /class="beastry-btn" href="https:\/\/github\.com\/Beastry\/mimbird"/, path);
+    assert.match(html, /href="https:\/\/github\.com\/Beastry\/mimbird\/issues\/14"/, path);
+    assert.match(html, /href="https:\/\/github\.com\/Beastry\/mimbird\/blob\/main\/LICENSE">GPL-3\.0</, path);
+    const words = html.slice(html.indexOf('<main'), html.indexOf('</main>')).replace(/<[^>]+>/g, ' ');
+    if (path.includes('/en/')) assert.doesNotMatch(words, /\p{Script=Han}/u, path);
+    else assert.doesNotMatch(words, /\b(the|and|you|your|is)\b/i, path);
+    // Each picture comes in light and dark. The files are the ones from its repository, named by their hash.
+    assert.equal(html.match(/<source media="\(prefers-color-scheme: dark\)" srcset="\/media\/h\/mimbird-/g).length, 3, path);
+    const files = [...new Set(html.match(/\/media\/h\/mimbird-[\w-]+\.(?:svg|webp|png)/g))];
+    assert.equal(files.length, 9, path);
+    for (const file of files) {
+      const hash = createHash('sha256').update(readFileSync(new URL(`../public${file}`, import.meta.url))).digest('hex');
+      assert.equal(file.includes(`-${hash.slice(0, 8)}.`), true, file);
+    }
+  }
 });
 
 test('Chinese UI shares one system sans and English keeps its own Latin faces', () => {
@@ -265,7 +292,7 @@ test('every page shares Home’s ground, type steps, and quiet surfaces', () => 
 test('app descriptions are whole sentences a newcomer can read, in both languages', () => {
   const data = read('src/data/site.ts');
   const lines = [...data.matchAll(/summary(?:Zh|En):\s*'([^']+)'/g)].map((match) => match[1]);
-  assert.equal(lines.length, 18);
+  assert.equal(lines.length, 20);
   for (const line of lines) {
     assert.match(line, /[.。]$/, line);
     assert.doesNotMatch(line, /→|3DGS/, line);

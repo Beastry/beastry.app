@@ -9,7 +9,8 @@ export type MarkName =
   | 'squirrel'
   | 'kangaroo'
   | 'bookworm'
-  | 'elephant';
+  | 'elephant'
+  | 'mockingbird';
 
 /** Product maturity on the mother-brand site. */
 export type ProductStatus = 'beta' | 'developing' | 'onhold';
@@ -371,6 +372,39 @@ export const products: Product[] = [
         hrefEn: '/octoshot/en/docs/getting-started/',
         zh: '快速开始',
         en: 'Getting started',
+      },
+    ],
+  },
+  {
+    slug: 'mimbird',
+    name: 'Mimbird',
+    mark: 'mockingbird',
+    markLabel: '小嘲鸫',
+    status: 'developing',
+    summaryZh: '按住 Fn 键，开口说话，文字就出现在光标处。',
+    summaryEn: 'Hold Fn, talk, and the text appears where you were typing.',
+    detailZh:
+      '语音就在你的 Mac 上识别，用的是 Apple 的语音识别功能，不需要账号，也不需要密钥。每次听写结束，它都会告诉你文字是已插入、已发送，还是只拷贝到了剪贴板。',
+    detailEn:
+      'It recognizes speech on your Mac with Apple’s speech recognition, without an account or a key. When a dictation ends, it tells you whether your text was inserted, sent, or only copied.',
+    href: '/mimbird/',
+    hrefEn: '/mimbird/en/',
+    github: 'https://github.com/Beastry/mimbird',
+    logo: {
+      src: '/media/h/mimbird-icon-717b8833.svg',
+      altZh: 'Mimbird 的图标：黄底上的一只小嘲鸫，尾巴是文字光标',
+      altEn: 'Mimbird’s icon: a mockingbird on yellow, with a text cursor for a tail',
+      source: 'https://github.com/Beastry/mimbird/blob/a6cb039/Website/assets/icon.svg',
+    },
+    platform: 'macOS',
+    noteZh: '到目前为止，只用合成语音和模拟的 App 测试过。接下来才是真实的声音、麦克风和 App。',
+    noteEn: 'So far, tested only with synthetic speech and simulated apps. Tests with real voices, microphones, and apps come next.',
+    ...issueLinks('Beastry/mimbird'),
+    extraLinks: [
+      {
+        href: 'https://github.com/Beastry/mimbird/issues/14',
+        zh: '还没测试的部分',
+        en: 'What is still untested',
       },
     ],
   },
